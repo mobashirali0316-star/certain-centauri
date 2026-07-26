@@ -1,0 +1,128 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-sans: 'Geist', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --font-mono: 'Geist Mono', 'JetBrains Mono', monospace;
+
+    /* Light Theme (Default) */
+    --bg-canvas: #fafafa;
+    --bg-card: #ffffff;
+    --bg-subtle: #f2f2f2;
+    --border-hairline: #ebebeb;
+    --border-hover: #d4d4d4;
+    --text-ink: #171717;
+    --text-body: #4d4d4d;
+    --text-mute: #8f8f8f;
+    --text-faint: #a1a1a1;
+    --btn-primary-bg: #171717;
+    --btn-primary-text: #ffffff;
+  }
+
+  html.dark {
+    /* Dark Theme */
+    --bg-canvas: #000000;
+    --bg-card: #0a0a0a;
+    --bg-subtle: #171717;
+    --border-hairline: #262626;
+    --border-hover: #404040;
+    --text-ink: #ffffff;
+    --text-body: #a1a1aa;
+    --text-mute: #71717a;
+    --text-faint: #52525b;
+    --btn-primary-bg: #ffffff;
+    --btn-primary-text: #000000;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--bg-canvas);
+    color: var(--text-ink);
+    scroll-behavior: smooth;
+    transition: background-color 0.15s ease, color 0.15s ease;
+  }
+
+  body {
+    background-color: var(--bg-canvas);
+    color: var(--text-ink);
+    min-height: 100vh;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+/* Monospace Tabular Figures */
+.font-mono-numbers {
+  letter-spacing: normal;
+  font-family: 'Inter', Arial, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+
+.mono-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-body);
+}
+
+/* Plain Headline Text */
+.mesh-gradient-text {
+  color: var(--text-ink);
+}
+
+/* Vercel Hairline Card */
+.vercel-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-hairline);
+  border-radius: 0.75rem;
+  box-shadow: 0px 1px 2px rgba(0, 0, 0, 0.04);
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.vercel-card:hover {
+  border-color: var(--border-hover);
+}
+
+/* Range Input Styling */
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  background: var(--border-hairline);
+  border-radius: 9999px;
+  height: 4px;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--text-ink);
+  border: 1px solid var(--bg-card);
+  cursor: pointer;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.15);
+  transition: transform 0.1s ease;
+}
+
+input[type="range"]::-webkit-slider-thumb:hover {
+  transform: scale(1.2);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-canvas);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-hairline);
+  border-radius: 3px;
+}

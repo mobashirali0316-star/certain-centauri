@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <rect width="512" height="512" rx="128" fill="#09090B"/>
+  <!-- Left bracket -->
+  <path d="M 200 136 H 144 C 117.49 136 96 157.49 96 184 V 328 C 96 354.51 117.49 376 144 376 H 200" stroke="#F4F4F5" stroke-width="36" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Center vertical divider line -->
+  <line x1="256" y1="112" x2="256" y2="400" stroke="#F4F4F5" stroke-width="36" stroke-linecap="round"/>
+  <!-- Right bracket -->
+  <path d="M 312 136 H 368 C 394.51 136 416 157.49 416 184 V 328 C 416 354.51 394.51 376 368 376 H 312" stroke="#F4F4F5" stroke-width="36" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

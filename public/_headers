@@ -1,0 +1,6 @@
+# Prevent duplicate content indexing on Cloudflare Pages subdomains
+https://rentdivider.pages.dev/*
+  X-Robots-Tag: noindex, nofollow
+
+https://*.pages.dev/*
+  X-Robots-Tag: noindex, nofollow

@@ -1,0 +1,105 @@
+---
+---
+<div id="factor-weights-section" class="pt-4 mt-4 border-t border-[var(--border-hairline)] pl-4 border-l border-[var(--border-hairline)] hidden transition-all duration-150">
+  <div class="flex items-center justify-between gap-3">
+    <div class="flex items-center gap-2">
+      <input
+        type="checkbox"
+        id="enable-weights-checkbox"
+        class="accent-[var(--text-ink)] w-3.5 h-3.5 rounded cursor-pointer"
+      />
+      <label for="enable-weights-checkbox" class="text-xs font-semibold text-[var(--text-ink)] cursor-pointer select-none">
+        Customize Factor Weight Sliders (Optional)
+      </label>
+    </div>
+    <span class="text-[10px] text-[var(--text-mute)] font-mono hidden sm:inline">Balanced Defaults</span>
+  </div>
+
+  <!-- Sliders Container (Expandable on checkbox tick) -->
+  <div id="sliders-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2 pt-3 mt-3 border-t border-[var(--border-hairline)] hidden">
+    <!-- SqFt Weight Slider -->
+    <div class="space-y-1.5 p-2.5 rounded-[6px] bg-[var(--bg-canvas)] border border-[var(--border-hairline)]">
+      <div class="flex items-center justify-between text-xs">
+        <label for="weight-sqft" class="font-medium text-[var(--text-ink)]">Room Sq Ft</label>
+        <span id="weight-sqft-val" class="font-mono text-[var(--text-ink)] font-semibold">40%</span>
+      </div>
+      <input
+        id="weight-sqft"
+        type="range"
+        min="0"
+        max="100"
+        value="40"
+        class="w-full accent-[var(--text-ink)] cursor-pointer"
+        aria-label="Room Square Footage Weight"
+      />
+    </div>
+
+    <!-- Bathroom Weight Slider -->
+    <div class="space-y-1.5 p-2.5 rounded-[6px] bg-[var(--bg-canvas)] border border-[var(--border-hairline)]">
+      <div class="flex items-center justify-between text-xs">
+        <label for="weight-bath" class="font-medium text-[var(--text-ink)]">Private Bath</label>
+        <span id="weight-bath-val" class="font-mono text-[var(--text-ink)] font-semibold">25%</span>
+      </div>
+      <input
+        id="weight-bath"
+        type="range"
+        min="0"
+        max="100"
+        value="25"
+        class="w-full accent-[var(--text-ink)] cursor-pointer"
+        aria-label="Bathroom Weight"
+      />
+    </div>
+
+    <!-- Closet Weight Slider -->
+    <div class="space-y-1.5 p-2.5 rounded-[6px] bg-[var(--bg-canvas)] border border-[var(--border-hairline)]">
+      <div class="flex items-center justify-between text-xs">
+        <label for="weight-closet" class="font-medium text-[var(--text-ink)]">Closet</label>
+        <span id="weight-closet-val" class="font-mono text-[var(--text-ink)] font-semibold">15%</span>
+      </div>
+      <input
+        id="weight-closet"
+        type="range"
+        min="0"
+        max="100"
+        value="15"
+        class="w-full accent-[var(--text-ink)] cursor-pointer"
+        aria-label="Closet Weight"
+      />
+    </div>
+
+    <!-- Outdoor Weight Slider -->
+    <div class="space-y-1.5 p-2.5 rounded-[6px] bg-[var(--bg-canvas)] border border-[var(--border-hairline)]">
+      <div class="flex items-center justify-between text-xs">
+        <label for="weight-outdoor" class="font-medium text-[var(--text-ink)]">Balcony</label>
+        <span id="weight-outdoor-val" class="font-mono text-[var(--text-ink)] font-semibold">10%</span>
+      </div>
+      <input
+        id="weight-outdoor"
+        type="range"
+        min="0"
+        max="100"
+        value="10"
+        class="w-full accent-[var(--text-ink)] cursor-pointer"
+        aria-label="Outdoor Access Weight"
+      />
+    </div>
+
+    <!-- Parking Weight Slider -->
+    <div class="space-y-1.5 p-2.5 rounded-[6px] bg-[var(--bg-canvas)] border border-[var(--border-hairline)]">
+      <div class="flex items-center justify-between text-xs">
+        <label for="weight-parking" class="font-medium text-[var(--text-ink)]">Parking</label>
+        <span id="weight-parking-val" class="font-mono text-[var(--text-ink)] font-semibold">10%</span>
+      </div>
+      <input
+        id="weight-parking"
+        type="range"
+        min="0"
+        max="100"
+        value="10"
+        class="w-full accent-[var(--text-ink)] cursor-pointer"
+        aria-label="Parking Space Weight"
+      />
+    </div>
+  </div>
+</div>

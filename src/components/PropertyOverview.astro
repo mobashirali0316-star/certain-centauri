@@ -1,0 +1,47 @@
+---
+---
+<div class="mb-6">
+  <h2 id="i18n-property-details" class="mono-eyebrow mb-2.5">Rent Details</h2>
+
+  <div class="grid grid-cols-1 sm:grid-cols-12 gap-3.5">
+    <!-- Currency Picker -->
+    <div class="sm:col-span-4">
+      <label id="i18n-currency-label" for="currency-select" class="block text-xs font-medium text-[var(--text-body)] mb-1">
+        Currency
+      </label>
+      <select
+        id="currency-select"
+        class="w-full px-2.5 py-1.5 text-xs bg-[var(--bg-card)] border border-[var(--border-hairline)] rounded-[6px] text-[var(--text-ink)] focus:outline-none focus:border-[var(--text-ink)] transition-all cursor-pointer font-mono h-[32px]"
+      >
+        <option value="$">$ (USD)</option>
+        <option value="€">€ (EUR)</option>
+        <option value="£">£ (GBP)</option>
+        <option value="₹">₹ (INR)</option>
+        <option value="C$">C$ (CAD)</option>
+        <option value="A$">A$ (AUD)</option>
+      </select>
+    </div>
+
+    <!-- Total Base Rent -->
+    <div class="sm:col-span-8">
+      <label id="i18n-total-rent-label" for="total-rent-input" class="block text-xs font-medium text-[var(--text-body)] mb-1">
+        Total Monthly Rent
+      </label>
+      <div class="relative rounded-[6px]">
+        <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-[var(--text-mute)] font-mono text-xs" id="currency-prefix">
+          $
+        </div>
+        <input
+          id="total-rent-input"
+          type="number"
+          min="1"
+          step="10"
+          value="3600"
+          placeholder="3600"
+          class="w-full pl-7 pr-3 py-2 text-xs bg-[var(--bg-card)] border border-[var(--border-hairline)] rounded-[6px] text-[var(--text-ink)] font-mono-numbers font-semibold placeholder-[var(--text-mute)] focus:outline-none focus:border-[var(--text-ink)] transition-all h-[32px]"
+          inputmode="numeric"
+        />
+      </div>
+    </div>
+  </div>
+</div>

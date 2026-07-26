@@ -1,0 +1,226 @@
+---
+import LogoIcon from './LogoIcon.astro';
+import AuthModal from './AuthModal.astro';
+---
+<header class="border-b border-[var(--border-hairline)] bg-[var(--bg-canvas)]/90 backdrop-blur-md sticky top-0 z-40">
+  <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-14 flex items-center justify-between gap-2">
+    <!-- Brand Logo & Main MPA Navigation Links -->
+    <div class="flex items-center gap-3 sm:gap-6">
+      <a href="/" class="flex items-center gap-2 group focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[var(--text-ink)] rounded p-0.5 shrink-0">
+        <div class="w-7 h-7 rounded-lg bg-[var(--text-ink)] text-[var(--bg-card)] flex items-center justify-center p-0.5 shadow-sm group-hover:scale-105 transition-transform">
+          <LogoIcon class="w-full h-full text-[var(--text-ink)]" />
+        </div>
+        <span class="font-bold text-sm tracking-tight text-[var(--text-ink)] group-hover:text-[var(--text-mute)] transition-colors">RentDivider</span>
+      </a>
+
+      <!-- Visible Crawlable Header MPA Links -->
+      <nav class="hidden md:flex items-center gap-4 text-xs font-semibold text-[var(--text-body)]">
+        <a href="/dashboard" class="hover:text-[var(--text-ink)] transition-colors">Dashboard</a>
+        <a href="/history" class="hover:text-[var(--text-ink)] transition-colors">History</a>
+        <a href="/profile" class="hover:text-[var(--text-ink)] transition-colors">Profile</a>
+      </nav>
+    </div>
+
+    <!-- Nav Controls (Theme, Language, Presets, Share, Auth) -->
+    <div class="flex items-center gap-1.5 sm:gap-2 shrink-0 py-1">
+      <!-- Language Dropdown (International SEO URL Routing) -->
+      <select
+        id="lang-select"
+        class="px-2 py-1 text-xs font-semibold bg-[var(--bg-card)] border border-[var(--border-hairline)] rounded-[6px] text-[var(--text-ink)] focus:outline-none focus:border-[var(--text-ink)] cursor-pointer font-mono shrink-0"
+        aria-label="Select Language"
+      >
+        <option value="en">EN</option>
+        <option value="es">ES</option>
+        <option value="fr">FR</option>
+        <option value="de">DE</option>
+        <option value="hi">HI</option>
+      </select>
+
+      <!-- Dark Mode Sun/Moon Toggle -->
+      <button
+        id="theme-toggle-btn"
+        type="button"
+        class="p-1.5 text-xs font-medium bg-[var(--bg-card)] border border-[var(--border-hairline)] rounded-[6px] text-[var(--text-ink)] hover:bg-[var(--bg-subtle)] transition-all cursor-pointer shrink-0"
+        aria-label="Toggle light/dark theme"
+        title="Toggle Light / Dark Mode"
+      >
+        <!-- Sun Icon -->
+        <svg id="theme-sun-icon" xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="5"/>
+          <line x1="12" y1="1" x2="12" y2="3"/>
+          <line x1="12" y1="21" x2="12" y2="23"/>
+          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+          <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+          <line x1="1" y1="12" x2="3" y2="12"/>
+          <line x1="21" y1="12" x2="23" y2="12"/>
+          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+          <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+        </svg>
+        <!-- Moon Icon -->
+        <svg id="theme-moon-icon" xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+        </svg>
+      </button>
+
+      <button
+        id="open-presets-btn"
+        type="button"
+        class="hidden sm:inline-flex px-2.5 sm:px-3 py-1 text-xs font-medium text-[var(--text-ink)] bg-[var(--bg-card)] border border-[var(--border-hairline)] rounded-[6px] hover:bg-[var(--bg-subtle)] transition-all cursor-pointer shrink-0"
+        aria-label="Open Presets"
+      >
+        <span id="nav-presets-text">Presets</span>
+      </button>
+
+      <button
+        id="open-share-btn"
+        type="button"
+        class="px-3 sm:px-3.5 py-1 text-xs font-semibold text-[var(--btn-primary-text)] bg-[var(--btn-primary-bg)] hover:opacity-90 rounded-full transition-all cursor-pointer shrink-0 shadow-xs"
+        aria-label="Share Split"
+      >
+        <span id="nav-share-text">Share</span>
+      </button>
+
+      <div class="w-[1px] h-5 bg-[var(--border-hairline)] mx-1"></div>
+
+      <!-- Auth Controls -->
+      <!-- Logged Out -->
+      <div id="header-logged-out" class="hidden items-center gap-1.5 sm:gap-2">
+        <button
+          id="nav-login-btn"
+          type="button"
+          class="px-2.5 sm:px-3 py-1 text-xs font-semibold text-[var(--text-ink)] bg-[var(--bg-card)] border border-[var(--border-hairline)] hover:bg-[var(--bg-subtle)] rounded-[6px] transition-all cursor-pointer shrink-0"
+        >
+          Login
+        </button>
+        <button
+          id="nav-signup-btn"
+          type="button"
+          class="hidden sm:inline-flex px-2.5 sm:px-3 py-1 text-xs font-semibold text-[var(--btn-primary-text)] bg-[var(--btn-primary-bg)] hover:opacity-90 rounded-[6px] transition-all cursor-pointer shrink-0"
+        >
+          Sign Up
+        </button>
+      </div>
+
+      <!-- Logged In (Avatar + Dropdown) -->
+      <div id="header-logged-in" class="hidden relative">
+        <button
+          id="header-user-menu-btn"
+          type="button"
+          class="flex items-center justify-center w-8 h-8 rounded-full border border-[var(--border-hairline)] hover:border-[var(--text-ink)] transition-all overflow-hidden cursor-pointer focus:outline-none"
+          aria-expanded="false"
+          aria-haspopup="true"
+        >
+          <img id="header-user-avatar" src="" alt="User avatar" class="hidden w-full h-full object-cover" />
+          <div id="header-user-initial" class="w-full h-full bg-[var(--bg-subtle)] text-[var(--text-ink)] flex items-center justify-center text-xs font-semibold uppercase font-mono">
+            U
+          </div>
+        </button>
+
+        <!-- Dropdown Menu -->
+        <div
+          id="header-user-dropdown"
+          class="hidden absolute right-0 mt-2 w-48 bg-[var(--bg-card)] border border-[var(--border-hairline)] rounded-[8px] shadow-lg py-1 z-50 text-xs font-medium"
+        >
+          <div class="px-3 py-2 border-b border-[var(--border-hairline)]">
+            <p id="header-user-name" class="font-bold text-[var(--text-ink)] truncate"></p>
+            <p id="header-user-email" class="text-[10px] text-[var(--text-mute)] truncate"></p>
+          </div>
+          <a href="/dashboard" class="block px-3 py-1.5 text-[var(--text-body)] hover:text-[var(--text-ink)] hover:bg-[var(--bg-subtle)]">Dashboard</a>
+          <a href="/history" class="block px-3 py-1.5 text-[var(--text-body)] hover:text-[var(--text-ink)] hover:bg-[var(--bg-subtle)]">History</a>
+          <a href="/profile" class="block px-3 py-1.5 text-[var(--text-body)] hover:text-[var(--text-ink)] hover:bg-[var(--bg-subtle)]">Profile Settings</a>
+          <button
+            id="header-signout-btn"
+            type="button"
+            class="w-full text-left px-3 py-1.5 text-[var(--text-body)] hover:text-[var(--text-ink)] hover:bg-[var(--bg-subtle)] border-t border-[var(--border-hairline)] mt-1 cursor-pointer"
+          >
+            Sign Out
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<AuthModal />
+
+<script>
+  import { supabase } from '../lib/supabaseClient';
+
+  const loggedOutContainer = document.getElementById('header-logged-out');
+  const loggedInContainer = document.getElementById('header-logged-in');
+  const userMenuBtn = document.getElementById('header-user-menu-btn');
+  const userDropdown = document.getElementById('header-user-dropdown');
+  const userAvatar = document.getElementById('header-user-avatar') as HTMLImageElement;
+  const userInitial = document.getElementById('header-user-initial');
+  const userNameEl = document.getElementById('header-user-name');
+  const userEmailEl = document.getElementById('header-user-email');
+  const signoutBtn = document.getElementById('header-signout-btn');
+  const loginBtn = document.getElementById('nav-login-btn');
+  const signupBtn = document.getElementById('nav-signup-btn');
+
+  // Open auth modal on click
+  loginBtn?.addEventListener('click', () => {
+    (window as any).openAuthModal?.('login');
+  });
+  signupBtn?.addEventListener('click', () => {
+    (window as any).openAuthModal?.('signup');
+  });
+
+  // Toggle user dropdown
+  userMenuBtn?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const isHidden = userDropdown?.classList.contains('hidden');
+    if (isHidden) {
+      userDropdown?.classList.remove('hidden');
+      userMenuBtn.setAttribute('aria-expanded', 'true');
+    } else {
+      userDropdown?.classList.add('hidden');
+      userMenuBtn.setAttribute('aria-expanded', 'false');
+    }
+  });
+
+  // Close dropdown on click outside
+  document.addEventListener('click', () => {
+    userDropdown?.classList.add('hidden');
+    userMenuBtn?.setAttribute('aria-expanded', 'false');
+  });
+
+  // Handle Auth State Changes
+  supabase.auth.onAuthStateChange(async (event, session) => {
+    if (session && session.user) {
+      const user = session.user;
+      
+      // Update UI with user info
+      if (userNameEl) userNameEl.textContent = user.user_metadata?.full_name || user.email?.split('@')[0] || 'User';
+      if (userEmailEl) userEmailEl.textContent = user.email || '';
+
+      // Avatar
+      if (user.user_metadata?.avatar_url) {
+        if (userAvatar) {
+          userAvatar.src = user.user_metadata.avatar_url;
+          userAvatar.classList.remove('hidden');
+        }
+        if (userInitial) userInitial.classList.add('hidden');
+      } else {
+        if (userAvatar) userAvatar.classList.add('hidden');
+        if (userInitial) {
+          userInitial.textContent = (user.email?.[0] || 'U');
+          userInitial.classList.remove('hidden');
+        }
+      }
+
+      loggedOutContainer?.classList.add('hidden');
+      loggedOutContainer?.classList.remove('flex');
+      loggedInContainer?.classList.remove('hidden');
+    } else {
+      loggedOutContainer?.classList.remove('hidden');
+      loggedOutContainer?.classList.add('flex');
+      loggedInContainer?.classList.add('hidden');
+    }
+  });
+
+  signoutBtn?.addEventListener('click', async () => {
+    await supabase.auth.signOut();
+    window.location.href = '/';
+  });
+</script>

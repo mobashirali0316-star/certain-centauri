@@ -1,0 +1,98 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import FAQSection from '../components/FAQSection.astro';
+---
+
+<Layout
+  title="Rent Splitting Math Guide & FAQ — RentDivider"
+  description="Comprehensive guide on how to calculate fair rent split between roommates. Learn about room size math, master bedroom weighting, and utility splits."
+>
+  <Header />
+
+  <main id="main-content" class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <!-- Breadcrumb -->
+    <div class="flex items-center gap-2 text-xs text-neutral-400 mb-6 font-mono">
+      <a href="/" class="hover:text-emerald-400 transition-colors">Calculator</a>
+      <span>/</span>
+      <span class="text-white">Fairness Guide & FAQ</span>
+    </div>
+
+    <!-- Hero Header -->
+    <div class="mb-12 border-b border-neutral-800 pb-10">
+      <span class="px-3 py-1 text-xs font-semibold uppercase tracking-wider bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 rounded-full">
+        Complete Guide
+      </span>
+      <h1 class="text-3xl sm:text-5xl font-extrabold text-white tracking-tight mt-4 text-balance">
+        The Science of Fair Roommate Rent Splitting
+      </h1>
+      <p class="text-base text-neutral-400 mt-4 leading-relaxed max-w-3xl">
+        Why splitting total rent equally leads to roommate conflict, how mathematical factor weighting works, and how to create a transparent agreement everyone respects.
+      </p>
+    </div>
+
+    <!-- Article Content -->
+    <article class="prose prose-invert max-w-none space-y-8 text-neutral-300 text-sm leading-relaxed">
+      <div class="vercel-card p-6 sm:p-8">
+        <h2 class="text-xl font-bold text-white mb-3 flex items-center gap-2">
+          <span class="p-1 rounded bg-emerald-500/10 text-emerald-400">01</span>
+          The Myth of the Equal Split
+        </h2>
+        <p class="text-neutral-400">
+          When moving into a multi-bedroom apartment, many roommate groups default to simply taking the total rent and dividing it by the number of bedrooms. While simple, this approach almost always creates hidden resentment.
+        </p>
+        <p class="text-neutral-400 mt-3">
+          Rarely are all bedrooms created equal. One roommate might enjoy a 250 sq ft master suite with an ensuite bath, walk-in closet, and private balcony, while another roommate lives in a 120 sq ft bedroom with a shared bath down the hall. Equal rent forces the occupant of the smaller room to subsidize the luxury features of the master suite.
+        </p>
+      </div>
+
+      <div class="vercel-card p-6 sm:p-8">
+        <h2 class="text-xl font-bold text-white mb-3 flex items-center gap-2">
+          <span class="p-1 rounded bg-emerald-500/10 text-emerald-400">02</span>
+          How Multi-Factor Weighting Works
+        </h2>
+        <p class="text-neutral-400">
+          RentDivider uses a weighted scoring algorithm that evaluates space and perks independently:
+        </p>
+        <ul class="list-disc pl-5 mt-3 space-y-2 text-neutral-400">
+          <li><strong class="text-white">Square Footage (Area):</strong> Evaluates individual bedroom square footage relative to the apartment average.</li>
+          <li><strong class="text-white">Private Bathroom Access:</strong> Differentiates between a private ensuite bath, private detached bath, and shared bath.</li>
+          <li><strong class="text-white">Storage & Closet Size:</strong> Accounts for walk-in closets versus standard or minimal storage.</li>
+          <li><strong class="text-white">Parking & Balcony Access:</strong> Factoring in dedicated garage parking spaces, driveway access, or private outdoor balconies.</li>
+        </ul>
+      </div>
+
+      <div class="vercel-card p-6 sm:p-8">
+        <h2 class="text-xl font-bold text-white mb-3 flex items-center gap-2">
+          <span class="p-1 rounded bg-emerald-500/10 text-emerald-400">03</span>
+          Handling Utilities vs Base Rent
+        </h2>
+        <p class="text-neutral-400">
+          A common mistake is bundling variable utilities (electricity, water, internet, gas) into the room amenity calculation. Utilities represent shared consumption and should be divided equally among all housemates, while base rent should reflect physical room value.
+        </p>
+      </div>
+    </article>
+
+    <!-- FAQ Component -->
+    <FAQSection />
+
+    <!-- CTA Box -->
+    <div class="mt-16 p-8 rounded-2xl bg-gradient-to-r from-emerald-950/60 to-neutral-900 border border-emerald-500/30 text-center">
+      <h3 class="text-2xl font-bold text-white mb-2">Ready to calculate your fair rent split?</h3>
+      <p class="text-xs text-neutral-400 mb-6">Zero signups required. Takes under 60 seconds.</p>
+      <a
+        href="/"
+        class="inline-flex items-center gap-2 px-6 py-3 text-sm font-semibold bg-emerald-400 hover:bg-emerald-300 text-neutral-950 rounded-lg shadow-lg shadow-emerald-400/20 transition-all"
+      >
+        <span>Open Rent Split Calculator</span>
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="5" y1="12" x2="19" y2="12"/>
+          <polyline points="12 5 19 12 12 19"/>
+        </svg>
+      </a>
+    </div>
+  </main>
+
+  <Footer />
+</Layout>

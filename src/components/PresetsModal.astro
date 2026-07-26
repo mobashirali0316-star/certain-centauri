@@ -1,0 +1,49 @@
+---
+import { PRESETS } from '../lib/presets';
+---
+<div
+  id="presets-modal"
+  class="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-xs p-4 hidden opacity-0 transition-opacity duration-150"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="presets-modal-title"
+>
+  <div class="vercel-card w-full max-w-lg p-5 shadow-2xl relative border border-[#ebebeb] bg-white">
+    <!-- Close Button -->
+    <button
+      id="close-presets-modal-btn"
+      type="button"
+      class="absolute top-4 right-4 text-[#8f8f8f] hover:text-[#171717] p-1 rounded hover:bg-[#f2f2f2] transition-colors cursor-pointer"
+      aria-label="Close Presets Modal"
+    >
+      ✕
+    </button>
+
+    <div class="mb-4">
+      <h3 id="presets-modal-title" class="text-sm font-bold text-[#171717]">Select Setup Preset</h3>
+      <p class="text-xs text-[#4d4d4d]">Pre-fill property layout templates</p>
+    </div>
+
+    <div class="space-y-2">
+      {PRESETS.map(preset => (
+        <button
+          type="button"
+          class="preset-item-btn w-full p-3 rounded-[6px] bg-[#fafafa] border border-[#ebebeb] hover:border-[#171717] text-left transition-all cursor-pointer group"
+          data-preset-id={preset.id}
+        >
+          <div class="flex items-center justify-between mb-1">
+            <h4 class="text-xs font-bold text-[#171717] group-hover:text-[#0070f3]">
+              {preset.name}
+            </h4>
+            <span class="text-xs font-mono text-[#171717]">
+              ${preset.totalRent.toLocaleString()}/mo
+            </span>
+          </div>
+          <p class="text-[11px] text-[#4d4d4d]">
+            {preset.description}
+          </p>
+        </button>
+      ))}
+    </div>
+  </div>
+</div>

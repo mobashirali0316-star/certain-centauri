@@ -1,0 +1,63 @@
+---
+export const faqs = [
+  {
+    question: "How does RentDivider calculate fair rent for master bedrooms with private bathrooms?",
+    answer: "RentDivider uses a multi-factor weighting algorithm. It weighs bedroom square footage alongside room feature scores (private bathroom, walk-in closet, private balcony, garage parking). You can adjust factor weight sliders to reflect your group's priorities."
+  },
+  {
+    question: "Why is an equal rent split often unfair?",
+    answer: "An equal split assumes all rooms are identical. If one roommate gets a 250 sq ft master suite with a private bath while another gets a 120 sq ft room with a shared bath, paying equal rent creates resentment. RentDivider calculates the mathematical value of each perk."
+  },
+  {
+    question: "How should shared utilities and expenses be handled?",
+    answer: "Utilities (electricity, gas, internet, water) represent shared consumption and should be divided equally among all housemates. RentDivider lets you list utilities separately so room amenities affect rent while utilities remain cleanly divided."
+  },
+  {
+    question: "Can I save and share our rent split with my roommates?",
+    answer: "Yes! RentDivider generates a 1-click shareable URL that encodes your exact setup directly into the link hash — no signups or accounts required. You can also copy a formatted text message or download a CSV spreadsheet."
+  },
+  {
+    question: "How to split rent 60/40?",
+    answer: "A 60/40 rent split is commonly used when one roommate occupies a significantly larger master suite or when a couple shares a room. In a $3,000/mo apartment, Roommate A pays 60% ($1,800) and Roommate B pays 40% ($1,200). Use our rent split calculator percentage options to set custom ratios."
+  },
+  {
+    question: "How to calculate 2.5 monthly rent?",
+    answer: "To calculate 2.5 times monthly rent (standard income requirement for leasing), multiply total monthly rent by 2.5. For example, if monthly rent is $2,000, the required household gross monthly income is $5,000 ($2,000 × 2.5)."
+  },
+  {
+    question: "How to decide rent split?",
+    answer: "To decide a rent split fairly, start by measuring individual room square footages, cataloging private amenities (private bath, balcony, parking), and using a free online roommate rent split calculator to establish a neutral mathematical baseline."
+  },
+  {
+    question: "What is the formula for calculating rent?",
+    answer: "The room size rent split formula is: Roommate Rent = Total Rent × (Personal Room Sq Ft ÷ Total Bedroom Sq Ft). In advanced multi-factor mode, amenity value points (bathrooms, parking, closets) are added to the room score before dividing total rent."
+  }
+];
+---
+<section class="mt-12 pt-10 border-t border-[var(--border-hairline)]">
+  <div class="max-w-2xl mx-auto mb-8 text-center">
+    <span class="mono-eyebrow">Fairness Guide</span>
+    <h2 class="text-2xl sm:text-3xl font-extrabold text-[var(--text-ink)] tracking-tighter mt-2">
+      Frequently Asked Questions
+    </h2>
+    <p class="text-xs sm:text-sm text-[var(--text-body)] mt-1.5">
+      Click any question below to expand the answer dropdown.
+    </p>
+  </div>
+
+  <div class="space-y-3 max-w-4xl mx-auto">
+    {faqs.map(faq => (
+      <details class="vercel-card p-4 sm:p-5 group cursor-pointer select-none transition-all">
+        <summary class="flex items-center justify-between gap-3 text-xs sm:text-sm font-semibold text-[var(--text-ink)] list-none focus:outline-none">
+          <span class="flex-1">{faq.question}</span>
+          <span class="text-[var(--text-mute)] group-hover:text-[var(--text-ink)] text-[10px] font-mono transition-transform duration-200 group-open:rotate-180 shrink-0">
+            ▼
+          </span>
+        </summary>
+        <div class="mt-3 pt-3 border-t border-[var(--border-hairline)] text-xs text-[var(--text-body)] leading-relaxed">
+          {faq.answer}
+        </div>
+      </details>
+    ))}
+  </div>
+</section>
