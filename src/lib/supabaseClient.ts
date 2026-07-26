@@ -14,6 +14,7 @@ const dummyClient: any = {
     getSession: async () => ({ data: { session: null }, error: null }),
     getUser: async () => ({ data: { user: null }, error: null }),
     signInWithPassword: async () => ({ data: {}, error: new Error('Supabase is not configured. Please add PUBLIC_SUPABASE_URL and PUBLIC_SUPABASE_ANON_KEY to your .env file.') }),
+    signInWithOAuth: async () => ({ data: {}, error: new Error('Supabase is not configured. Please add PUBLIC_SUPABASE_URL and PUBLIC_SUPABASE_ANON_KEY to your .env file.') }),
     signUp: async () => ({ data: {}, error: new Error('Supabase is not configured. Please add PUBLIC_SUPABASE_URL and PUBLIC_SUPABASE_ANON_KEY to your .env file.') }),
     signOut: async () => ({ error: null }),
     resetPasswordForEmail: async () => ({ error: new Error('Supabase is not configured. Please add PUBLIC_SUPABASE_URL and PUBLIC_SUPABASE_ANON_KEY to your .env file.') }),
