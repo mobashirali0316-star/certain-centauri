@@ -314,6 +314,6 @@ export async function downloadPDF(
   doc.text('Calculated fairly using RentDivider (rentdivider.com) — Zero arguments, fair splitting. ✨', pageWidth / 2, pageHeight - 15, { align: 'center' });
 
   // Save the PDF
-  const filename = `${propertyName.toLowerCase().replace(/[^a-z0-9]/g, '-')}-rent-split.pdf`;
+  const filename = 'RENT SPLIT REPORT.pdf';
   doc.save(filename);
 }
