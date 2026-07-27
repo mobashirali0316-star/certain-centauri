@@ -7,35 +7,8 @@
       <p id="results-method-subtitle" class="text-xs text-[var(--text-mute)]">Equal Split Mode</p>
     </div>
 
-    <!-- View Switcher & Actions -->
+    <!-- Actions -->
     <div class="flex items-center gap-1.5 sm:gap-2">
-      <div class="inline-flex p-0.5 bg-[var(--bg-canvas)] border border-[var(--border-hairline)] rounded-[6px]" role="group" aria-label="Results View Options">
-        <button
-          id="view-card-btn"
-          type="button"
-          class="px-2.5 py-1 text-xs font-semibold rounded-[4px] bg-[var(--text-ink)] text-[var(--bg-card)] transition-all cursor-pointer"
-          aria-pressed="true"
-        >
-          <span id="i18n-cards-view">Cards</span>
-        </button>
-        <button
-          id="view-table-btn"
-          type="button"
-          class="px-2.5 py-1 text-xs font-medium text-[var(--text-body)] hover:text-[var(--text-ink)] rounded-[4px] transition-all cursor-pointer"
-          aria-pressed="false"
-        >
-          <span id="i18n-table-view">Table</span>
-        </button>
-      </div>
-
-      <button
-        id="export-csv-btn"
-        type="button"
-        class="px-2.5 py-1 text-xs font-medium bg-[var(--bg-card)] border border-[var(--border-hairline)] hover:bg-[var(--bg-subtle)] text-[var(--text-ink)] rounded-[6px] transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[var(--text-ink)]"
-        title="Download CSV"
-      >
-        CSV
-      </button>
       <button
         id="save-calculation-btn"
         type="button"
@@ -91,23 +64,7 @@
     <!-- Dynamic Cards injected client-side -->
   </div>
 
-  <!-- Table View Container (Hidden by default) -->
-  <div id="results-table-container" class="hidden overflow-x-auto border border-[var(--border-hairline)] rounded-[6px] bg-[var(--bg-card)]">
-    <table class="w-full text-left text-xs text-[var(--text-ink)]">
-      <thead class="bg-[var(--bg-canvas)] text-[var(--text-mute)] uppercase tracking-wider text-[10px] border-b border-[var(--border-hairline)] font-semibold">
-        <tr>
-          <th scope="col" class="py-2 px-3">Roommate</th>
-          <th scope="col" class="py-2 px-3 text-right">Rent</th>
-          <th scope="col" class="py-2 px-3 text-right">Utilities</th>
-          <th scope="col" class="py-2 px-3 text-right font-bold text-[var(--text-ink)]">Total</th>
-          <th scope="col" class="py-2 px-3 text-right">%</th>
-        </tr>
-      </thead>
-      <tbody id="results-table-body" class="divide-y divide-[var(--border-hairline)] font-mono-numbers">
-        <!-- Injected dynamically -->
-      </tbody>
-    </table>
-  </div>
+
 
   <!-- Calculation Note -->
   <div class="mt-4 p-3 rounded-[6px] bg-[var(--bg-canvas)] border border-[var(--border-hairline)] text-xs text-[var(--text-body)] space-y-1">

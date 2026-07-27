@@ -242,6 +242,13 @@ const pageDescriptions: Record<Language, string> = {
           >
             Download PDF
           </button>
+          <button
+            id="download-csv-btn"
+            type="button"
+            class="w-full sm:w-auto px-6 py-2.5 text-xs font-semibold bg-[var(--bg-canvas)] border border-[var(--border-hairline)] text-[var(--text-ink)] rounded-[6px] hover:bg-[var(--bg-subtle)] transition-all cursor-pointer shadow-xs"
+          >
+            Download CSV
+          </button>
         </div>
       </div>
     </div>
@@ -361,6 +368,7 @@ const pageDescriptions: Record<Language, string> = {
   const step3NextBtn = document.getElementById('step-3-next-btn');
   const resultsEditBtn = document.getElementById('results-edit-btn');
   const downloadPdfBtn = document.getElementById('download-pdf-btn');
+  const downloadCsvBtn = document.getElementById('download-csv-btn');
 
   function init() {
     setupThemeIcons();
@@ -1129,6 +1137,10 @@ const pageDescriptions: Record<Language, string> = {
     }
 
     if (saveCalculationBtn) saveCalculationBtn.addEventListener('click', saveCalculation);
+
+    if (downloadCsvBtn) {
+      downloadCsvBtn.addEventListener('click', triggerCsv);
+    }
 
     if (downloadPdfBtn) {
       downloadPdfBtn.addEventListener('click', async () => {
