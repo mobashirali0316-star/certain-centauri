@@ -101,7 +101,7 @@ export function getDefaultState(): AppState {
     }
   }
   return {
-    propertyName: 'Oakwood Apartments — Unit 4B',
+    propertyName: 'Rent Bill',
     currencySymbol: localCurrency,
     totalRent: defaultPreset.totalRent,
     method: 'equal', // Default visible immediately to Equal Split
@@ -146,7 +146,7 @@ export function decodeStateFromUrl(): AppState | null {
     const compactState = JSON.parse(jsonStr);
 
     return {
-      propertyName: compactState.pn || 'Shared Rental',
+      propertyName: compactState.pn || 'Rent Bill',
       currencySymbol: compactState.cs || '$',
       totalRent: compactState.tr || 3000,
       method: compactState.m || 'equal',

@@ -1103,11 +1103,31 @@ const pageDescriptions: Record<Language, string> = {
           if (error) throw error;
           showNotification('Calculation updated successfully!', 'success');
         } else {
+          // Auto-increment default name if saving multiple Rent Bills
+          let targetTitle = state.propertyName;
+          if (targetTitle === 'Rent Bill') {
+            const { data: existingCalcs, error: fetchError } = await supabase
+              .from('calculations')
+              .select('title')
+              .eq('user_id', user.id);
+            if (!fetchError && existingCalcs) {
+              const titles = existingCalcs.map(c => c.title);
+              if (titles.includes('Rent Bill')) {
+                let index = 2;
+                while (titles.includes(`Rent Bill ${index}`)) {
+                  index++;
+                }
+                targetTitle = `Rent Bill ${index}`;
+                state.propertyName = targetTitle;
+              }
+            }
+          }
+
           const { data, error } = await supabase
             .from('calculations')
             .insert({
               user_id: user.id,
-              title: state.propertyName,
+              title: targetTitle,
               currency: state.currencySymbol,
               rent_amount: state.totalRent,
               utilities: state.utilities.reduce((sum, u) => sum + u.amount, 0),
