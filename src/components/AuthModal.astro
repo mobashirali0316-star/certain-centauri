@@ -263,7 +263,14 @@
           email,
           password,
         });
-        if (error) throw error;
+        if (error) {
+          if (error.message === 'Invalid login credentials') {
+            setMode('signup');
+            showAlert("No account found or invalid credentials. Switched to 'Sign Up'.", 'error');
+            return;
+          }
+          throw error;
+        }
 
         // Login successful
         showAlert('Logged in successfully!', 'success');
@@ -281,7 +288,14 @@
           email,
           password,
         });
-        if (error) throw error;
+        if (error) {
+          if (error.message.toLowerCase().includes('already registered') || error.message.toLowerCase().includes('already exists')) {
+            setMode('login');
+            showAlert("Account already exists! Switched to 'Sign In'.", 'error');
+            return;
+          }
+          throw error;
+        }
 
         if (data.session) {
           showAlert('Account created & logged in!', 'success');
@@ -306,7 +320,7 @@
     } finally {
       isLoading = false;
       submitAuthBtn!.removeAttribute('disabled');
-      setMode(currentMode); // restores text
+      setMode(currentMode); // restores text for current active mode
     }
   });
 </script>
