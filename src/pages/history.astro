@@ -275,34 +275,68 @@ import Footer from '../components/Footer.astro';
       if (groupList) {
         g.calculations.forEach(c => {
           const item = document.createElement('div');
-          item.className = 'vercel-card p-4 bg-[var(--bg-card)] hover:border-[var(--text-ink)] transition-all cursor-pointer space-y-2';
-          
-          item.addEventListener('click', () => {
-            loadCalculation(c);
-          });
+          item.className = 'vercel-card bg-[var(--bg-card)] overflow-hidden transition-all';
 
           const createdTime = new Date(c.created_at).toLocaleDateString('en-US', {
             month: 'short',
             day: 'numeric'
           });
 
-          item.innerHTML = `
-            <div class="flex justify-between items-start gap-2">
-              <div>
-                <h4 class="font-bold text-xs text-[var(--text-ink)] truncate max-w-[150px]">${c.title}</h4>
-                <p class="text-[10px] text-[var(--text-mute)]">Saved: ${createdTime}</p>
+          let roommatesHtml = '';
+          if (c.individual_shares && Array.isArray(c.individual_shares)) {
+            roommatesHtml = c.individual_shares.map(r => `
+              <div class="flex items-center justify-between text-xs py-1.5 border-b border-[var(--border-hairline)] last:border-0 font-mono-numbers">
+                <span class="font-semibold text-[var(--text-ink)]">${r.name}</span>
+                <span class="text-[var(--text-body)]">
+                  Rent: ${formatCurrency(r.rentShare, c.currency)} + Util: ${formatCurrency(r.utilityShare, c.currency)} = <span class="font-bold text-[var(--text-ink)]">${formatCurrency(r.totalShare, c.currency)}</span>
+                </span>
               </div>
-              <span class="text-xs font-bold text-[var(--text-ink)] font-mono-numbers">
-                ${formatCurrency(c.rent_amount + c.utilities, c.currency)}
-              </span>
+            `).join('');
+          } else {
+            roommatesHtml = `<p class="text-xs text-[var(--text-mute)]">No roommate details available.</p>`;
+          }
+
+          const roommatesCount = (c.roommates && Array.isArray(c.roommates)) ? c.roommates.length : 0;
+
+          item.innerHTML = `
+            <!-- Clickable Header Row -->
+            <div class="p-4 cursor-pointer hover:bg-[var(--bg-subtle)] transition-colors select-none" id="history-header-${c.id}">
+              <div class="flex justify-between items-start gap-2">
+                <div>
+                  <h4 class="font-bold text-xs text-[var(--text-ink)] truncate max-w-[150px]">${c.title}</h4>
+                  <p class="text-[10px] text-[var(--text-mute)]">Saved: ${createdTime} • <span class="underline decoration-dotted text-[var(--text-body)]">Details</span></p>
+                </div>
+                <span class="text-xs font-bold text-[var(--text-ink)] font-mono-numbers">
+                  ${formatCurrency(c.rent_amount + c.utilities, c.currency)}
+                </span>
+              </div>
+              
+              <div class="pt-2 mt-2 border-t border-[var(--border-hairline)] flex items-center justify-between text-[10px] text-[var(--text-body)] font-mono">
+                <span>${roommatesCount} Roommates</span>
+                <span class="capitalize">${c.calculation_method} Split</span>
+              </div>
             </div>
-            
-            <div class="pt-2 border-t border-[var(--border-hairline)] flex items-center justify-between text-[10px] text-[var(--text-body)] font-mono">
-              <span>${c.roommates.length} Roommates</span>
-              <span class="capitalize">${c.calculation_method} Split</span>
+
+            <!-- Collapsible Details Panel -->
+            <div id="history-panel-${c.id}" class="hidden px-4 pb-4 pt-1 border-t border-[var(--border-hairline)] bg-[var(--bg-canvas)]">
+              <div class="space-y-1">
+                ${roommatesHtml}
+              </div>
             </div>
           `;
           groupList.appendChild(item);
+
+          // Add click listener for detail toggling
+          const header = item.querySelector(`#history-header-${c.id}`);
+          const panel = item.querySelector(`#history-panel-${c.id}`);
+          header?.addEventListener('click', () => {
+            const isHidden = panel?.classList.contains('hidden');
+            if (isHidden) {
+              panel?.classList.remove('hidden');
+            } else {
+              panel?.classList.add('hidden');
+            }
+          });
         });
       }
     });

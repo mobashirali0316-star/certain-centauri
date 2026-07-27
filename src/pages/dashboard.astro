@@ -229,7 +229,7 @@ import Footer from '../components/Footer.astro';
 
     filtered.forEach(c => {
       const card = document.createElement('div');
-      card.className = 'vercel-card p-4.5 bg-[var(--bg-card)] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4';
+      card.className = 'vercel-card bg-[var(--bg-card)] overflow-hidden transition-all';
       
       const createdDateStr = new Date(c.created_at).toLocaleDateString('en-US', {
         month: 'short',
@@ -239,77 +239,88 @@ import Footer from '../components/Footer.astro';
 
       const totalSplit = formatCurrency(c.rent_amount + c.utilities, c.currency);
 
-      card.innerHTML = `
-        <div class="space-y-1 w-full min-w-0">
-          <div class="flex items-center gap-2">
-            <h3 class="font-bold text-[var(--text-ink)] text-sm truncate" id="title-text-${c.id}">${c.title}</h3>
-            <span class="text-[10px] font-mono font-semibold uppercase px-1.5 py-0.5 rounded bg-[var(--bg-subtle)] text-[var(--text-body)] shrink-0 border border-[var(--border-hairline)]">
-              ${c.calculation_method === 'equal' ? 'Equal' : c.calculation_method === 'size' ? 'Size' : 'Weighted'}
+      let roommatesHtml = '';
+      if (c.individual_shares && Array.isArray(c.individual_shares)) {
+        roommatesHtml = c.individual_shares.map(r => `
+          <div class="flex items-center justify-between text-xs py-1.5 border-b border-[var(--border-hairline)] last:border-0 font-mono-numbers">
+            <span class="font-semibold text-[var(--text-ink)]">${r.name}</span>
+            <span class="text-[var(--text-body)]">
+              Rent: ${formatCurrency(r.rentShare, c.currency)} + Util: ${formatCurrency(r.utilityShare, c.currency)} = <span class="font-bold text-[var(--text-ink)]">${formatCurrency(r.totalShare, c.currency)}</span>
             </span>
           </div>
-          <p class="text-xs text-[var(--text-body)] font-mono-numbers">
-            Rent: ${formatCurrency(c.rent_amount, c.currency)} • Util: ${formatCurrency(c.utilities, c.currency)} • <span class="font-bold text-[var(--text-ink)]">Total: ${totalSplit}</span>
-          </p>
-          <p class="text-[10px] text-[var(--text-mute)] font-mono">
-            Saved on ${createdDateStr}
-          </p>
+        `).join('');
+      } else {
+        roommatesHtml = `<p class="text-xs text-[var(--text-mute)]">No roommate details available.</p>`;
+      }
+
+      card.innerHTML = `
+        <!-- Clickable Header Row -->
+        <div class="p-4.5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 cursor-pointer hover:bg-[var(--bg-subtle)] transition-colors select-none" id="card-header-${c.id}">
+          <div class="space-y-1 w-full min-w-0">
+            <div class="flex items-center gap-2">
+              <h3 class="font-bold text-[var(--text-ink)] text-sm truncate" id="title-text-${c.id}">${c.title}</h3>
+              <span class="text-[10px] font-mono font-semibold uppercase px-1.5 py-0.5 rounded bg-[var(--bg-subtle)] text-[var(--text-body)] shrink-0 border border-[var(--border-hairline)]">
+                ${c.calculation_method === 'equal' ? 'Equal' : c.calculation_method === 'size' ? 'Size' : 'Weighted'}
+              </span>
+            </div>
+            <p class="text-xs text-[var(--text-body)] font-mono-numbers">
+              Rent: ${formatCurrency(c.rent_amount, c.currency)} • Util: ${formatCurrency(c.utilities, c.currency)} • <span class="font-bold text-[var(--text-ink)]">Total: ${totalSplit}</span>
+            </p>
+            <p class="text-[10px] text-[var(--text-mute)] font-mono flex items-center gap-1">
+              <span>Saved on ${createdDateStr}</span>
+              <span class="text-[8px]">•</span>
+              <span class="text-[var(--text-body)] underline decoration-dotted">Click to view details</span>
+            </p>
+          </div>
+
+          <!-- Actions -->
+          <div class="flex items-center gap-2 w-full sm:w-auto shrink-0 justify-end border-t border-[var(--border-hairline)] sm:border-t-0 pt-3 sm:pt-0" onclick="event.stopPropagation()">
+            <button
+              class="rename-btn p-1.5 rounded-[6px] text-xs font-medium bg-[var(--bg-card)] border border-[var(--border-hairline)] text-[var(--text-body)] hover:text-[var(--text-ink)] hover:bg-[var(--bg-subtle)] transition-all cursor-pointer"
+              data-id="${c.id}"
+              title="Rename"
+            >
+              Rename
+            </button>
+            <button
+              class="delete-btn p-1.5 rounded-[6px] text-xs font-medium text-red-500 bg-[var(--bg-card)] border border-red-500/10 hover:bg-red-500/5 transition-all cursor-pointer"
+              data-id="${c.id}"
+              title="Delete"
+            >
+              Delete
+            </button>
+          </div>
         </div>
 
-        <!-- Action buttons -->
-        <div class="flex items-center gap-2 w-full sm:w-auto shrink-0 justify-end border-t border-[var(--border-hairline)] sm:border-t-0 pt-3 sm:pt-0">
-          <button
-            class="edit-btn p-1.5 rounded-[6px] text-xs font-semibold bg-[var(--btn-primary-bg)] text-[var(--btn-primary-text)] hover:opacity-90 transition-all cursor-pointer shadow-xs flex items-center gap-1.5"
-            data-id="${c.id}"
-            title="Load in Calculator"
-          >
-            <span>Load</span>
-          </button>
-          <button
-            class="rename-btn p-1.5 rounded-[6px] text-xs font-medium bg-[var(--bg-card)] border border-[var(--border-hairline)] text-[var(--text-body)] hover:text-[var(--text-ink)] hover:bg-[var(--bg-subtle)] transition-all cursor-pointer"
-            data-id="${c.id}"
-            title="Rename"
-          >
-            Rename
-          </button>
-          <button
-            class="duplicate-btn p-1.5 rounded-[6px] text-xs font-medium bg-[var(--bg-card)] border border-[var(--border-hairline)] text-[var(--text-body)] hover:text-[var(--text-ink)] hover:bg-[var(--bg-subtle)] transition-all cursor-pointer"
-            data-id="${c.id}"
-            title="Duplicate"
-          >
-            Copy
-          </button>
-          <button
-            class="delete-btn p-1.5 rounded-[6px] text-xs font-medium text-red-500 bg-[var(--bg-card)] border border-red-500/10 hover:bg-red-500/5 transition-all cursor-pointer"
-            data-id="${c.id}"
-            title="Delete"
-          >
-            Delete
-          </button>
+        <!-- Collapsible Details Panel -->
+        <div id="details-panel-${c.id}" class="hidden px-4.5 pb-4.5 pt-1.5 border-t border-[var(--border-hairline)] bg-[var(--bg-canvas)]">
+          <h4 class="text-[10px] font-mono font-semibold uppercase tracking-wider text-[var(--text-mute)] mb-2">Roommate Rent Details</h4>
+          <div class="space-y-1">
+            ${roommatesHtml}
+          </div>
         </div>
       `;
 
       calculationsList!.appendChild(card);
-    });
 
-    // Add listeners
-    document.querySelectorAll('.edit-btn').forEach(btn => {
-      btn.addEventListener('click', (e) => {
-        const id = (e.currentTarget as HTMLButtonElement).dataset.id;
-        loadCalculation(id!);
+      // Add click listener for detail toggling
+      const header = card.querySelector(`#card-header-${c.id}`);
+      const panel = card.querySelector(`#details-panel-${c.id}`);
+      header?.addEventListener('click', () => {
+        const isHidden = panel?.classList.contains('hidden');
+        if (isHidden) {
+          panel?.classList.remove('hidden');
+        } else {
+          panel?.classList.add('hidden');
+        }
       });
     });
 
+    // Add action listeners
     document.querySelectorAll('.rename-btn').forEach(btn => {
       btn.addEventListener('click', (e) => {
         const id = (e.currentTarget as HTMLButtonElement).dataset.id;
         renameCalculation(id!);
-      });
-    });
-
-    document.querySelectorAll('.duplicate-btn').forEach(btn => {
-      btn.addEventListener('click', (e) => {
-        const id = (e.currentTarget as HTMLButtonElement).dataset.id;
-        duplicateCalculation(id!);
       });
     });
 
