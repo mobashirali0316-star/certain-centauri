@@ -75,8 +75,8 @@ const pageDescriptions: Record<Language, string> = {
 
     <!-- Desktop Grid / Mobile Wizard Layout Container -->
     <div class="max-w-6xl mx-auto w-full mb-8">
-      <!-- Wizard Progress Header (Mobile Only) -->
-      <div id="wizard-progress-header" class="mb-6 flex flex-col items-center lg:hidden">
+      <!-- Wizard Progress Header -->
+      <div id="wizard-progress-header" class="mb-6 flex flex-col items-center">
         <div class="text-xs font-semibold uppercase tracking-wider text-[var(--text-mute)] font-mono" id="wizard-step-label">
           Step 1 of 3 — Rent & Roommates
         </div>
@@ -91,7 +91,7 @@ const pageDescriptions: Record<Language, string> = {
         <!-- Left Side: Inputs Column (Steps 1, 2, 3) -->
         <div class="lg:col-span-7 space-y-6">
           <!-- Step 1/3 Container -->
-          <div id="step-1-container" class="vercel-card p-5 sm:p-6 bg-[var(--bg-card)] space-y-5 lg-show-always">
+          <div id="step-1-container" class="vercel-card p-5 sm:p-6 bg-[var(--bg-card)] space-y-5">
             <h2 id="step1-title" class="text-lg font-bold text-[var(--text-ink)] tracking-tight">Rent & Roommates</h2>
             
             <!-- Property Rent Inputs -->
@@ -134,7 +134,7 @@ const pageDescriptions: Record<Language, string> = {
               </div>
             </div>
 
-            <div class="flex justify-end pt-4 border-t border-[var(--border-hairline)] lg:hidden">
+            <div class="flex justify-end pt-4 border-t border-[var(--border-hairline)]">
               <button
                 id="step-1-next-btn"
                 type="button"
@@ -146,7 +146,7 @@ const pageDescriptions: Record<Language, string> = {
           </div>
 
           <!-- Step 2/3 Container -->
-          <div id="step-2-container" class="vercel-card p-5 sm:p-6 bg-[var(--bg-card)] space-y-5 hidden lg-show-always">
+          <div id="step-2-container" class="vercel-card p-5 sm:p-6 bg-[var(--bg-card)] space-y-5 hidden">
             <h2 id="step2-title" class="text-lg font-bold text-[var(--text-ink)] tracking-tight font-sans">Room Details & Amenities</h2>
             
             <!-- Roommate Cards with Sq Ft & Perks -->
@@ -154,7 +154,7 @@ const pageDescriptions: Record<Language, string> = {
               <!-- Dynamically injected client-side -->
             </div>
 
-            <div class="flex items-center justify-between pt-4 border-t border-[var(--border-hairline)] lg:hidden">
+            <div class="flex items-center justify-between pt-4 border-t border-[var(--border-hairline)]">
               <button
                 id="step-2-back-btn"
                 type="button"
@@ -182,7 +182,7 @@ const pageDescriptions: Record<Language, string> = {
           </div>
 
           <!-- Step 3/3 Container -->
-          <div id="step-3-container" class="vercel-card p-5 sm:p-6 bg-[var(--bg-card)] space-y-5 hidden lg-show-always">
+          <div id="step-3-container" class="vercel-card p-5 sm:p-6 bg-[var(--bg-card)] space-y-5 hidden">
             <div class="flex items-center justify-between">
               <h2 id="step3-title" class="text-lg font-bold text-[var(--text-ink)] tracking-tight">Shared Utilities & Bills</h2>
               <span id="utilities-total-badge" class="px-2.5 py-0.5 text-xs font-mono font-semibold text-[var(--text-ink)] bg-[var(--bg-canvas)] border border-[var(--border-hairline)] rounded-[6px] hidden"></span>
@@ -198,7 +198,7 @@ const pageDescriptions: Record<Language, string> = {
               + Add Utility
             </button>
 
-            <div class="flex items-center justify-between pt-4 border-t border-[var(--border-hairline)] lg:hidden">
+            <div class="flex items-center justify-between pt-4 border-t border-[var(--border-hairline)]">
               <button
                 id="step-3-back-btn"
                 type="button"
@@ -224,19 +224,16 @@ const pageDescriptions: Record<Language, string> = {
               </div>
             </div>
           </div>
-        </div>
 
-        <!-- Right Side: Results Column -->
-        <div class="lg:col-span-5 mt-6 lg:mt-0">
-          <!-- Results Breakdown Container -->
-          <div id="results-step-container" class="space-y-6 hidden lg-show-always">
+          <!-- Results Details Container (Left column on desktop) -->
+          <div id="results-step-container" class="space-y-6 hidden">
             <ResultsBreakdown />
             
             <div class="flex flex-col sm:flex-row justify-center items-center gap-3 pt-2">
               <button
                 id="results-edit-btn"
                 type="button"
-                class="w-full sm:w-auto px-6 py-2.5 text-xs font-semibold bg-[var(--bg-canvas)] border border-[var(--border-hairline)] text-[var(--text-ink)] rounded-[6px] hover:bg-[var(--bg-subtle)] transition-all cursor-pointer shadow-xs lg:hidden"
+                class="w-full sm:w-auto px-6 py-2.5 text-xs font-semibold bg-[var(--bg-canvas)] border border-[var(--border-hairline)] text-[var(--text-ink)] rounded-[6px] hover:bg-[var(--bg-subtle)] transition-all cursor-pointer shadow-xs"
               >
                 &larr; Edit Inputs & Info
               </button>
@@ -254,6 +251,47 @@ const pageDescriptions: Record<Language, string> = {
               >
                 Download CSV
               </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Side: Sidebar containing Results Table & Financial overview (Shown always on desktop, stacked below on mobile results) -->
+        <div id="results-sidebar-container" class="lg:col-span-5 mt-6 lg:mt-0 hidden lg:block lg-show-sidebar">
+          <div class="vercel-card p-4 sm:p-6 bg-[var(--bg-card)] space-y-4">
+            <h2 id="i18n-sidebar-table-title" class="text-sm font-bold text-[var(--text-ink)] tracking-tight">Rent & Utilities Table</h2>
+            
+            <!-- Financial Overview Strip (same as ResultsBreakdown for desktop sync) -->
+            <div class="grid grid-cols-3 gap-2 my-2">
+              <div class="p-2 sm:p-2.5 rounded-[6px] bg-[var(--bg-canvas)] border border-[var(--border-hairline)]">
+                <span class="text-[9px] font-semibold text-[var(--text-body)] uppercase tracking-wider block mb-0.5">Base Rent</span>
+                <span id="sidebar-base-rent" class="text-xs sm:text-sm font-bold text-[var(--text-ink)] font-mono-numbers">$0.00</span>
+              </div>
+              <div class="p-2 sm:p-2.5 rounded-[6px] bg-[var(--bg-canvas)] border border-[var(--border-hairline)]">
+                <span class="text-[9px] font-semibold text-[var(--text-body)] uppercase tracking-wider block mb-0.5">Utilities</span>
+                <span id="sidebar-utilities" class="text-xs sm:text-sm font-bold text-[var(--text-body)] font-mono-numbers">+$0.00</span>
+              </div>
+              <div class="p-2 sm:p-2.5 rounded-[6px] bg-[var(--btn-primary-bg)] text-[var(--btn-primary-text)] border border-[var(--btn-primary-bg)]">
+                <span class="text-[9px] font-bold uppercase tracking-wider block mb-0.5 text-[var(--btn-primary-text)] opacity-95">Total Split</span>
+                <span id="sidebar-grand-total" class="text-xs sm:text-sm font-bold text-[var(--btn-primary-text)] font-mono-numbers">$0.00</span>
+              </div>
+            </div>
+
+            <!-- Table View Container -->
+            <div id="results-table-container" class="overflow-x-auto border border-[var(--border-hairline)] rounded-[6px] bg-[var(--bg-card)]">
+              <table class="w-full text-left text-xs text-[var(--text-ink)]">
+                <thead class="bg-[var(--bg-canvas)] text-[var(--text-mute)] uppercase tracking-wider text-[10px] border-b border-[var(--border-hairline)] font-semibold">
+                  <tr>
+                    <th scope="col" class="py-2 px-3">Roommate</th>
+                    <th scope="col" class="py-2 px-3 text-right">Rent</th>
+                    <th scope="col" class="py-2 px-3 text-right">Utilities</th>
+                    <th scope="col" class="py-2 px-3 text-right font-bold text-[var(--text-ink)]">Total</th>
+                    <th scope="col" class="py-2 px-3 text-right">%</th>
+                  </tr>
+                </thead>
+                <tbody id="results-table-body" class="divide-y divide-[var(--border-hairline)] font-mono-numbers">
+                  <!-- Injected dynamically -->
+                </tbody>
+              </table>
             </div>
           </div>
         </div>
@@ -277,6 +315,9 @@ const pageDescriptions: Record<Language, string> = {
   <style is:global>
     @media (min-width: 1024px) {
       .lg-show-always {
+        display: block !important;
+      }
+      .lg-show-sidebar {
         display: block !important;
       }
     }
@@ -512,6 +553,7 @@ const pageDescriptions: Record<Language, string> = {
     const step2 = document.getElementById('step-2-container');
     const step3 = document.getElementById('step-3-container');
     const resultsContainer = document.getElementById('results-step-container');
+    const resultsSidebarContainer = document.getElementById('results-sidebar-container');
 
     step1?.classList.add('hidden');
     step2?.classList.add('hidden');
@@ -521,8 +563,10 @@ const pageDescriptions: Record<Language, string> = {
     if (currentStep === 'results') {
       progressHeader?.classList.add('hidden');
       resultsContainer?.classList.remove('hidden');
+      resultsSidebarContainer?.classList.remove('hidden');
     } else {
       progressHeader?.classList.remove('hidden');
+      resultsSidebarContainer?.classList.add('hidden');
       if (currentStep === 1) {
         step1?.classList.remove('hidden');
         if (textLabel) textLabel.textContent = "1/3 — Rent & Roommates";
@@ -717,6 +761,13 @@ const pageDescriptions: Record<Language, string> = {
     if (summaryBaseRent) summaryBaseRent.textContent = formatCurrency(calc.totalRent, state.currencySymbol);
     if (summaryUtilities) summaryUtilities.textContent = `+${formatCurrency(calc.totalUtilities, state.currencySymbol)}`;
     if (summaryGrandTotal) summaryGrandTotal.textContent = formatCurrency(calc.grandTotal, state.currencySymbol);
+
+    const sidebarBaseRent = document.getElementById('sidebar-base-rent');
+    const sidebarUtilities = document.getElementById('sidebar-utilities');
+    const sidebarGrandTotal = document.getElementById('sidebar-grand-total');
+    if (sidebarBaseRent) sidebarBaseRent.textContent = formatCurrency(calc.totalRent, state.currencySymbol);
+    if (sidebarUtilities) sidebarUtilities.textContent = `+${formatCurrency(calc.totalUtilities, state.currencySymbol)}`;
+    if (sidebarGrandTotal) sidebarGrandTotal.textContent = formatCurrency(calc.grandTotal, state.currencySymbol);
 
     if (resultsMethodSubtitle) {
       resultsMethodSubtitle.textContent =
