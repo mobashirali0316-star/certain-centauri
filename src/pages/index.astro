@@ -204,20 +204,6 @@ import Footer from '../components/Footer.astro';
               >
                 &larr; Edit Inputs & Info
               </button>
-              <button
-                id="download-pdf-btn"
-                type="button"
-                class="w-full sm:w-auto px-6 py-2.5 text-xs font-semibold bg-[var(--text-ink)] text-[var(--bg-card)] rounded-[6px] hover:opacity-90 transition-all cursor-pointer shadow-xs"
-              >
-                Download PDF
-              </button>
-              <button
-                id="download-csv-btn"
-                type="button"
-                class="w-full sm:w-auto px-6 py-2.5 text-xs font-semibold bg-[var(--bg-canvas)] border border-[var(--border-hairline)] text-[var(--text-ink)] rounded-[6px] hover:bg-[var(--bg-subtle)] transition-all cursor-pointer shadow-xs"
-              >
-                Download CSV
-              </button>
             </div>
           </div>
         </div>
@@ -245,20 +231,38 @@ import Footer from '../components/Footer.astro';
 
             <!-- Table View Container -->
             <div id="results-table-container" class="overflow-x-auto border border-[var(--border-hairline)] rounded-[6px] bg-[var(--bg-card)]">
-              <table class="w-full text-left text-xs text-[var(--text-ink)]">
+              <table class="w-full text-left text-sm text-[var(--text-ink)]">
                 <thead class="bg-[var(--bg-canvas)] text-[var(--text-mute)] uppercase tracking-wider text-[10px] border-b border-[var(--border-hairline)] font-semibold">
                   <tr>
-                    <th scope="col" class="py-2 px-3">Roommate</th>
-                    <th scope="col" class="py-2 px-3 text-right">Rent</th>
-                    <th scope="col" class="py-2 px-3 text-right">Utilities</th>
-                    <th scope="col" class="py-2 px-3 text-right font-bold text-[var(--text-ink)]">Total</th>
-                    <th scope="col" class="py-2 px-3 text-right">%</th>
+                    <th scope="col" class="py-3 px-4">Roommate</th>
+                    <th scope="col" class="py-3 px-4 text-right">Rent</th>
+                    <th scope="col" class="py-3 px-4 text-right">Utilities</th>
+                    <th scope="col" class="py-3 px-4 text-right font-bold text-[var(--text-ink)]">Total</th>
+                    <th scope="col" class="py-3 px-4 text-right">%</th>
                   </tr>
                 </thead>
                 <tbody id="results-table-body" class="divide-y divide-[var(--border-hairline)] font-mono-numbers">
                   <!-- Injected dynamically -->
                 </tbody>
               </table>
+            </div>
+
+            <!-- Download Buttons below the table -->
+            <div class="flex flex-col sm:flex-row justify-center items-center gap-3 pt-3 border-t border-[var(--border-hairline)]">
+              <button
+                id="download-pdf-btn"
+                type="button"
+                class="w-full sm:w-auto px-6 py-2.5 text-xs font-semibold bg-[var(--text-ink)] text-[var(--bg-card)] rounded-[6px] hover:opacity-90 transition-all cursor-pointer shadow-xs flex-1 text-center justify-center"
+              >
+                Download PDF
+              </button>
+              <button
+                id="download-csv-btn"
+                type="button"
+                class="w-full sm:w-auto px-6 py-2.5 text-xs font-semibold bg-[var(--bg-canvas)] border border-[var(--border-hairline)] text-[var(--text-ink)] rounded-[6px] hover:bg-[var(--bg-subtle)] transition-all cursor-pointer shadow-xs flex-1 text-center justify-center"
+              >
+                Download CSV
+              </button>
             </div>
           </div>
         </div>
@@ -787,16 +791,16 @@ import Footer from '../components/Footer.astro';
         const color = ROOMMATE_COLORS[idx % ROOMMATE_COLORS.length];
         return `
           <tr class="hover:bg-[var(--bg-canvas)] transition-colors">
-            <td class="py-2 px-3 font-medium text-[var(--text-ink)]">
+            <td class="py-3 px-4 font-medium text-[var(--text-ink)]">
               <div class="flex items-center gap-2">
-                <span class="w-2 h-2 rounded-full shrink-0 inline-block" style="background-color: ${color};"></span>
+                <span class="w-2.5 h-2.5 rounded-full shrink-0 inline-block" style="background-color: ${color};"></span>
                 <span>${r.name} <span class="text-[var(--text-mute)]">(${r.roomName})</span></span>
               </div>
             </td>
-            <td class="py-2 px-3 text-right">${formatCurrency(r.rentShare, state.currencySymbol)}</td>
-            <td class="py-2 px-3 text-right text-[var(--text-body)]">${formatCurrency(r.utilityShare, state.currencySymbol)}</td>
-            <td class="py-2 px-3 text-right font-bold text-[var(--text-ink)]">${formatCurrency(r.totalShare, state.currencySymbol)}</td>
-            <td class="py-2 px-3 text-right text-[var(--text-mute)]">${r.percentageOfRent.toFixed(1)}%</td>
+            <td class="py-3 px-4 text-right">${formatCurrency(r.rentShare, state.currencySymbol)}</td>
+            <td class="py-3 px-4 text-right text-[var(--text-body)]">${formatCurrency(r.utilityShare, state.currencySymbol)}</td>
+            <td class="py-3 px-4 text-right font-bold text-[var(--text-ink)]">${formatCurrency(r.totalShare, state.currencySymbol)}</td>
+            <td class="py-3 px-4 text-right text-[var(--text-mute)]">${r.percentageOfRent.toFixed(1)}%</td>
           </tr>
         `;
       }).join('');
