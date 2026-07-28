@@ -252,6 +252,7 @@ import Footer from '../components/Footer.astro';
   let currentStep: 1 | 2 | 3 | 'results' = decodeStateFromUrl() ? 'results' : 1;
 
   let editingCalculationId: string | null = null;
+  let hasFiredRentCalculated = false;
 
   function showNotification(msg: string, type: 'error' | 'success' = 'success') {
     const toast = document.createElement('div');
@@ -446,6 +447,9 @@ import Footer from '../components/Footer.astro';
 
   function updateWizardStep(step: typeof currentStep) {
     currentStep = step;
+    if (step !== 'results') {
+      hasFiredRentCalculated = false;
+    }
     updateWizardUI();
   }
 
@@ -740,6 +744,18 @@ import Footer from '../components/Footer.astro';
 
     if (shareTextPreview) shareTextPreview.value = generateTextSummary(state.propertyName, calc, state.currencySymbol);
     if (shareUrlInput) shareUrlInput.value = encodeStateToUrl(state);
+
+    // GA4 Custom Event Tracking: rent_calculated
+    if (currentStep === 'results' && !hasFiredRentCalculated && state.totalRent > 0 && state.roommates.length > 0) {
+      hasFiredRentCalculated = true;
+      if (typeof (window as any).gtag === 'function') {
+        try {
+          (window as any).gtag('event', 'rent_calculated');
+        } catch (err) {
+          console.warn('GA4 custom event tracking failed:', err);
+        }
+      }
+    }
   }
 
   function determineMethodFromDetails() {
