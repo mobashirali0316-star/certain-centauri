@@ -2,34 +2,34 @@
 
 @layer base {
   :root {
-    --font-sans: 'Geist', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    --font-mono: 'Geist Mono', 'JetBrains Mono', monospace;
+    --font-sans: 'Geist', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
 
-    /* Light Theme (Default) */
+    /* Light Theme (Default) - WCAG AA compliant contrast */
     --bg-canvas: #fafafa;
     --bg-card: #ffffff;
     --bg-subtle: #f2f2f2;
-    --border-hairline: #ebebeb;
+    --border-hairline: #e5e5e5;
     --border-hover: #d4d4d4;
     --text-ink: #171717;
-    --text-body: #4d4d4d;
-    --text-mute: #8f8f8f;
-    --text-faint: #a1a1a1;
+    --text-body: #404040;
+    --text-mute: #666666;
+    --text-faint: #6e6e6e;
     --btn-primary-bg: #171717;
     --btn-primary-text: #ffffff;
   }
 
   html.dark {
-    /* Dark Theme */
+    /* Dark Theme - WCAG AA compliant contrast */
     --bg-canvas: #000000;
     --bg-card: #0a0a0a;
     --bg-subtle: #171717;
     --border-hairline: #262626;
     --border-hover: #404040;
     --text-ink: #ffffff;
-    --text-body: #a1a1aa;
-    --text-mute: #71717a;
-    --text-faint: #52525b;
+    --text-body: #d4d4d8;
+    --text-mute: #a1a1aa;
+    --text-faint: #8e8e93;
     --btn-primary-bg: #ffffff;
     --btn-primary-text: #000000;
   }
@@ -55,7 +55,7 @@
 /* Monospace Tabular Figures */
 .font-mono-numbers {
   letter-spacing: normal;
-  font-family: 'Inter', Arial, sans-serif;
+  font-family: var(--font-sans);
   font-variant-numeric: tabular-nums;
 }
 

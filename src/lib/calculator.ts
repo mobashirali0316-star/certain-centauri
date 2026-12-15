@@ -55,6 +55,18 @@ export interface CalculationResult {
   method: SplitMethod;
 }
 
+export interface CalculatorLabels {
+  roommateFallback?: string;
+  bedroomFallback?: string;
+  equalExplanation?: string;
+  sizeExplanationTemplate?: string;
+  customExplanationTemplate?: string;
+  privateBath?: string;
+  walkInCloset?: string;
+  privateBalcony?: string;
+  garageSpot?: string;
+}
+
 /**
  * Calculates rent and utilities split cleanly based on selected method and weights.
  */
@@ -63,7 +75,8 @@ export function calculateSplit(
   roommates: Roommate[],
   utilities: UtilityItem[],
   method: SplitMethod = 'equal',
-  weights: FactorWeights
+  weights: FactorWeights,
+  labels?: CalculatorLabels
 ): CalculationResult {
   const n = roommates.length;
   if (n === 0 || totalRent <= 0) {
@@ -87,14 +100,14 @@ export function calculateSplit(
     const equalRent = totalRent / n;
     results = roommates.map(r => ({
       id: r.id,
-      name: r.name || 'Roommate',
-      roomName: r.roomName || 'Bedroom',
+      name: r.name || labels?.roommateFallback || 'Roommate',
+      roomName: r.roomName || labels?.bedroomFallback || 'Bedroom',
       rentShare: equalRent,
       utilityShare: utilitySharePerPerson,
       totalShare: equalRent + utilitySharePerPerson,
       percentageOfRent: (1 / n) * 100,
       score: 1,
-      explanation: 'Equal split mode (Total rent ÷ number of roommates).'
+      explanation: labels?.equalExplanation || 'Equal split mode (Total rent ÷ number of roommates).'
     }));
   } else if (method === 'size') {
     const totalSqft = roommates.reduce((sum, r) => sum + Math.max(r.sqft || 1, 1), 0);
@@ -102,16 +115,23 @@ export function calculateSplit(
       const roomSqft = Math.max(r.sqft || 1, 1);
       const ratio = roomSqft / totalSqft;
       const rentShare = totalRent * ratio;
+      const pct = (ratio * 100).toFixed(1);
+      const explanation = labels?.sizeExplanationTemplate
+        ? labels.sizeExplanationTemplate
+            .replace('{sqft}', String(roomSqft))
+            .replace('{totalSqft}', String(totalSqft))
+            .replace('{pct}', pct)
+        : `Proportional room area (${roomSqft} sq ft / ${totalSqft} total sq ft, ${pct}%).`;
       return {
         id: r.id,
-        name: r.name || 'Roommate',
-        roomName: r.roomName || 'Bedroom',
+        name: r.name || labels?.roommateFallback || 'Roommate',
+        roomName: r.roomName || labels?.bedroomFallback || 'Bedroom',
         rentShare,
         utilityShare: utilitySharePerPerson,
         totalShare: rentShare + utilitySharePerPerson,
         percentageOfRent: ratio * 100,
         score: roomSqft,
-        explanation: `Proportional room area (${roomSqft} sq ft / ${totalSqft} total sq ft, ${(ratio * 100).toFixed(1)}%).`
+        explanation
       };
     });
   } else {
@@ -158,24 +178,29 @@ export function calculateSplit(
       const rentShare = totalRent * ratio;
 
       const perks: string[] = [];
-      if (r.hasPrivateBath) perks.push('Private Bath');
-      if (r.hasWalkInCloset) perks.push('Walk-in Closet');
-      if (r.hasPrivateBalcony) perks.push('Private Balcony');
-      if (r.hasGarageParking) perks.push('Dedicated Garage');
+      if (r.hasPrivateBath) perks.push(labels?.privateBath || 'Private Bath');
+      if (r.hasWalkInCloset) perks.push(labels?.walkInCloset || 'Walk-in Closet');
+      if (r.hasPrivateBalcony) perks.push(labels?.privateBalcony || 'Private Balcony');
+      if (r.hasGarageParking) perks.push(labels?.garageSpot || 'Dedicated Garage');
       item.activeCustomFeatures.forEach(f => perks.push(f.name));
 
       const perksText = perks.length > 0 ? ` (${perks.join(', ')})` : '';
+      const explanation = labels?.customExplanationTemplate
+        ? labels.customExplanationTemplate
+            .replace('{sqft}', String(r.sqft || 0))
+            .replace('{perks}', perksText)
+        : `Weighted score combining room size (${r.sqft || 0} sq ft)${perksText}.`;
 
       return {
         id: r.id,
-        name: r.name || 'Roommate',
-        roomName: r.roomName || 'Bedroom',
+        name: r.name || labels?.roommateFallback || 'Roommate',
+        roomName: r.roomName || labels?.bedroomFallback || 'Bedroom',
         rentShare,
         utilityShare: utilitySharePerPerson,
         totalShare: rentShare + utilitySharePerPerson,
         percentageOfRent: ratio * 100,
         score: item.score,
-        explanation: `Weighted score combining room size (${r.sqft || 0} sq ft)${perksText}.`
+        explanation
       };
     });
   }

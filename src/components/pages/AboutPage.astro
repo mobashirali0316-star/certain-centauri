@@ -1,0 +1,76 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Header from '../Header.astro';
+import Footer from '../Footer.astro';
+import { localizePath, type Language } from '../../lib/i18n';
+import { getPagesI18n } from '../../lib/pages-i18n';
+
+interface Props {
+  lang?: Language;
+}
+
+const { lang = 'en' } = Astro.props;
+const currentLang = lang as Language;
+const p = getPagesI18n(currentLang);
+const t = p.about;
+---
+
+<Layout
+  title={t.metaTitle}
+  description={t.metaDesc}
+  lang={currentLang}
+  includeHreflang={true}
+>
+  <Header lang={currentLang} />
+
+  <main id="main-content" class="flex-1 max-w-4xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-10">
+    <!-- Breadcrumb & Page Header -->
+    <div class="mb-8 border-b border-[var(--border-hairline)] pb-6">
+      <div class="flex items-center gap-2 text-xs text-[var(--text-mute)] mb-2 font-mono">
+        <a href={localizePath(currentLang, '/')} class="hover:text-[var(--text-ink)]">{p.homeLabel}</a>
+        <span>/</span>
+        <span class="text-[var(--text-ink)]">{t.breadcrumb}</span>
+      </div>
+      <h1 class="text-3xl sm:text-4xl font-extrabold text-[var(--text-ink)] tracking-tighter">
+        {t.h1}
+      </h1>
+      <p class="text-xs sm:text-sm text-[var(--text-body)] mt-2">
+        {t.subtitle}
+      </p>
+    </div>
+
+    <!-- Article Content Cards -->
+    <article class="space-y-6 text-xs sm:text-sm text-[var(--text-body)] leading-relaxed">
+      <div class="vercel-card p-6 sm:p-8 space-y-4">
+        <h2 class="text-lg font-bold text-[var(--text-ink)]">{t.s1Title}</h2>
+        <p>{t.s1P1}</p>
+        <p>{t.s1P2}</p>
+      </div>
+
+      <div class="vercel-card p-6 sm:p-8 space-y-4">
+        <h2 class="text-lg font-bold text-[var(--text-ink)]">{t.s2Title}</h2>
+        <p>{t.s2Intro}</p>
+        <ul class="list-disc pl-5 space-y-2 text-[var(--text-body)]">
+          {t.s2Bullets.map(b => (
+            <li><strong>{b.label}:</strong> {b.text}</li>
+          ))}
+        </ul>
+        <p class="pt-1">{t.s2Outro}</p>
+      </div>
+
+      <div class="vercel-card p-6 sm:p-8 space-y-4">
+        <h2 class="text-lg font-bold text-[var(--text-ink)]">{t.s3Title}</h2>
+        <p>{t.s3Body}</p>
+      </div>
+
+      <div class="vercel-card p-6 sm:p-8 space-y-4">
+        <h2 class="text-lg font-bold text-[var(--text-ink)]">{t.s4Title}</h2>
+        <p>
+          {t.s4BeforeLink}<a href={localizePath(currentLang, '/contact/')} class="text-[var(--text-ink)] font-semibold underline">{t.s4LinkText}</a>{t.s4AfterLink}
+        </p>
+      </div>
+    </article>
+  </main>
+
+  <Footer lang={currentLang} />
+</Layout>

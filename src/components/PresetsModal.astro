@@ -1,5 +1,18 @@
 ---
 import { PRESETS } from '../lib/presets';
+import { TRANSLATIONS, type Language } from '../lib/i18n';
+
+interface Props {
+  lang?: string;
+}
+
+const { lang = 'en' } = Astro.props;
+const t = TRANSLATIONS[(lang as Language)] || TRANSLATIONS.en;
+
+const presetCopy: Record<string, { name: string; description: string }> = {
+  '3-bed-standard': { name: t.preset3BedName, description: t.preset3BedDesc },
+  '2-bed-equal-sqft': { name: t.preset2BedName, description: t.preset2BedDesc },
+};
 ---
 <div
   id="presets-modal"
@@ -8,39 +21,39 @@ import { PRESETS } from '../lib/presets';
   aria-modal="true"
   aria-labelledby="presets-modal-title"
 >
-  <div class="vercel-card w-full max-w-lg p-5 shadow-2xl relative border border-[#ebebeb] bg-white">
+  <div class="vercel-card w-full max-w-lg p-5 shadow-2xl relative border border-[var(--border-hairline)] bg-[var(--bg-card)] text-[var(--text-ink)]">
     <!-- Close Button -->
     <button
       id="close-presets-modal-btn"
       type="button"
-      class="absolute top-4 right-4 text-[#8f8f8f] hover:text-[#171717] p-1 rounded hover:bg-[#f2f2f2] transition-colors cursor-pointer"
-      aria-label="Close Presets Modal"
+      class="absolute top-4 right-4 text-[var(--text-mute)] hover:text-[var(--text-ink)] p-1 rounded hover:bg-[var(--bg-subtle)] transition-colors cursor-pointer"
+      aria-label={t.closeModalAria}
     >
       ✕
     </button>
 
     <div class="mb-4">
-      <h3 id="presets-modal-title" class="text-sm font-bold text-[#171717]">Select Setup Preset</h3>
-      <p class="text-xs text-[#4d4d4d]">Pre-fill property layout templates</p>
+      <h3 id="presets-modal-title" class="text-sm font-bold text-[var(--text-ink)]">{t.presetsModalTitle}</h3>
+      <p class="text-xs text-[var(--text-body)]">{t.presetsModalSubtitle}</p>
     </div>
 
     <div class="space-y-2">
       {PRESETS.map(preset => (
         <button
           type="button"
-          class="preset-item-btn w-full p-3 rounded-[6px] bg-[#fafafa] border border-[#ebebeb] hover:border-[#171717] text-left transition-all cursor-pointer group"
+          class="preset-item-btn w-full p-3 rounded-[6px] bg-[var(--bg-canvas)] border border-[var(--border-hairline)] hover:border-[var(--text-ink)] text-left transition-all cursor-pointer group"
           data-preset-id={preset.id}
         >
           <div class="flex items-center justify-between mb-1">
-            <h4 class="text-xs font-bold text-[#171717] group-hover:text-[#0070f3]">
-              {preset.name}
+            <h4 class="text-xs font-bold text-[var(--text-ink)] group-hover:text-blue-600 dark:group-hover:text-blue-400">
+              {presetCopy[preset.id]?.name || preset.name}
             </h4>
-            <span class="text-xs font-mono text-[#171717]">
-              ${preset.totalRent.toLocaleString()}/mo
+            <span class="text-xs font-mono text-[var(--text-ink)]">
+              ${preset.totalRent.toLocaleString()}{t.perMonthSuffix}
             </span>
           </div>
-          <p class="text-[11px] text-[#4d4d4d]">
-            {preset.description}
+          <p class="text-[11px] text-[var(--text-body)]">
+            {presetCopy[preset.id]?.description || preset.description}
           </p>
         </button>
       ))}

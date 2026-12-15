@@ -1,0 +1,1361 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from './Header.astro';
+import PropertyOverview from './PropertyOverview.astro';
+import UtilitySplitter from './UtilitySplitter.astro';
+import ResultsBreakdown from './ResultsBreakdown.astro';
+import ShareModal from './ShareModal.astro';
+import PresetsModal from './PresetsModal.astro';
+import FAQSection from './FAQSection.astro';
+import SEOContentSection from './SEOContentSection.astro';
+import Footer from './Footer.astro';
+import { TRANSLATIONS, localizePath, type Language } from '../lib/i18n';
+import { PRESETS } from '../lib/presets';
+import { calculateSplit } from '../lib/calculator';
+import { formatCurrency } from '../lib/utils';
+
+interface Props {
+  lang?: Language;
+}
+
+const { lang = 'en' } = Astro.props;
+const currentLang: Language = TRANSLATIONS[lang] ? lang : 'en';
+const t = TRANSLATIONS[currentLang];
+
+// Server-render initial default state so HTML is populated and CLS is minimized
+const defaultPreset = PRESETS[0];
+const initialCalc = calculateSplit(
+  defaultPreset.totalRent,
+  defaultPreset.roommates,
+  defaultPreset.utilities,
+  defaultPreset.method,
+  defaultPreset.weights
+);
+const ROOMMATE_COLORS = ['#3b82f6', '#10b981', '#8b5cf6', '#f59e0b', '#ec4899', '#06b6d4', '#6366f1', '#14b8a6'];
+---
+
+<Layout
+  title={t.pageTitle}
+  description={t.pageDescription}
+  lang={currentLang}
+  includeHreflang={true}
+  includeFaqSchema={true}
+>
+  <Header lang={currentLang} />
+
+  <main id="main-content" class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 lg:px-8 py-6 sm:py-8">
+    <!-- Hero Header -->
+    <div class="mb-6 sm:mb-8 border-b border-[var(--border-hairline)] pb-5 sm:pb-6">
+      <span class="mono-eyebrow mb-1.5 block">{t.heroEyebrow}</span>
+      <h1 id="i18n-hero-title" class="text-2xl sm:text-4xl lg:text-5xl font-extrabold text-[var(--text-ink)] tracking-tighter leading-tight">
+        {t.title}
+      </h1>
+      <p id="i18n-hero-subtitle" class="text-xs sm:text-sm text-[var(--text-body)] mt-2 max-w-2xl">
+        {t.subtitle}
+      </p>
+
+      <!-- Hero Page Links (Minimal Vercel-style inline text list) -->
+      <nav class="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs font-medium text-[var(--text-body)]">
+        <a href={localizePath(currentLang, '/about/')} class="hover:text-[var(--text-ink)] hover:underline transition-colors">{t.navAbout}</a>
+        <span class="text-[var(--text-mute)]">•</span>
+        <a href={localizePath(currentLang, '/faq/')} class="hover:text-[var(--text-ink)] hover:underline transition-colors">{t.navFaq}</a>
+        <span class="text-[var(--text-mute)]">•</span>
+        <a href={localizePath(currentLang, '/contact/')} class="hover:text-[var(--text-ink)] hover:underline transition-colors">{t.navContact}</a>
+        <span class="text-[var(--text-mute)]">•</span>
+        <a href={localizePath(currentLang, '/privacy/')} class="hover:text-[var(--text-ink)] hover:underline transition-colors">{t.navPrivacy}</a>
+        <span class="text-[var(--text-mute)]">•</span>
+        <a href={localizePath(currentLang, '/terms/')} class="hover:text-[var(--text-ink)] hover:underline transition-colors">{t.navTerms}</a>
+      </nav>
+    </div>
+
+    <!-- Desktop Grid / Mobile Wizard Layout Container -->
+    <div class="max-w-6xl mx-auto w-full mb-8">
+      <!-- Wizard Progress Header -->
+      <div id="wizard-progress-header" class="mb-6 flex flex-col items-center">
+        <div class="text-xs font-semibold uppercase tracking-wider text-[var(--text-mute)] font-mono" id="wizard-step-label">
+          {t.step1Label}
+        </div>
+        <div class="w-full bg-[var(--border-hairline)] h-1 rounded-full mt-2 overflow-hidden">
+          <div id="wizard-progress-bar" class="bg-[var(--text-ink)] h-full transition-all duration-300" style="width: 33.3%;"></div>
+        </div>
+      </div>
+
+      <!-- Grid wrapper: side-by-side on desktop (lg), stacked on mobile -->
+      <div class="lg:grid lg:grid-cols-12 lg:gap-8 items-start">
+
+        <!-- Left Side: Inputs Column (Steps 1, 2, 3) -->
+        <div class="lg:col-span-7 space-y-6">
+          <!-- Step 1/3 Container -->
+          <div id="step-1-container" class="vercel-card p-5 sm:p-6 bg-[var(--bg-card)] space-y-5">
+            <h2 id="step1-title" class="text-lg font-bold text-[var(--text-ink)] tracking-tight">{t.step1Title}</h2>
+
+            <!-- Property Rent Inputs -->
+            <PropertyOverview lang={currentLang} />
+
+            <!-- Bedrooms & Roommates Selector -->
+            <div class="space-y-4 pt-3 border-t border-[var(--border-hairline)]">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 items-end">
+                <div>
+                  <label for="bedroom-count-select" class="block text-xs font-semibold uppercase tracking-wider text-[var(--text-mute)] mb-1.5">{t.numBedroomsLabel}</label>
+                  <select
+                    id="bedroom-count-select"
+                    class="w-full px-3 py-1.5 text-xs bg-[var(--bg-canvas)] border border-[var(--border-hairline)] rounded-[6px] text-[var(--text-ink)] focus:outline-none focus:border-[var(--text-ink)] h-[36px] font-medium"
+                  >
+                    <option value="2">{t.bedroomsOption.replace('{n}', '2')}</option>
+                    <option value="3" selected>{t.bedroomsOption.replace('{n}', '3')}</option>
+                    <option value="4">{t.bedroomsOption.replace('{n}', '4')}</option>
+                    <option value="5">{t.bedroomsOption.replace('{n}', '5')}</option>
+                    <option value="more">{t.moreOption}</option>
+                  </select>
+                </div>
+                <div id="custom-bedroom-container" class="hidden">
+                  <label for="custom-bedroom-input" class="block text-xs font-semibold uppercase tracking-wider text-[var(--text-mute)] mb-1.5">{t.enterCustomNumber}</label>
+                  <input
+                    type="number"
+                    id="custom-bedroom-input"
+                    min="6"
+                    max="30"
+                    class="w-full px-3 py-1.5 text-xs bg-[var(--bg-canvas)] border border-[var(--border-hairline)] rounded-[6px] text-[var(--text-ink)] focus:outline-none focus:border-[var(--text-ink)] h-[36px] font-mono-numbers font-medium"
+                    placeholder="6"
+                  />
+                </div>
+              </div>
+
+              <div class="space-y-2.5">
+                <label class="block text-[10px] font-semibold uppercase tracking-wider text-[var(--text-mute)]">{t.roommateNamesLabel}</label>
+                <div id="roommates-list" class="space-y-2.5">
+                  {defaultPreset.roommates.map((r, idx) => (
+                    <div class="flex flex-col sm:flex-row sm:items-center gap-2 p-3 rounded-[6px] bg-[var(--bg-canvas)] border border-[var(--border-hairline)]" data-roommate-id={r.id}>
+                      <span class="text-xs font-semibold text-[var(--text-ink)] sm:min-w-[100px]">{t.bedroomNumber.replace('{n}', String(idx + 1))}</span>
+                      <input
+                        type="text"
+                        value={r.name}
+                        data-field="name"
+                        class="roommate-input flex-1 px-2.5 py-1.5 text-xs bg-[var(--bg-card)] border border-[var(--border-hairline)] rounded-[6px] text-[var(--text-ink)] focus:outline-none focus:border-[var(--text-ink)] h-[32px]"
+                        placeholder={t.roommateNamePlaceholder}
+                      />
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            <div class="flex justify-end pt-4 border-t border-[var(--border-hairline)]">
+              <button
+                id="step-1-next-btn"
+                type="button"
+                class="px-5 py-2 text-xs font-semibold bg-[var(--text-ink)] text-[var(--bg-card)] rounded-[6px] hover:opacity-90 transition-all cursor-pointer"
+              >
+                {t.nextBtn}
+              </button>
+            </div>
+          </div>
+
+          <!-- Step 2/3 Container -->
+          <div id="step-2-container" class="vercel-card p-5 sm:p-6 bg-[var(--bg-card)] space-y-5 hidden">
+            <h2 id="step2-title" class="text-lg font-bold text-[var(--text-ink)] tracking-tight font-sans">{t.step2Title}</h2>
+
+            <!-- Roommate Cards with Sq Ft & Perks -->
+            <div id="wizard-roommates-details" class="space-y-4 max-h-[480px] overflow-y-auto pr-1">
+              <!-- Dynamically injected client-side -->
+            </div>
+
+            <div class="flex items-center justify-between pt-4 border-t border-[var(--border-hairline)]">
+              <button
+                id="step-2-back-btn"
+                type="button"
+                class="px-4 py-2 text-xs font-semibold text-[var(--text-body)] hover:text-[var(--text-ink)] transition-all cursor-pointer"
+              >
+                {t.backBtn}
+              </button>
+              <div class="flex items-center gap-3">
+                <button
+                  id="step-2-skip-btn"
+                  type="button"
+                  class="px-4 py-2 text-xs font-semibold text-[var(--text-body)] hover:text-[var(--text-ink)] transition-all cursor-pointer"
+                >
+                  {t.skipEqualBtn}
+                </button>
+                <button
+                  id="step-2-next-btn"
+                  type="button"
+                  class="px-5 py-2 text-xs font-semibold bg-[var(--text-ink)] text-[var(--bg-card)] rounded-[6px] hover:opacity-90 transition-all cursor-pointer"
+                >
+                  {t.nextBtn}
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 3/3 Container -->
+          <div id="step-3-container" class="vercel-card p-5 sm:p-6 bg-[var(--bg-card)] space-y-5 hidden">
+            <div class="flex items-center justify-between">
+              <h2 id="step3-title" class="text-lg font-bold text-[var(--text-ink)] tracking-tight">{t.step3Title}</h2>
+              <span id="utilities-total-badge" class="px-2.5 py-0.5 text-xs font-mono font-semibold text-[var(--text-ink)] bg-[var(--bg-canvas)] border border-[var(--border-hairline)] rounded-[6px] hidden"></span>
+            </div>
+
+            <UtilitySplitter />
+
+            <button
+              id="add-utility-btn"
+              type="button"
+              class="w-full py-2.5 border border-dashed border-[var(--border-hairline)] hover:border-[var(--border-hover)] rounded-[6px] text-xs font-semibold text-[var(--text-body)] hover:text-[var(--text-ink)] transition-all cursor-pointer bg-[var(--bg-canvas)]"
+            >
+              {t.addUtility}
+            </button>
+
+            <div class="flex items-center justify-between pt-4 border-t border-[var(--border-hairline)]">
+              <button
+                id="step-3-back-btn"
+                type="button"
+                class="px-4 py-2 text-xs font-semibold text-[var(--text-body)] hover:text-[var(--text-ink)] transition-all cursor-pointer"
+              >
+                {t.backBtn}
+              </button>
+              <div class="flex items-center gap-3">
+                <button
+                  id="step-3-skip-btn"
+                  type="button"
+                  class="px-4 py-2 text-xs font-semibold text-[var(--text-body)] hover:text-[var(--text-ink)] transition-all cursor-pointer"
+                >
+                  {t.skipUtilitiesBtn}
+                </button>
+                <button
+                  id="step-3-next-btn"
+                  type="button"
+                  class="px-5 py-2 text-xs font-semibold bg-[var(--text-ink)] text-[var(--bg-card)] rounded-[6px] hover:opacity-90 transition-all cursor-pointer"
+                >
+                  {t.seeResultsBtn}
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div id="results-step-container" class="space-y-6 hidden">
+            <ResultsBreakdown lang={currentLang} />
+
+            <div class="flex flex-col sm:flex-row justify-center items-center gap-3 pt-2">
+              <button
+                id="results-edit-btn"
+                type="button"
+                class="w-full sm:w-auto px-6 py-2.5 text-xs font-semibold bg-[var(--bg-canvas)] border border-[var(--border-hairline)] text-[var(--text-ink)] rounded-[6px] hover:bg-[var(--bg-subtle)] transition-all cursor-pointer shadow-xs"
+              >
+                {t.editInputsBtn}
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Side: Sidebar containing Results Table & Financial overview -->
+        <div id="results-sidebar-container" class="lg:col-span-5 mt-6 lg:mt-0 hidden lg:block lg-show-sidebar">
+          <div class="vercel-card p-4 sm:p-6 bg-[var(--bg-card)] space-y-4">
+            <h2 id="i18n-sidebar-table-title" class="text-sm font-bold text-[var(--text-ink)] tracking-tight">{t.rentUtilitiesTable}</h2>
+
+            <!-- Financial Overview Strip -->
+            <div class="grid grid-cols-3 gap-2 my-2">
+              <div class="p-2 sm:p-2.5 rounded-[6px] bg-[var(--bg-canvas)] border border-[var(--border-hairline)]">
+                <span class="text-[9px] font-semibold text-[var(--text-body)] uppercase tracking-wider block mb-0.5">{t.baseRent}</span>
+                <span id="sidebar-base-rent" class="text-xs sm:text-sm font-bold text-[var(--text-ink)] font-mono-numbers">{formatCurrency(initialCalc.totalRent, '$')}</span>
+              </div>
+              <div class="p-2 sm:p-2.5 rounded-[6px] bg-[var(--bg-canvas)] border border-[var(--border-hairline)]">
+                <span class="text-[9px] font-semibold text-[var(--text-body)] uppercase tracking-wider block mb-0.5">{t.utilities}</span>
+                <span id="sidebar-utilities" class="text-xs sm:text-sm font-bold text-[var(--text-body)] font-mono-numbers">+{formatCurrency(initialCalc.totalUtilities, '$')}</span>
+              </div>
+              <div class="p-2 sm:p-2.5 rounded-[6px] bg-[var(--btn-primary-bg)] text-[var(--btn-primary-text)] border border-[var(--btn-primary-bg)]">
+                <span class="text-[9px] font-bold uppercase tracking-wider block mb-0.5 text-[var(--btn-primary-text)] opacity-95">{t.totalSplit}</span>
+                <span id="sidebar-grand-total" class="text-xs sm:text-sm font-bold text-[var(--btn-primary-text)] font-mono-numbers">{formatCurrency(initialCalc.grandTotal, '$')}</span>
+              </div>
+            </div>
+
+            <!-- Table View Container -->
+            <div id="results-table-container" class="overflow-x-auto border border-[var(--border-hairline)] rounded-[6px] bg-[var(--bg-card)]">
+              <table class="w-full text-left text-sm text-[var(--text-ink)]">
+                <thead class="bg-[var(--bg-canvas)] text-[var(--text-mute)] uppercase tracking-wider text-[10px] border-b border-[var(--border-hairline)] font-semibold">
+                  <tr>
+                    <th scope="col" class="py-3 px-4">{t.roommateCol}</th>
+                    <th scope="col" class="py-3 px-4 text-right">{t.rentCol}</th>
+                    <th scope="col" class="py-3 px-4 text-right">{t.utilitiesCol}</th>
+                    <th scope="col" class="py-3 px-4 text-right font-bold text-[var(--text-ink)]">{t.totalCol}</th>
+                    <th scope="col" class="py-3 px-4 text-right">%</th>
+                  </tr>
+                </thead>
+                <tbody id="results-table-body" class="divide-y divide-[var(--border-hairline)] font-mono-numbers">
+                  {initialCalc.roommateResults.map((r, idx) => (
+                    <tr class="hover:bg-[var(--bg-canvas)] transition-colors">
+                      <td class="py-3 px-4 font-medium text-[var(--text-ink)]">
+                        <div class="flex items-center gap-2">
+                          <span class="w-2.5 h-2.5 rounded-full shrink-0 inline-block" style={`background-color: ${ROOMMATE_COLORS[idx % ROOMMATE_COLORS.length]};`}></span>
+                          <span>{r.name} <span class="text-[var(--text-mute)]">({currentLang === 'en' ? r.roomName : `${t.roomPlaceholder} ${idx + 1}`})</span></span>
+                        </div>
+                      </td>
+                      <td class="py-3 px-4 text-right">{formatCurrency(r.rentShare, '$')}</td>
+                      <td class="py-3 px-4 text-right text-[var(--text-body)]">{formatCurrency(r.utilityShare, '$')}</td>
+                      <td class="py-3 px-4 text-right font-bold text-[var(--text-ink)]">{formatCurrency(r.totalShare, '$')}</td>
+                      <td class="py-3 px-4 text-right text-[var(--text-mute)]">{r.percentageOfRent.toFixed(1)}%</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+
+            <!-- Download Buttons below the table -->
+            <div class="flex flex-col sm:flex-row justify-center items-center gap-3 pt-3 border-t border-[var(--border-hairline)]">
+              <button
+                id="download-pdf-btn"
+                type="button"
+                class="w-full sm:w-auto px-6 py-2.5 text-xs font-semibold bg-[var(--text-ink)] text-[var(--bg-card)] rounded-[6px] hover:opacity-90 transition-all cursor-pointer shadow-xs flex-1 text-center justify-center"
+              >
+                {t.downloadPdf}
+              </button>
+              <button
+                id="download-csv-btn"
+                type="button"
+                class="w-full sm:w-auto px-6 py-2.5 text-xs font-semibold bg-[var(--bg-canvas)] border border-[var(--border-hairline)] text-[var(--text-ink)] rounded-[6px] hover:bg-[var(--bg-subtle)] transition-all cursor-pointer shadow-xs flex-1 text-center justify-center"
+              >
+                {t.downloadCsv}
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Educational Guide -->
+    <SEOContentSection lang={currentLang} />
+
+    <!-- FAQ & Educational Guide -->
+    <FAQSection lang={currentLang} />
+  </main>
+
+  <Footer lang={currentLang} />
+
+  <!-- Modals -->
+  <ShareModal lang={currentLang} />
+  <PresetsModal lang={currentLang} />
+
+  <style is:global>
+    @media (min-width: 1024px) {
+      .lg-show-always {
+        display: block !important;
+      }
+      .lg-show-sidebar {
+        display: block !important;
+      }
+    }
+  </style>
+</Layout>
+
+<script>
+  import { calculateSplit, type Roommate, type UtilityItem } from '../lib/calculator';
+  import { getDefaultState, encodeStateToUrl, decodeStateFromUrl, type AppState } from '../lib/state';
+  import { PRESETS } from '../lib/presets';
+  import { formatCurrency, generateTextSummary, downloadCSV } from '../lib/utils';
+  import { TRANSLATIONS, localizePath, type Language } from '../lib/i18n';
+  import { downloadPDF } from '../lib/pdf';
+
+  const htmlLang = document.documentElement.lang as Language;
+  const currentLang: Language = TRANSLATIONS[htmlLang] ? htmlLang : 'en';
+  const t = TRANSLATIONS[currentLang];
+
+  const decodedFromUrl = decodeStateFromUrl();
+  let state: AppState = decodedFromUrl || getDefaultState();
+  if (!decodedFromUrl && currentLang !== 'en') {
+    state.roommates = state.roommates.map((r, idx) => ({
+      ...r,
+      roomName: `${t.roomPlaceholder} ${idx + 1}`,
+    }));
+    const utilMap: Record<string, string> = {
+      u1: t.defaultUtilElectric,
+      u2: t.defaultUtilWifi,
+      u3: t.defaultUtilWater,
+    };
+    state.utilities = state.utilities.map(u => ({
+      ...u,
+      name: utilMap[u.id] || u.name,
+    }));
+  }
+  let currentStep: 1 | 2 | 3 | 'results' = decodedFromUrl ? 'results' : 1;
+  let editingCalculationId: string | null = null;
+  let hasFiredRentCalculated = false;
+
+  function showNotification(msg: string, type: 'error' | 'success' = 'success') {
+    const toast = document.createElement('div');
+    toast.className = 'fixed bottom-5 right-5 z-50 p-4 rounded-lg text-xs font-semibold shadow-lg border transition-all duration-300 transform translate-y-2 opacity-0 ' +
+      (type === 'error' ? 'bg-red-500/10 border-red-500/20 text-red-500' : 'bg-green-500/10 border-green-500/20 text-green-500');
+    toast.textContent = msg;
+    document.body.appendChild(toast);
+    requestAnimationFrame(() => {
+      toast.classList.remove('translate-y-2', 'opacity-0');
+    });
+    setTimeout(() => {
+      toast.classList.add('translate-y-2', 'opacity-0');
+      setTimeout(() => toast.remove(), 300);
+    }, 3500);
+  }
+
+  // DOM Elements
+  const langSelect = document.getElementById('lang-select') as HTMLSelectElement;
+  const themeToggleBtn = document.getElementById('theme-toggle-btn');
+  const themeSunIcon = document.getElementById('theme-sun-icon');
+  const themeMoonIcon = document.getElementById('theme-moon-icon');
+
+  const currencySelect = document.getElementById('currency-select') as HTMLSelectElement;
+  const totalRentInput = document.getElementById('total-rent-input') as HTMLInputElement;
+  const currencyPrefix = document.getElementById('currency-prefix');
+
+  const roommatesList = document.getElementById('roommates-list');
+  const addRoommateBtn = document.getElementById('add-roommate-btn');
+  const bedroomCountSelect = document.getElementById('bedroom-count-select') as HTMLSelectElement;
+  const customBedroomContainer = document.getElementById('custom-bedroom-container');
+  const customBedroomInput = document.getElementById('custom-bedroom-input') as HTMLInputElement;
+
+  const utilitiesList = document.getElementById('utilities-list');
+  const addUtilityBtn = document.getElementById('add-utility-btn');
+
+  // Results DOM
+  const resultsMethodSubtitle = document.getElementById('results-method-subtitle');
+  const summaryBaseRent = document.getElementById('summary-base-rent');
+  const summaryUtilities = document.getElementById('summary-utilities');
+  const summaryGrandTotal = document.getElementById('summary-grand-total');
+
+  const distributionBar = document.getElementById('distribution-bar');
+  const resultsCardsContainer = document.getElementById('results-cards-container');
+  const resultsTableContainer = document.getElementById('results-table-container');
+  const resultsTableBody = document.getElementById('results-table-body');
+
+  const viewCardBtn = document.getElementById('view-card-btn');
+  const viewTableBtn = document.getElementById('view-table-btn');
+  const exportCsvBtn = document.getElementById('export-csv-btn');
+  const saveCalculationBtn = document.getElementById('save-calculation-btn');
+  const saveBtnText = document.getElementById('save-btn-text');
+  const fairnessAuditList = document.getElementById('fairness-audit-list');
+
+  // Share Modal DOM
+  const shareModal = document.getElementById('share-modal');
+  const openShareBtn = document.getElementById('open-share-btn');
+  const closeShareModalBtn = document.getElementById('close-share-modal-btn');
+  const shareUrlInput = document.getElementById('share-url-input') as HTMLInputElement;
+  const copyUrlBtn = document.getElementById('copy-url-btn');
+  const shareTextPreview = document.getElementById('share-text-preview') as HTMLTextAreaElement;
+  const copyTextBtn = document.getElementById('copy-text-btn');
+  const copyTextStatus = document.getElementById('copy-text-status');
+  const modalCsvBtn = document.getElementById('modal-csv-btn');
+
+  // Presets Modal DOM
+  const presetsModal = document.getElementById('presets-modal');
+  const openPresetsBtn = document.getElementById('open-presets-btn');
+  const closePresetsModalBtn = document.getElementById('close-presets-modal-btn');
+
+  // Navigation Buttons
+  const step1NextBtn = document.getElementById('step-1-next-btn');
+  const step2BackBtn = document.getElementById('step-2-back-btn');
+  const step2SkipBtn = document.getElementById('step-2-skip-btn');
+  const step2NextBtn = document.getElementById('step-2-next-btn');
+  const step3BackBtn = document.getElementById('step-3-back-btn');
+  const step3SkipBtn = document.getElementById('step-3-skip-btn');
+  const step3NextBtn = document.getElementById('step-3-next-btn');
+  const resultsEditBtn = document.getElementById('results-edit-btn');
+  const downloadPdfBtn = document.getElementById('download-pdf-btn');
+  const downloadCsvBtn = document.getElementById('download-csv-btn');
+
+  function init() {
+    setupThemeIcons();
+    bindInputsFromState();
+    if (langSelect) langSelect.value = currentLang;
+    updateWizardUI();
+    renderAll();
+    setupEventListeners();
+    checkUrlParams();
+  }
+
+  function checkUrlParams() {
+    const urlParams = new URLSearchParams(window.location.search);
+    if (urlParams.has('editId')) {
+      editingCalculationId = urlParams.get('editId');
+    }
+    if (urlParams.get('auth') === 'required') {
+      urlParams.delete('auth');
+      const cleanUrl = window.location.origin + window.location.pathname + (urlParams.toString() ? '?' + urlParams.toString() : '') + window.location.hash;
+      window.history.replaceState({}, '', cleanUrl);
+
+      setTimeout(() => {
+        (window as any).openAuthModal?.('login');
+      }, 500);
+    }
+  }
+
+  function setupThemeIcons() {
+    const isDark = document.documentElement.classList.contains('dark');
+    if (isDark) {
+      themeSunIcon?.classList.remove('hidden');
+      themeMoonIcon?.classList.add('hidden');
+    } else {
+      themeSunIcon?.classList.add('hidden');
+      themeMoonIcon?.classList.remove('hidden');
+    }
+  }
+
+  function toggleTheme() {
+    const isDark = document.documentElement.classList.contains('dark');
+    if (isDark) {
+      document.documentElement.classList.remove('dark');
+      localStorage.setItem('theme', 'light');
+    } else {
+      document.documentElement.classList.add('dark');
+      localStorage.setItem('theme', 'dark');
+    }
+    setupThemeIcons();
+  }
+
+  function bindInputsFromState() {
+    if (currencySelect) currencySelect.value = state.currencySymbol;
+    if (totalRentInput) totalRentInput.value = state.totalRent.toString();
+    if (currencyPrefix) currencyPrefix.textContent = state.currencySymbol;
+
+    const count = state.roommates.length;
+    if (bedroomCountSelect) {
+      if (count >= 2 && count <= 5) {
+        bedroomCountSelect.value = count.toString();
+        customBedroomContainer?.classList.add('hidden');
+      } else {
+        bedroomCountSelect.value = 'more';
+        customBedroomContainer?.classList.remove('hidden');
+        if (customBedroomInput) customBedroomInput.value = count.toString();
+      }
+    }
+  }
+
+  function updateWizardStep(step: typeof currentStep) {
+    currentStep = step;
+    if (step !== 'results') {
+      hasFiredRentCalculated = false;
+    }
+    updateWizardUI();
+  }
+
+  function updateWizardUI() {
+    const progressHeader = document.getElementById('wizard-progress-header');
+    const stepLabel = document.getElementById('wizard-step-label');
+    const progressBar = document.getElementById('wizard-progress-bar');
+
+    const step1 = document.getElementById('step-1-container');
+    const step2 = document.getElementById('step-2-container');
+    const step3 = document.getElementById('step-3-container');
+    const resultsContainer = document.getElementById('results-step-container');
+    const resultsSidebarContainer = document.getElementById('results-sidebar-container');
+
+    step1?.classList.add('hidden');
+    step2?.classList.add('hidden');
+    step3?.classList.add('hidden');
+    resultsContainer?.classList.add('hidden');
+
+    if (currentStep === 'results') {
+      progressHeader?.classList.add('hidden');
+      resultsContainer?.classList.remove('hidden');
+      resultsSidebarContainer?.classList.remove('hidden');
+    } else {
+      progressHeader?.classList.remove('hidden');
+      resultsSidebarContainer?.classList.add('hidden');
+      if (currentStep === 1) {
+        step1?.classList.remove('hidden');
+        if (stepLabel) stepLabel.textContent = t.step1Label;
+        if (progressBar) progressBar.style.width = "33.3%";
+      } else if (currentStep === 2) {
+        step2?.classList.remove('hidden');
+        if (stepLabel) stepLabel.textContent = t.step2Label;
+        if (progressBar) progressBar.style.width = "66.6%";
+        renderWizardRoommateDetails();
+      } else if (currentStep === 3) {
+        step3?.classList.remove('hidden');
+        if (stepLabel) stepLabel.textContent = t.step3Label;
+        if (progressBar) progressBar.style.width = "100%";
+      }
+    }
+  }
+
+  function renderAll() {
+    renderRoommateInputs();
+    renderUtilityInputs();
+    renderWizardRoommateDetails();
+    calculateAndRenderResults();
+  }
+
+  function renderRoommateInputs() {
+    if (!roommatesList) return;
+
+    roommatesList.innerHTML = state.roommates.map((r: Roommate, idx: number) => {
+      return `
+        <div class="flex flex-col sm:flex-row sm:items-center gap-2 p-3 rounded-[6px] bg-[var(--bg-canvas)] border border-[var(--border-hairline)]" data-roommate-id="${r.id}">
+          <span class="text-xs font-semibold text-[var(--text-ink)] sm:min-w-[100px]">${t.bedroomNumber.replace('{n}', String(idx + 1))}</span>
+          <input
+            type="text"
+            value="${r.name}"
+            data-field="name"
+            class="roommate-input flex-1 px-2.5 py-1.5 text-xs bg-[var(--bg-card)] border border-[var(--border-hairline)] rounded-[6px] text-[var(--text-ink)] focus:outline-none focus:border-[var(--text-ink)] h-[32px]"
+            placeholder="${t.roommateNamePlaceholder}"
+          />
+        </div>
+      `;
+    }).join('');
+  }
+
+  function renderWizardRoommateDetails() {
+    const container = document.getElementById('wizard-roommates-details');
+    if (!container) return;
+
+    container.innerHTML = state.roommates.map((r: Roommate, idx: number) => {
+      return `
+        <div class="p-4 rounded-[6px] bg-[var(--bg-canvas)] border border-[var(--border-hairline)] space-y-3" data-roommate-id="${r.id}">
+          <div class="flex items-center justify-between border-b border-[var(--border-hairline)] pb-2">
+            <span class="text-xs font-bold text-[var(--text-ink)]">${r.name || t.roommateNumber.replace('{n}', String(idx + 1))}</span>
+            <span class="text-[10px] font-mono text-[var(--text-mute)]">${t.detailsAndPerks}</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-[11px] font-medium text-[var(--text-body)] mb-1">${t.roomTitle}</label>
+              <input
+                type="text"
+                value="${r.roomName}"
+                data-field="roomName"
+                class="wizard-roommate-input w-full px-2.5 py-1.5 text-xs bg-[var(--bg-card)] border border-[var(--border-hairline)] rounded-[6px] text-[var(--text-ink)] focus:outline-none focus:border-[var(--text-ink)] h-[32px]"
+                placeholder="${t.roomPlaceholder}"
+              />
+            </div>
+            <div>
+              <label class="block text-[11px] font-medium text-[var(--text-body)] mb-1">${t.areaSqFt}</label>
+              <input
+                type="number"
+                min="1"
+                step="5"
+                value="${r.sqft}"
+                data-field="sqft"
+                class="wizard-roommate-input w-full px-2.5 py-1.5 text-xs bg-[var(--bg-card)] border border-[var(--border-hairline)] rounded-[6px] text-[var(--text-ink)] font-mono-numbers focus:outline-none focus:border-[var(--text-ink)] h-[32px]"
+                placeholder="180"
+              />
+            </div>
+          </div>
+
+          <div class="space-y-1.5">
+            <label class="block text-[10px] font-semibold uppercase tracking-wider text-[var(--text-mute)]">${t.privatePerksLabel}</label>
+            <div class="flex flex-wrap gap-1.5">
+              <button
+                type="button"
+                data-feature="hasPrivateBath"
+                class="feature-toggle-pill px-2.5 py-1.5 text-xs rounded-[6px] border transition-all cursor-pointer font-medium ${r.hasPrivateBath ? 'bg-[var(--text-ink)] text-[var(--bg-card)] border-[var(--text-ink)]' : 'bg-[var(--bg-card)] text-[var(--text-body)] border-[var(--border-hairline)] hover:border-[var(--border-hover)]'}"
+              >
+                ${t.privateBath}
+              </button>
+              <button
+                type="button"
+                data-feature="hasWalkInCloset"
+                class="feature-toggle-pill px-2.5 py-1.5 text-xs rounded-[6px] border transition-all cursor-pointer font-medium ${r.hasWalkInCloset ? 'bg-[var(--text-ink)] text-[var(--bg-card)] border-[var(--text-ink)]' : 'bg-[var(--bg-card)] text-[var(--text-body)] border-[var(--border-hairline)] hover:border-[var(--border-hover)]'}"
+              >
+                ${t.walkInCloset}
+              </button>
+              <button
+                type="button"
+                data-feature="hasPrivateBalcony"
+                class="feature-toggle-pill px-2.5 py-1.5 text-xs rounded-[6px] border transition-all cursor-pointer font-medium ${r.hasPrivateBalcony ? 'bg-[var(--text-ink)] text-[var(--bg-card)] border-[var(--text-ink)]' : 'bg-[var(--bg-card)] text-[var(--text-body)] border-[var(--border-hairline)] hover:border-[var(--border-hover)]'}"
+              >
+                ${t.privateBalcony}
+              </button>
+              <button
+                type="button"
+                data-feature="hasGarageParking"
+                class="feature-toggle-pill px-2.5 py-1.5 text-xs rounded-[6px] border transition-all cursor-pointer font-medium ${r.hasGarageParking ? 'bg-[var(--text-ink)] text-[var(--bg-card)] border-[var(--text-ink)]' : 'bg-[var(--bg-card)] text-[var(--text-body)] border-[var(--border-hairline)] hover:border-[var(--border-hover)]'}"
+              >
+                ${t.garageSpot}
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  function renderUtilityInputs() {
+    if (!utilitiesList) return;
+    const activeTotal = state.utilities.filter((u: UtilityItem) => u.includedInRent && u.amount > 0).reduce((sum: number, u: UtilityItem) => sum + u.amount, 0);
+    const badge = document.getElementById('utilities-total-badge');
+    if (badge) {
+      if (activeTotal > 0) {
+        badge.textContent = `+${formatCurrency(activeTotal, state.currencySymbol)} ${t.perMonthSuffix}`;
+        badge.classList.remove('hidden');
+      } else {
+        badge.classList.add('hidden');
+      }
+    }
+
+    utilitiesList.innerHTML = state.utilities.map((u: UtilityItem) => {
+      return `
+        <div class="p-2.5 rounded-[6px] bg-[var(--bg-canvas)] border border-[var(--border-hairline)] flex items-center justify-between gap-3">
+          <div class="flex items-center gap-2.5 min-w-0 flex-1">
+            <input
+              type="checkbox"
+              ${u.includedInRent ? 'checked' : ''}
+              data-utility-id="${u.id}"
+              data-field="includedInRent"
+              class="utility-toggle accent-[var(--text-ink)] w-4 h-4 rounded cursor-pointer shrink-0"
+            />
+            <input
+              type="text"
+              value="${u.name}"
+              data-utility-id="${u.id}"
+              data-field="name"
+              class="utility-input text-xs bg-[var(--bg-card)] border border-[var(--border-hairline)] focus:border-[var(--text-ink)] rounded-[6px] px-2.5 py-1 text-[var(--text-ink)] font-medium focus:outline-none w-full max-w-[220px]"
+              placeholder="${t.utilityNamePlaceholder}"
+            />
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <div class="relative rounded-[6px]">
+              <span class="absolute inset-y-0 left-0 pl-2.5 flex items-center pointer-events-none text-[var(--text-mute)] font-mono text-xs">${state.currencySymbol}</span>
+              <input
+                type="number"
+                min="0"
+                step="5"
+                value="${u.amount}"
+                data-utility-id="${u.id}"
+                data-field="amount"
+                class="utility-input text-xs bg-[var(--bg-card)] border border-[var(--border-hairline)] rounded-[6px] pl-6 pr-2.5 py-1 text-right text-[var(--text-ink)] font-mono-numbers font-semibold w-24 focus:outline-none focus:border-[var(--text-ink)]"
+              />
+            </div>
+            <button
+              type="button"
+              class="delete-utility-btn text-xs text-[var(--text-mute)] hover:text-[var(--text-ink)] p-1.5 hover:bg-[var(--bg-subtle)] rounded transition-colors cursor-pointer shrink-0"
+              data-id="${u.id}"
+              aria-label="${t.removeUtilityAria}"
+            >
+              ✕
+            </button>
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  function calculateAndRenderResults() {
+    const activeWeights = {
+      sqftWeight: 40,
+      bathroomWeight: 25,
+      closetWeight: 15,
+      outdoorWeight: 10,
+      parkingWeight: 10
+    };
+    const calc = calculateSplit(state.totalRent, state.roommates, state.utilities, state.method, activeWeights, {
+      roommateFallback: t.name,
+      bedroomFallback: t.roomPlaceholder,
+      equalExplanation: t.equalExplanation,
+      sizeExplanationTemplate: t.sizeExplanationTemplate,
+      customExplanationTemplate: t.customExplanationTemplate,
+      privateBath: t.privateBath,
+      walkInCloset: t.walkInCloset,
+      privateBalcony: t.privateBalcony,
+      garageSpot: t.garageSpot,
+    });
+
+    if (summaryBaseRent) summaryBaseRent.textContent = formatCurrency(calc.totalRent, state.currencySymbol);
+    if (summaryUtilities) summaryUtilities.textContent = `+${formatCurrency(calc.totalUtilities, state.currencySymbol)}`;
+    if (summaryGrandTotal) summaryGrandTotal.textContent = formatCurrency(calc.grandTotal, state.currencySymbol);
+
+    const sidebarBaseRent = document.getElementById('sidebar-base-rent');
+    const sidebarUtilities = document.getElementById('sidebar-utilities');
+    const sidebarGrandTotal = document.getElementById('sidebar-grand-total');
+    if (sidebarBaseRent) sidebarBaseRent.textContent = formatCurrency(calc.totalRent, state.currencySymbol);
+    if (sidebarUtilities) sidebarUtilities.textContent = `+${formatCurrency(calc.totalUtilities, state.currencySymbol)}`;
+    if (sidebarGrandTotal) sidebarGrandTotal.textContent = formatCurrency(calc.grandTotal, state.currencySymbol);
+
+    if (resultsMethodSubtitle) {
+      resultsMethodSubtitle.textContent =
+        calc.method === 'equal'
+          ? t.equalSplitMode
+          : calc.method === 'size'
+          ? t.roomSizeMode
+          : t.advancedPerksMode;
+    }
+
+    const ROOMMATE_COLORS = ['#3b82f6', '#10b981', '#8b5cf6', '#f59e0b', '#ec4899', '#06b6d4', '#6366f1', '#14b8a6'];
+
+    if (distributionBar) {
+      distributionBar.innerHTML = calc.roommateResults.map((r, idx) => {
+        const color = ROOMMATE_COLORS[idx % ROOMMATE_COLORS.length];
+        return `
+          <div
+            class="h-full transition-all duration-200 rounded-xs opacity-90 hover:opacity-100"
+            style="width: ${Math.max(r.percentageOfRent, 2)}%; background-color: ${color};"
+            title="${r.name}: ${r.percentageOfRent.toFixed(1)}%"
+          ></div>
+        `;
+      }).join('');
+    }
+
+    if (resultsCardsContainer) {
+      resultsCardsContainer.innerHTML = calc.roommateResults.map((r, idx) => {
+        const color = ROOMMATE_COLORS[idx % ROOMMATE_COLORS.length];
+        return `
+          <div class="p-3.5 rounded-[6px] bg-[var(--bg-canvas)] border border-[var(--border-hairline)] flex items-center justify-between gap-3">
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full shrink-0 inline-block" style="background-color: ${color};"></span>
+                <span class="text-xs font-bold text-[var(--text-ink)]">${r.name}</span>
+                <span class="text-[11px] text-[var(--text-mute)]">(${r.roomName})</span>
+              </div>
+              <p class="text-[11px] text-[var(--text-mute)] font-mono mt-0.5">${r.percentageOfRent.toFixed(1)}% ${t.ofRentSuffix}</p>
+            </div>
+
+            <div class="text-right">
+              <span class="text-sm font-bold text-[var(--text-ink)] font-mono-numbers block">${formatCurrency(r.totalShare, state.currencySymbol)}</span>
+              ${calc.totalUtilities > 0 ? `
+                <span class="text-[10px] text-[var(--text-body)] font-mono">${t.rentShort} ${formatCurrency(r.rentShare, state.currencySymbol)} + ${t.utilShort} ${formatCurrency(r.utilityShare, state.currencySymbol)}</span>
+              ` : ''}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    if (resultsTableBody) {
+      resultsTableBody.innerHTML = calc.roommateResults.map((r, idx) => {
+        const color = ROOMMATE_COLORS[idx % ROOMMATE_COLORS.length];
+        return `
+          <tr class="hover:bg-[var(--bg-canvas)] transition-colors">
+            <td class="py-3 px-4 font-medium text-[var(--text-ink)]">
+              <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full shrink-0 inline-block" style="background-color: ${color};"></span>
+                <span>${r.name} <span class="text-[var(--text-mute)]">(${r.roomName})</span></span>
+              </div>
+            </td>
+            <td class="py-3 px-4 text-right">${formatCurrency(r.rentShare, state.currencySymbol)}</td>
+            <td class="py-3 px-4 text-right text-[var(--text-body)]">${formatCurrency(r.utilityShare, state.currencySymbol)}</td>
+            <td class="py-3 px-4 text-right font-bold text-[var(--text-ink)]">${formatCurrency(r.totalShare, state.currencySymbol)}</td>
+            <td class="py-3 px-4 text-right text-[var(--text-mute)]">${r.percentageOfRent.toFixed(1)}%</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    if (fairnessAuditList) {
+      fairnessAuditList.innerHTML = calc.roommateResults.map(r => `
+        <li><strong class="text-[var(--text-ink)]">${r.name}</strong>: ${r.explanation}</li>
+      `).join('');
+    }
+
+    if (shareTextPreview) {
+      shareTextPreview.value = generateTextSummary(state.propertyName, calc, state.currencySymbol, {
+        header: t.summaryHeader,
+        methodLabel: t.summaryMethodLabel,
+        equalSplit: t.equalSplit,
+        roomSize: t.roomSize,
+        advancedPerks: t.advancedPerks,
+        baseRent: t.baseRent,
+        utilities: t.utilities,
+        grandTotal: t.summaryGrandTotalLabel,
+        breakdownHeader: t.summaryBreakdownHeader,
+        rentLabel: t.rentCol,
+        totalMonthlyLabel: t.summaryTotalMonthlyLabel,
+        footer: t.summaryFooter,
+      });
+    }
+    if (shareUrlInput) shareUrlInput.value = encodeStateToUrl(state);
+
+    // GA4 Custom Event Tracking: rent_calculated
+    if (currentStep === 'results' && !hasFiredRentCalculated && state.totalRent > 0 && state.roommates.length > 0) {
+      hasFiredRentCalculated = true;
+      if (typeof (window as any).gtag === 'function') {
+        try {
+          (window as any).gtag('event', 'rent_calculated');
+        } catch (err) {
+          console.warn('GA4 custom event tracking failed:', err);
+        }
+      }
+    }
+  }
+
+  function determineMethodFromDetails() {
+    const hasAmenities = state.roommates.some(r => r.hasPrivateBath || r.hasWalkInCloset || r.hasPrivateBalcony || r.hasGarageParking);
+    return hasAmenities ? 'custom' : 'size';
+  }
+
+  function adjustRoommatesCount(targetCount: number) {
+    const currentCount = state.roommates.length;
+    if (targetCount === currentCount) return;
+
+    if (targetCount > currentCount) {
+      for (let i = currentCount; i < targetCount; i++) {
+        const idx = i + 1;
+        state.roommates.push({
+          id: 'r_' + Date.now() + '_' + i,
+          name: `${t.name} ${idx}`,
+          roomName: `${t.roomPlaceholder} ${idx}`,
+          sqft: 160,
+          hasPrivateBath: false,
+          hasWalkInCloset: false,
+          hasPrivateBalcony: false,
+          hasGarageParking: false,
+          features: [],
+        });
+      }
+    } else {
+      state.roommates = state.roommates.slice(0, targetCount);
+    }
+
+    renderRoommateInputs();
+    renderWizardRoommateDetails();
+    calculateAndRenderResults();
+  }
+
+  function setupEventListeners() {
+
+    if (currencySelect) {
+      currencySelect.addEventListener('change', () => {
+        state.currencySymbol = currencySelect.value;
+        try {
+          localStorage.setItem('preferredCurrency', state.currencySymbol);
+        } catch (e) {
+          console.warn('Failed to save preferredCurrency to localStorage:', e);
+        }
+        if (currencyPrefix) currencyPrefix.textContent = state.currencySymbol;
+        renderAll();
+      });
+    }
+
+    if (totalRentInput) {
+      totalRentInput.addEventListener('input', () => {
+        state.totalRent = Math.max(0, parseFloat(totalRentInput.value) || 0);
+        calculateAndRenderResults();
+      });
+    }
+
+    if (bedroomCountSelect) {
+      bedroomCountSelect.addEventListener('change', () => {
+        const val = bedroomCountSelect.value;
+        if (val === 'more') {
+          customBedroomContainer?.classList.remove('hidden');
+          const count = parseInt(customBedroomInput?.value || '6', 10) || 6;
+          adjustRoommatesCount(count);
+        } else {
+          customBedroomContainer?.classList.add('hidden');
+          const count = parseInt(val, 10);
+          adjustRoommatesCount(count);
+        }
+      });
+    }
+
+    if (customBedroomInput) {
+      customBedroomInput.addEventListener('input', () => {
+        const count = Math.max(1, parseInt(customBedroomInput.value, 10) || 6);
+        adjustRoommatesCount(count);
+      });
+    }
+
+    // Wizard Navigation Listeners
+    step1NextBtn?.addEventListener('click', () => {
+      updateWizardStep(2);
+    });
+
+    step2BackBtn?.addEventListener('click', () => {
+      updateWizardStep(1);
+    });
+
+    step2SkipBtn?.addEventListener('click', () => {
+      state.method = 'equal';
+      updateWizardStep(3);
+      calculateAndRenderResults();
+    });
+
+    step2NextBtn?.addEventListener('click', () => {
+      state.method = determineMethodFromDetails();
+      updateWizardStep(3);
+      calculateAndRenderResults();
+    });
+
+    step3BackBtn?.addEventListener('click', () => {
+      updateWizardStep(2);
+    });
+
+    step3SkipBtn?.addEventListener('click', () => {
+      state.utilities.forEach(u => {
+        u.includedInRent = false;
+      });
+      renderUtilityInputs();
+      updateWizardStep('results');
+      calculateAndRenderResults();
+    });
+
+    step3NextBtn?.addEventListener('click', () => {
+      updateWizardStep('results');
+      calculateAndRenderResults();
+    });
+
+    resultsEditBtn?.addEventListener('click', () => {
+      updateWizardStep(3);
+    });
+
+    if (addRoommateBtn) {
+      addRoommateBtn.addEventListener('click', () => {
+        const nextIdx = state.roommates.length + 1;
+        const newRoommateId = 'r_' + Date.now();
+        state.roommates.push({
+          id: newRoommateId,
+          name: `${t.name} ${nextIdx}`,
+          roomName: `${t.roomPlaceholder} ${nextIdx}`,
+          sqft: 160,
+          hasPrivateBath: false,
+          hasWalkInCloset: false,
+          hasPrivateBalcony: false,
+          hasGarageParking: false,
+          features: [],
+        });
+        renderRoommateInputs();
+        renderWizardRoommateDetails();
+        calculateAndRenderResults();
+      });
+    }
+
+    if (roommatesList) {
+      roommatesList.addEventListener('input', (e) => {
+        const target = e.target as HTMLElement;
+        const container = target.closest('[data-roommate-id]') as HTMLElement;
+        if (!container) return;
+        const id = container.dataset.roommateId;
+        const rm = state.roommates.find((r: Roommate) => r.id === id);
+        if (!rm) return;
+
+        const field = target.dataset.field;
+        if (field === 'name') {
+          rm.name = (target as HTMLInputElement).value;
+          renderWizardRoommateDetails();
+        }
+        else if (field === 'roomName') rm.roomName = (target as HTMLInputElement).value;
+        else if (field === 'sqft') rm.sqft = Math.max(1, parseFloat((target as HTMLInputElement).value) || 0);
+
+        calculateAndRenderResults();
+      });
+
+      roommatesList.addEventListener('click', (e) => {
+        const target = e.target as HTMLElement;
+        if (target.classList.contains('delete-roommate-btn')) {
+          const id = target.dataset.id;
+          if (state.roommates.length > 1) {
+            state.roommates = state.roommates.filter((r: Roommate) => r.id !== id);
+            renderRoommateInputs();
+            renderWizardRoommateDetails();
+            calculateAndRenderResults();
+          }
+        }
+      });
+    }
+
+    // Step 2 roommate details event delegation
+    const detailsContainer = document.getElementById('wizard-roommates-details');
+    if (detailsContainer) {
+      detailsContainer.addEventListener('input', (e) => {
+        const target = e.target as HTMLElement;
+        const card = target.closest('[data-roommate-id]') as HTMLElement;
+        if (!card) return;
+        const id = card.dataset.roommateId;
+        const rm = state.roommates.find((r: Roommate) => r.id === id);
+        if (!rm) return;
+
+        const field = target.dataset.field;
+        if (field === 'roomName') rm.roomName = (target as HTMLInputElement).value;
+        else if (field === 'sqft') rm.sqft = Math.max(1, parseFloat((target as HTMLInputElement).value) || 0);
+
+        calculateAndRenderResults();
+      });
+
+      detailsContainer.addEventListener('click', (e) => {
+        const target = e.target as HTMLElement;
+        if (target.classList.contains('feature-toggle-pill')) {
+          const card = target.closest('[data-roommate-id]') as HTMLElement;
+          if (!card) return;
+          const id = card.dataset.roommateId;
+          const rm = state.roommates.find((r: Roommate) => r.id === id);
+          if (!rm) return;
+
+          const feature = target.dataset.feature as keyof Roommate;
+          if (feature) {
+            // @ts-ignore
+            rm[feature] = !rm[feature];
+            renderWizardRoommateDetails();
+            calculateAndRenderResults();
+          }
+        }
+      });
+    }
+
+    if (addUtilityBtn) {
+      addUtilityBtn.addEventListener('click', () => {
+        state.utilities.push({
+          id: 'u_' + Date.now(),
+          name: t.utilities,
+          amount: 50,
+          includedInRent: true,
+        });
+        renderUtilityInputs();
+        calculateAndRenderResults();
+      });
+    }
+
+    if (utilitiesList) {
+      utilitiesList.addEventListener('input', (e) => {
+        const target = e.target as HTMLInputElement;
+        const id = target.dataset.utilityId;
+        const u = state.utilities.find((item: UtilityItem) => item.id === id);
+        if (!u) return;
+
+        const field = target.dataset.field;
+        if (field === 'name') u.name = target.value;
+        else if (field === 'amount') u.amount = Math.max(0, parseFloat(target.value) || 0);
+
+        calculateAndRenderResults();
+      });
+
+      utilitiesList.addEventListener('change', (e) => {
+        const target = e.target as HTMLInputElement;
+        if (target.classList.contains('utility-toggle')) {
+          const id = target.dataset.utilityId;
+          const u = state.utilities.find((item: UtilityItem) => item.id === id);
+          if (u) {
+            u.includedInRent = target.checked;
+            renderUtilityInputs();
+            calculateAndRenderResults();
+          }
+        }
+      });
+
+      utilitiesList.addEventListener('click', (e) => {
+        const target = e.target as HTMLElement;
+        if (target.classList.contains('delete-utility-btn')) {
+          const id = target.dataset.id;
+          state.utilities = state.utilities.filter((u: UtilityItem) => u.id !== id);
+          renderUtilityInputs();
+          calculateAndRenderResults();
+        }
+      });
+    }
+
+    if (viewCardBtn && viewTableBtn && resultsCardsContainer && resultsTableContainer) {
+      viewCardBtn.addEventListener('click', () => {
+        viewCardBtn.className = 'px-2.5 py-1 text-xs font-semibold rounded-[4px] bg-[var(--text-ink)] text-[var(--bg-card)] transition-all cursor-pointer';
+        viewTableBtn.className = 'px-2.5 py-1 text-xs font-medium text-[var(--text-body)] hover:text-[var(--text-ink)] rounded-[4px] transition-all cursor-pointer';
+        resultsCardsContainer.classList.remove('hidden');
+        resultsTableContainer.classList.add('hidden');
+      });
+
+      viewTableBtn.addEventListener('click', () => {
+        viewTableBtn.className = 'px-2.5 py-1 text-xs font-semibold rounded-[4px] bg-[var(--text-ink)] text-[var(--bg-card)] transition-all cursor-pointer';
+        viewCardBtn.className = 'px-2.5 py-1 text-xs font-medium text-[var(--text-body)] hover:text-[var(--text-ink)] rounded-[4px] transition-all cursor-pointer';
+        resultsTableContainer.classList.remove('hidden');
+        resultsCardsContainer.classList.add('hidden');
+      });
+    }
+
+    const triggerCsv = () => {
+      const calc = calculateSplit(state.totalRent, state.roommates, state.utilities, state.method, state.weights);
+      downloadCSV(state.propertyName, calc, state.currencySymbol, {
+        roommateCol: t.csvRoommateCol,
+        roomCol: t.csvRoomCol,
+        rentShareCol: t.csvRentShareCol,
+        utilShareCol: t.csvUtilShareCol,
+        totalShareCol: t.csvTotalShareCol,
+        pctCol: t.csvPctCol,
+        totalRent: t.csvTotalRent,
+        totalUtil: t.csvTotalUtil,
+        grandTotal: t.csvGrandTotal,
+      });
+    };
+
+    if (exportCsvBtn) exportCsvBtn.addEventListener('click', triggerCsv);
+    if (modalCsvBtn) modalCsvBtn.addEventListener('click', triggerCsv);
+
+    async function saveCalculation() {
+      // Lazy-load Supabase only when the user actually saves
+      const { supabase } = await import('../lib/supabaseClient');
+      const { data: { session } } = await supabase.auth.getSession();
+      if (!session) {
+        (window as any).openAuthModal?.('login', saveCalculation);
+        return;
+      }
+      const user = session.user;
+      if (saveCalculationBtn) {
+        saveCalculationBtn.setAttribute('disabled', 'true');
+        if (saveBtnText) saveBtnText.textContent = t.saving;
+      }
+      const calcResult = calculateSplit(state.totalRent, state.roommates, state.utilities, state.method, state.weights);
+      try {
+        if (editingCalculationId) {
+          const { error } = await supabase
+            .from('calculations')
+            .update({
+              title: state.propertyName,
+              currency: state.currencySymbol,
+              rent_amount: state.totalRent,
+              utilities: state.utilities.reduce((sum, u) => sum + u.amount, 0),
+              roommates: state.roommates,
+              individual_shares: calcResult.roommateResults,
+              calculation_method: state.method,
+              updated_at: new Date().toISOString()
+            })
+            .eq('id', editingCalculationId);
+          if (error) throw error;
+          showNotification(t.updateSuccess, 'success');
+        } else {
+          let targetTitle = state.propertyName;
+          if (targetTitle === 'Rent Bill') {
+            const { data: existingCalcs, error: fetchError } = await supabase
+              .from('calculations')
+              .select('title')
+              .eq('user_id', user.id);
+            if (!fetchError && existingCalcs) {
+              const titles = existingCalcs.map((c: any) => c.title);
+              if (titles.includes('Rent Bill')) {
+                let index = 2;
+                while (titles.includes(`Rent Bill ${index}`)) {
+                  index++;
+                }
+                targetTitle = `Rent Bill ${index}`;
+                state.propertyName = targetTitle;
+              }
+            }
+          }
+
+          const { data, error } = await supabase
+            .from('calculations')
+            .insert({
+              user_id: user.id,
+              title: targetTitle,
+              currency: state.currencySymbol,
+              rent_amount: state.totalRent,
+              utilities: state.utilities.reduce((sum, u) => sum + u.amount, 0),
+              roommates: state.roommates,
+              individual_shares: calcResult.roommateResults,
+              calculation_method: state.method
+            })
+            .select()
+            .single();
+          if (error) throw error;
+          if (data) {
+            editingCalculationId = data.id;
+            const url = new URL(window.location.href);
+            url.searchParams.set('editId', data.id);
+            window.history.replaceState({}, '', url.toString());
+          }
+          showNotification(t.saveSuccess, 'success');
+        }
+      } catch (err: any) {
+        showNotification(err.message || t.saveError, 'error');
+      } finally {
+        if (saveCalculationBtn) {
+          saveCalculationBtn.removeAttribute('disabled');
+          if (saveBtnText) saveBtnText.textContent = t.save;
+        }
+      }
+    }
+
+    if (saveCalculationBtn) saveCalculationBtn.addEventListener('click', saveCalculation);
+
+    if (downloadCsvBtn) {
+      downloadCsvBtn.addEventListener('click', triggerCsv);
+    }
+
+    if (downloadPdfBtn) {
+      downloadPdfBtn.addEventListener('click', async () => {
+        const activeWeights = {
+          sqftWeight: state.weights?.sqftWeight ?? 40,
+          bathroomWeight: state.weights?.bathroomWeight ?? 25,
+          closetWeight: state.weights?.closetWeight ?? 15,
+          outdoorWeight: state.weights?.outdoorWeight ?? 10,
+          parkingWeight: state.weights?.parkingWeight ?? 10
+        };
+        const calc = calculateSplit(state.totalRent, state.roommates, state.utilities, state.method, activeWeights);
+
+        const originalText = downloadPdfBtn.textContent;
+        downloadPdfBtn.textContent = t.generatingPdf;
+        (downloadPdfBtn as HTMLButtonElement).disabled = true;
+
+        try {
+          await downloadPDF(state.propertyName, calc, state.currencySymbol, activeWeights, currentLang);
+        } catch (err) {
+          console.error('PDF Generation failed:', err);
+        } finally {
+          downloadPdfBtn.textContent = originalText;
+          (downloadPdfBtn as HTMLButtonElement).disabled = false;
+        }
+      });
+    }
+
+    if (openShareBtn && shareModal) {
+      openShareBtn.addEventListener('click', () => {
+        shareModal.classList.remove('hidden');
+        setTimeout(() => shareModal.classList.remove('opacity-0'), 10);
+      });
+    }
+
+    if (closeShareModalBtn && shareModal) {
+      closeShareModalBtn.addEventListener('click', () => {
+        shareModal.classList.add('opacity-0');
+        setTimeout(() => shareModal.classList.add('hidden'), 150);
+      });
+    }
+
+    if (copyUrlBtn && shareUrlInput) {
+      copyUrlBtn.addEventListener('click', () => {
+        navigator.clipboard.writeText(shareUrlInput.value);
+        const origText = copyUrlBtn.textContent;
+        copyUrlBtn.textContent = t.copied;
+        setTimeout(() => { copyUrlBtn.textContent = origText; }, 2000);
+      });
+    }
+
+    if (copyTextBtn && shareTextPreview) {
+      copyTextBtn.addEventListener('click', () => {
+        navigator.clipboard.writeText(shareTextPreview.value);
+        if (copyTextStatus) {
+          copyTextStatus.classList.remove('hidden');
+          setTimeout(() => copyTextStatus.classList.add('hidden'), 2000);
+        }
+      });
+    }
+
+    if (openPresetsBtn && presetsModal) {
+      openPresetsBtn.addEventListener('click', () => {
+        presetsModal.classList.remove('hidden');
+        setTimeout(() => presetsModal.classList.remove('opacity-0'), 10);
+      });
+    }
+
+    if (closePresetsModalBtn && presetsModal) {
+      closePresetsModalBtn.addEventListener('click', () => {
+        presetsModal.classList.add('opacity-0');
+        setTimeout(() => presetsModal.classList.add('hidden'), 150);
+      });
+    }
+
+    document.querySelectorAll('.preset-item-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const id = (btn as HTMLElement).dataset.presetId;
+        const preset = PRESETS.find(p => p.id === id);
+        if (preset) {
+          state.totalRent = preset.totalRent;
+          state.method = preset.method;
+          state.weights = { ...preset.weights };
+          state.roommates = JSON.parse(JSON.stringify(preset.roommates));
+          state.utilities = JSON.parse(JSON.stringify(preset.utilities));
+
+          bindInputsFromState();
+          updateWizardStep('results');
+          renderAll();
+
+          if (presetsModal) {
+            presetsModal.classList.add('opacity-0');
+            setTimeout(() => presetsModal.classList.add('hidden'), 150);
+          }
+        }
+      });
+    });
+  }
+
+  init();
+</script>

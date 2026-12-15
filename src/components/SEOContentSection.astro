@@ -1,215 +1,402 @@
 ---
+import type { Language } from '../lib/i18n';
+
+interface Props {
+  lang?: string;
+}
+
+interface GuideSection {
+  title: string;
+  paragraphs?: string[];
+  bullets?: { label: string; text: string }[];
+  ordered?: string[];
+}
+
+interface GuideCopy {
+  eyebrow: string;
+  heading: string;
+  subtitle: string;
+  sections: GuideSection[];
+}
+
+const GUIDES: Record<Language, GuideCopy> = {
+  en: {
+    eyebrow: 'Roommate Rent Guide',
+    heading: 'How to Split Rent Fairly with Roommates',
+    subtitle: 'Click any topic below to expand the detailed explanation.',
+    sections: [
+      {
+        title: 'Why Equal Rent Splits Are Often Unfair',
+        paragraphs: [
+          'RentDivider helps housemates move beyond guesswork. Instead of dividing the monthly total blindly into equal parts, it calculates each person’s share based on actual room size and private amenities.',
+          'An equal split only works when every bedroom is identical. If one roommate gets a master suite with an attached bathroom and balcony while another takes a smaller room with a hallway bath, paying the same amount quickly feels unfair. A transparent breakdown ensures everyone pays for the space and privacy they receive.',
+        ],
+      },
+      {
+        title: 'How the 3 Calculation Methods Work',
+        paragraphs: ['Choose the method that best fits your apartment or house:'],
+        bullets: [
+          {
+            label: '1. Equal Split',
+            text: 'Divides total rent evenly across all roommates. Best when rooms are comparable in size and features.',
+          },
+          {
+            label: '2. Room Size Ratio',
+            text: 'Calculates each person’s share directly from the square footage of their bedroom.',
+          },
+          {
+            label: '3. Advanced Perks',
+            text: 'Combines room square footage with weighted scores for private bathrooms, walk-in closets, balconies, and garage parking.',
+          },
+        ],
+      },
+      {
+        title: 'Understanding Percentage Ratios (60/40, 55/45 & Custom)',
+        paragraphs: [
+          'Seeing exact percentage shares makes it easier for roommates to agree on the final numbers before signing a lease.',
+          'For example, two-bedroom apartments with a large primary suite often settle around a 60/40 or 55/45 split. The distribution bar and summary table update live as you adjust room sizes or perks.',
+        ],
+      },
+      {
+        title: 'Splitting Rent When a Couple Shares a Room',
+        paragraphs: [
+          'Sharing an apartment with a couple requires balancing private bedroom space against shared common areas.',
+          'Because the couple shares one bedroom, they split the cost of that room between them. However, two people also double the use of the kitchen, living room, and shared bathrooms. Accounting for both room size and headcount keeps costs fair for single roommates.',
+        ],
+      },
+      {
+        title: 'Income-Based vs. Property-Value Splits',
+        paragraphs: [
+          'Some households prefer splitting rent proportionally to gross monthly income, especially among partners or close friends with large salary differences.',
+          'Room-based calculations focus strictly on the physical value of each bedroom and its amenities—keeping rent neutral regardless of personal finances.',
+        ],
+      },
+      {
+        title: 'How to Export & Share Your Breakdown',
+        paragraphs: ['You can calculate and share your household split in seconds with no account required:'],
+        ordered: [
+          'Enter your monthly rent and preferred currency.',
+          'Add roommates, bedroom sizes, and any private amenities or shared utility bills.',
+          'Download a PDF or CSV report, or copy a formatted message and direct link for your group chat.',
+        ],
+      },
+    ],
+  },
+
+  es: {
+    eyebrow: 'Guía para Compañeros de Piso',
+    heading: 'Cómo Dividir el Alquiler de Forma Justa',
+    subtitle: 'Haz clic en cualquier tema para ver la explicación detallada.',
+    sections: [
+      {
+        title: 'Por Qué Dividir el Alquiler a Partes Iguales Suele Ser Injusto',
+        paragraphs: [
+          'RentDivider ayuda a los compañeros de piso a evitar discusiones. En lugar de repartir el total mensual a partes iguales sin criterio, calcula la cuota de cada persona según el tamaño real de su habitación y sus ventajas privadas.',
+          'Un reparto igualitario solo funciona cuando todos los dormitorios son idénticos. Si una persona tiene una suite con baño propio y balcón mientras otra ocupa un cuarto pequeño con baño compartido, pagar lo mismo resulta injusto.',
+        ],
+      },
+      {
+        title: 'Cómo Funcionan los 3 Métodos de Cálculo',
+        paragraphs: ['Elige el método que mejor se adapte a tu vivienda:'],
+        bullets: [
+          {
+            label: '1. División Igual',
+            text: 'Reparte el alquiler total en partes iguales. Ideal cuando todas las habitaciones son similares.',
+          },
+          {
+            label: '2. Tamaño de Habitación',
+            text: 'Calcula la cuota proporcional según la superficie exacta de cada dormitorio.',
+          },
+          {
+            label: '3. Ventajas Avanzadas',
+            text: 'Combina la superficie de la habitación con puntuaciones ponderadas por baño privado, vestidor, balcón o plaza de garaje.',
+          },
+        ],
+      },
+      {
+        title: 'Proporciones Porcentuales (60/40, 55/45 y Personalizadas)',
+        paragraphs: [
+          'Visualizar el porcentaje exacto que paga cada persona facilita llegar a un acuerdo antes de firmar el contrato.',
+          'Por ejemplo, en pisos de dos habitaciones con un dormitorio principal amplio suele aplicarse un reparto 60/40 o 55/45. La barra de distribución y la tabla se actualizan al instante.',
+        ],
+      },
+      {
+        title: 'Cómo Repartir el Alquiler Cuando una Pareja Comparte Habitación',
+        paragraphs: [
+          'Compartir piso con una pareja requiere equilibrar el espacio privado del dormitorio con el uso de las zonas comunes.',
+          'Aunque la pareja comparta una sola habitación, dos personas duplican el uso de la cocina, el salón y los baños compartidos. Tener en cuenta tanto la habitación como las zonas comunes mantiene un equilibrio justo.',
+        ],
+      },
+      {
+        title: 'Reparto Basado en Ingresos vs. Valor de la Habitación',
+        paragraphs: [
+          'Algunos hogares prefieren repartir el alquiler en proporción a los ingresos mensuales, algo habitual entre parejas o amigos cercanos.',
+          'El cálculo basado en la habitación se centra exclusivamente en el valor físico del espacio y sus comodidades privadas, sin depender de las finanzas personales.',
+        ],
+      },
+      {
+        title: 'Cómo Exportar y Compartir el Desglose',
+        paragraphs: ['Puedes calcular y compartir el reparto en segundos sin necesidad de crear una cuenta:'],
+        ordered: [
+          'Introduce el alquiler mensual total y tu moneda.',
+          'Añade a los compañeros, los tamaños de habitación, las ventajas privadas y los servicios compartidos.',
+          'Descarga un informe en PDF o CSV, o copia un enlace directo y un resumen para WhatsApp.',
+        ],
+      },
+    ],
+  },
+
+  fr: {
+    eyebrow: 'Guide de Colocation',
+    heading: 'Comment Répartir le Loyer Équitablement',
+    subtitle: 'Cliquez sur un thème ci-dessous pour afficher les détails.',
+    sections: [
+      {
+        title: 'Pourquoi un Partage Égal Est Souvent Injuste',
+        paragraphs: [
+          'RentDivider aide les colocataires à éviter les tensions financières. Plutôt que de diviser aveuglément le loyer total à parts égales, il calcule la part de chacun selon la surface réelle des chambres et leurs équipements privés.',
+          'Un partage égal ne fonctionne que si toutes les chambres sont identiques. Si un colocataire dispose d’une grande suite avec salle de bain privée et balcon tandis qu’un autre occupe une petite chambre, payer le même montant est rarement juste.',
+        ],
+      },
+      {
+        title: 'Comment Fonctionnent les 3 Méthodes de Calcul',
+        paragraphs: ['Choisissez la méthode la plus adaptée à votre logement :'],
+        bullets: [
+          {
+            label: '1. Part Égale',
+            text: 'Divise le loyer total de manière uniforme. Idéal lorsque les chambres sont équivalentes.',
+          },
+          {
+            label: '2. Taille de Chambre',
+            text: 'Calcule la part de chaque colocataire proportionnellement à la surface de sa chambre.',
+          },
+          {
+            label: '3. Avantages Évolués',
+            text: 'Combine la surface de la chambre avec des critères pondérés : salle de bain privée, dressing, balcon privé et garage.',
+          },
+        ],
+      },
+      {
+        title: 'Comprendre les Ratios en Pourcentage (60/40, 55/45)',
+        paragraphs: [
+          'Afficher le pourcentage exact de chacun permet aux colocataires de valider facilement les chiffres avant de signer le bail.',
+          'Par exemple, un deux-pièces avec une grande chambre principale aboutit souvent à une répartition 60/40 ou 55/45. La barre de distribution et le tableau se mettent à jour en temps réel.',
+        ],
+      },
+      {
+        title: 'Répartir le Loyer Quand un Couple Partage une Chambre',
+        paragraphs: [
+          'Vivre en colocation avec un couple demande d’équilibrer l’espace privé de la chambre et l’usage des pièces communes.',
+          'Le couple partage le coût de sa chambre, mais deux personnes doublent l’utilisation de la cuisine, du salon et de la salle de bain commune. Prendre en compte la surface et le nombre d’occupants garantit l’équité.',
+        ],
+      },
+      {
+        title: 'Répartition Selon les Revenus vs. Valeur de la Chambre',
+        paragraphs: [
+          'Certains foyers préfèrent répartir le loyer en fonction des revenus mensuels bruts, notamment entre partenaires ou amis proches.',
+          'La méthode basée sur la chambre reste strictement neutre : elle reflète uniquement la valeur réelle de l’espace occupé.',
+        ],
+      },
+      {
+        title: 'Exporter et Partager Votre Répartition',
+        paragraphs: ['Calculez et partagez votre répartition en quelques secondes sans inscription :'],
+        ordered: [
+          'Saisissez votre loyer mensuel total et la devise.',
+          'Ajoutez les colocataires, la taille des chambres, les équipements privés et les charges partagées.',
+          'Téléchargez un PDF ou un CSV, ou copiez le lien direct et le résumé pour votre groupe.',
+        ],
+      },
+    ],
+  },
+
+  de: {
+    eyebrow: 'WG-Mietratgeber',
+    heading: 'Wie Man die Miete Fair Aufteilt',
+    subtitle: 'Klicke auf ein Thema, um die ausführliche Erklärung anzuzeigen.',
+    sections: [
+      {
+        title: 'Warum Eine Gleiche Aufteilung Oft Unfair Ist',
+        paragraphs: [
+          'RentDivider hilft WGs, Diskussionen bei der Mietaufteilung zu vermeiden. Statt die Gesamtmiete pauschal durch die Anzahl der Personen zu teilen, berechnet das Tool den Anteil anhand von Zimmergröße und privaten Extras.',
+          'Eine exakt gleiche Aufteilung funktioniert nur bei identischen Zimmern. Wenn ein Zimmer deutlich größer ist oder über ein eigenes Bad und einen Balkon verfügt, sorgt ein gleicher Mietpreis schnell für Unmut.',
+        ],
+      },
+      {
+        title: 'Wie die 3 Berechnungsmethoden Funktionieren',
+        paragraphs: ['Wähle die Methode, die am besten zu eurer Wohnung passt:'],
+        bullets: [
+          {
+            label: '1. Gleiche Aufteilung',
+            text: 'Teilt die Gesamtmiete gleichmäßig auf alle Mitbewohner auf. Ideal bei gleichwertigen Zimmern.',
+          },
+          {
+            label: '2. Zimmergröße',
+            text: 'Berechnet den Mietanteil proportional anhand der genauen Quadratmeter- bzw. Quadratfußfläche jedes Zimmers.',
+          },
+          {
+            label: '3. Erweiterte Extras',
+            text: 'Kombiniert die Zimmergröße mit gewichteten Punkten für eigenes Bad, begehbaren Kleiderschrank, Balkon und Garagenstellplatz.',
+          },
+        ],
+      },
+      {
+        title: 'Prozentuale Verhältnisse Verstehen (60/40, 55/45)',
+        paragraphs: [
+          'Die genaue Prozentanzeige hilft allen Mitbewohnern, das Ergebnis vor Vertragsunterzeichnung nachvollziehbar zu prüfen.',
+          'In einer 2-Zimmer-Wohnung mit deutlich größerem Hauptschlafzimmer ergibt sich oft eine 60/40- oder 55/45-Aufteilung. Verteilungsleiste und Tabelle aktualisieren sich sofort.',
+        ],
+      },
+      {
+        title: 'Mietaufteilung Wenn ein Paar ein Zimmer Teilt',
+        paragraphs: [
+          'Wenn ein Paar in einer WG ein Zimmer teilt, sollte sowohl der private Wohnraum als auch die Nutzung der Gemeinschaftsflächen berücksichtigt werden.',
+          'Das Paar teilt sich zwar ein Schlafzimmer, nutzt als zwei Personen jedoch Küche, Wohnzimmer und Bad doppelt. Eine Kombination aus Zimmerwert und Personenanzahl sorgt für Fairness.',
+        ],
+      },
+      {
+        title: 'Einkommensabhängige vs. Raumwertbasierte Aufteilung',
+        paragraphs: [
+          'Manche Haushalte teilen die Miete anteilig nach Einkommen auf, etwa bei Paaren oder engen Freunden mit unterschiedlichen Gehältern.',
+          'Die raumbasierte Berechnung orientiert sich ausschließlich am physischen Wert des Zimmers und seiner Ausstattung — unabhängig vom persönlichen Einkommen.',
+        ],
+      },
+      {
+        title: 'Ergebnisse Exportieren & Teilen',
+        paragraphs: ['Berechne und teile eure Mietaufteilung in Sekunden ohne Registrierung:'],
+        ordered: [
+          'Gib die monatliche Gesamtmiete und die Währung ein.',
+          'Füge Mitbewohner, Zimmergrößen, private Extras und gemeinsame Nebenkosten hinzu.',
+          'Lade einen PDF- oder CSV-Bericht herunter oder kopiere den direkten Link für euren Gruppenchat.',
+        ],
+      },
+    ],
+  },
+
+  hi: {
+    eyebrow: 'रूममेट किराया गाइड',
+    heading: 'रूममेट्स के बीच किराया सही तरीके से कैसे बांटें',
+    subtitle: 'विस्तृत जानकारी देखने के लिए नीचे किसी भी विषय पर क्लिक करें।',
+    sections: [
+      {
+        title: 'बराबर किराया बांटना अक्सर अनुचित क्यों होता है',
+        paragraphs: [
+          'RentDivider रूममेट्स को बिना बहस के सही हिसाब लगाने में मदद करता है। पूरे किराए को आँख मूंदकर बराबर बांटने के बजाय, यह कमरे के वास्तविक आकार और निजी सुविधाओं के आधार पर हिस्सा तय करता है।',
+          'बराबर विभाजन तभी सही होता है जब सभी कमरे एक जैसे हों। यदि किसी के पास निजी बाथरूम और बाल्कनी वाला बड़ा कमरा है और दूसरे के पास छोटा कमरा, तो बराबर किराया देना न्यायसंगत नहीं होता।',
+        ],
+      },
+      {
+        title: 'गणना के 3 तरीके कैसे काम करते हैं',
+        paragraphs: ['अपने घर या फ्लैट के अनुसार सबसे उपयुक्त तरीका चुनें:'],
+        bullets: [
+          {
+            label: '1. बराबर बांटें',
+            text: 'कुल किराए को सभी रूममेट्स में समान रूप से बांटता है। जब सभी कमरे एक जैसे हों तब यह सबसे अच्छा है।',
+          },
+          {
+            label: '2. कमरे का आकार',
+            text: 'प्रत्येक कमरे के क्षेत्रफल (वर्ग फीट) के अनुपात में किराया तय करता है।',
+          },
+          {
+            label: '3. विशेष सुविधाएं',
+            text: 'कमरे के आकार के साथ निजी बाथरूम, बड़ी अलमारी, बाल्कनी और पार्किंग जैसी सुविधाओं का भारित स्कोर जोड़ता है।',
+          },
+        ],
+      },
+      {
+        title: 'प्रतिशत अनुपात को समझें (60/40, 55/45)',
+        paragraphs: [
+          'सटीक प्रतिशत देखने से रूममेट्स के लिए किराए के समझौते पर सहमत होना आसान हो जाता है।',
+          'उदाहरण के लिए, बड़े मास्टर बेडरूम वाले 2-बेडरूम फ्लैट में अक्सर 60/40 या 55/45 का अनुपात बनता है। बदलाव करते ही चार्ट और तालिका तुरंत अपडेट होते हैं।',
+        ],
+      },
+      {
+        title: 'जब कोई कपल एक कमरा साझा करे तो किराया कैसे बांटें',
+        paragraphs: [
+          'कपल के साथ फ्लैट साझा करते समय निजी कमरे के साथ-साथ साझा हिस्सों (रसोई, हॉल, बाथरूम) के उपयोग को भी संतुलित करना जरूरी है।',
+          'कपल एक कमरे की कीमत आपस में बांटते हैं, लेकिन दो लोग साझा सुविधाओं का दोगुना उपयोग करते हैं। कमरा आकार और व्यक्तियों की संख्या दोनों को ध्यान में रखना सभी के लिए निष्पक्ष रहता है।',
+        ],
+      },
+      {
+        title: 'आय-आधारित बनाम कमरा-मूल्य विभाजन',
+        paragraphs: [
+          'कुछ घरों में लोग अपनी मासिक आय के अनुपात में किराया बांटना पसंद करते हैं, खासकर पार्टनर्स या करीबी दोस्तों के बीच।',
+          'कमरे पर आधारित गणना केवल कमरे के आकार और उसकी सुविधाओं पर निर्भर करती है, जिससे व्यक्तिगत आय से स्वतंत्र होकर निष्पक्ष फैसला हो पाता है।',
+        ],
+      },
+      {
+        title: 'रिपोर्ट कैसे एक्सपोर्ट और शेयर करें',
+        paragraphs: ['बिना किसी अकाउंट के सेकंडों में अपनी गणना शेयर करें:'],
+        ordered: [
+          'अपना मासिक किराया और मुद्रा दर्ज करें।',
+          'रूममेट्स, कमरों का आकार, निजी सुविधाएं और साझा खर्चे जोड़ें।',
+          'PDF या CSV रिपोर्ट डाउनलोड करें, या अपने ग्रुप चैट के लिए सीधा लिंक और सारांश कॉपी करें।',
+        ],
+      },
+    ],
+  },
+};
+
+const { lang = 'en' } = Astro.props;
+const guide = GUIDES[(lang as Language)] || GUIDES.en;
 ---
 <section
   class="mt-16 pt-12 border-t border-[var(--border-hairline)] max-w-5xl mx-auto"
 >
   <div class="mb-10 text-center max-w-3xl mx-auto">
-    <span class="mono-eyebrow mb-2 block">Roommate Rent Guide</span>
+    <span class="mono-eyebrow mb-2 block">{guide.eyebrow}</span>
     <h2
       class="text-2xl sm:text-4xl font-extrabold text-[var(--text-ink)] tracking-tighter"
     >
-      The Complete Guide to Using a Rent Split Calculator
+      {guide.heading}
     </h2>
     <p class="text-xs sm:text-sm text-[var(--text-body)] mt-2">
-      Click any topic below to expand the detailed explanation dropdown.
+      {guide.subtitle}
     </p>
   </div>
 
   <div class="space-y-4 max-w-4xl mx-auto">
-    <!-- Section 1 -->
-    <details
-      class="vercel-card p-4 sm:p-6 group cursor-pointer select-none transition-all"
-    >
-      <summary
-        class="flex items-center justify-between gap-3 text-sm sm:text-base font-bold text-[var(--text-ink)] list-none focus:outline-none"
+    {guide.sections.map(section => (
+      <details
+        class="vercel-card p-4 sm:p-6 group cursor-pointer select-none transition-all"
       >
-        <h3
-          class="text-sm sm:text-base font-bold text-[var(--text-ink)] tracking-tight flex-1"
+        <summary
+          class="flex items-center justify-between gap-3 text-sm sm:text-base font-bold text-[var(--text-ink)] list-none focus:outline-none"
         >
-          What is RentDivider & Why Equal Rent Splits Are Often Unfair
-        </h3>
-        <span
-          class="text-[var(--text-mute)] group-hover:text-[var(--text-ink)] text-[10px] font-mono transition-transform duration-200 group-open:rotate-180 shrink-0"
+          <h3
+            class="text-sm sm:text-base font-bold text-[var(--text-ink)] tracking-tight flex-1"
+          >
+            {section.title}
+          </h3>
+          <span
+            class="text-[var(--text-mute)] group-hover:text-[var(--text-ink)] text-[10px] font-mono transition-transform duration-200 group-open:rotate-180 shrink-0"
+          >
+            ▼
+          </span>
+        </summary>
+        <div
+          class="mt-4 pt-4 border-t border-[var(--border-hairline)] text-xs sm:text-sm text-[var(--text-body)] leading-relaxed space-y-3"
         >
-          ▼
-        </span>
-      </summary>
-      <div
-        class="mt-4 pt-4 border-t border-[var(--border-hairline)] text-xs sm:text-sm text-[var(--text-body)] leading-relaxed space-y-3"
-      >
-        <p>
-          RentDivider is a free <strong>room rent split calculator</strong> built to make living with others easier. Instead of just dividing your total <strong>monthly rent split calculator</strong> amount equally, it calculates a split based on room size and perks.
-        </p>
-        <p>
-          Equal splits are rarely fair. If one roommate has a master bedroom with an attached bath and balcony while another has a small room and shares a hallway bath, they shouldn't pay the same. Using a <strong>fair rent split calculator</strong> ensures everyone pays a fair share for what they actually get.
-        </p>
-      </div>
-    </details>
-
-    <!-- Section 2 -->
-    <details
-      class="vercel-card p-4 sm:p-6 group cursor-pointer select-none transition-all"
-    >
-      <summary
-        class="flex items-center justify-between gap-3 text-sm sm:text-base font-bold text-[var(--text-ink)] list-none focus:outline-none"
-      >
-        <h3
-          class="text-sm sm:text-base font-bold text-[var(--text-ink)] tracking-tight flex-1"
-        >
-          How the 3 Rent Split Calculation Methods Work
-        </h3>
-        <span
-          class="text-[var(--text-mute)] group-hover:text-[var(--text-ink)] text-[10px] font-mono transition-transform duration-200 group-open:rotate-180 shrink-0"
-        >
-          ▼
-        </span>
-      </summary>
-      <div
-        class="mt-4 pt-4 border-t border-[var(--border-hairline)] text-xs sm:text-sm text-[var(--text-body)] leading-relaxed space-y-3"
-      >
-        <p>
-          Our <strong>free rent split calculator</strong> offers three options to fit your household:
-        </p>
-        <ul class="list-disc pl-5 space-y-2 text-[var(--text-body)]">
-          <li>
-            <strong>1. Equal Split:</strong> Divides rent evenly. Best when all rooms are identical.
-          </li>
-          <li>
-            <strong>2. Room Size Ratio:</strong> A simple <strong>rent split calculator by room size</strong>. It calculates shares using the exact <strong>split rent by square footage</strong> of each room.
-          </li>
-          <li>
-            <strong>3. Advanced Perks:</strong> Factors in square footage plus private bathrooms, walk-in closets, balconies, and parking. You can adjust the weight sliders to value each perk.
-          </li>
-        </ul>
-      </div>
-    </details>
-
-    <!-- Section 3 -->
-    <details
-      class="vercel-card p-4 sm:p-6 group cursor-pointer select-none transition-all"
-    >
-      <summary
-        class="flex items-center justify-between gap-3 text-sm sm:text-base font-bold text-[var(--text-ink)] list-none focus:outline-none"
-      >
-        <h3
-          class="text-sm sm:text-base font-bold text-[var(--text-ink)] tracking-tight flex-1"
-        >
-          Rent Split Calculator Percentage Ratios (60/40, 55/45 & Ratios)
-        </h3>
-        <span
-          class="text-[var(--text-mute)] group-hover:text-[var(--text-ink)] text-[10px] font-mono transition-transform duration-200 group-open:rotate-180 shrink-0"
-        >
-          ▼
-        </span>
-      </summary>
-      <div
-        class="mt-4 pt-4 border-t border-[var(--border-hairline)] text-xs sm:text-sm text-[var(--text-body)] leading-relaxed space-y-3"
-      >
-        <p>
-          When using an <strong>apartment rent split calculator</strong>, seeing the <strong>rent split calculator percentage</strong> helps roommates understand the final numbers.
-        </p>
-        <p>
-          For example, 2-bedroom places with a master bedroom often end up with a 60/40 or 55/45 split. Our <strong>split rent calculator percentage</strong> visualizer shows this distribution instantly so everyone is on the same page.
-        </p>
-      </div>
-    </details>
-
-    <!-- Section 4 -->
-    <details
-      class="vercel-card p-4 sm:p-6 group cursor-pointer select-none transition-all"
-    >
-      <summary
-        class="flex items-center justify-between gap-3 text-sm sm:text-base font-bold text-[var(--text-ink)] list-none focus:outline-none"
-      >
-        <h3
-          class="text-sm sm:text-base font-bold text-[var(--text-ink)] tracking-tight flex-1"
-        >
-          Couple Rent Split Calculator: How to Split Rent when a Couple Shares a Room
-        </h3>
-        <span
-          class="text-[var(--text-mute)] group-hover:text-[var(--text-ink)] text-[10px] font-mono transition-transform duration-200 group-open:rotate-180 shrink-0"
-        >
-          ▼
-        </span>
-      </summary>
-      <div
-        class="mt-4 pt-4 border-t border-[var(--border-hairline)] text-xs sm:text-sm text-[var(--text-body)] leading-relaxed space-y-3"
-      >
-        <p>
-          Splitting rent with a couple requires a balanced approach. A good <strong>couple rent split calculator</strong> method looks at both room space and shared area usage.
-        </p>
-        <p>
-          Since a couple shares a bedroom, they split the room cost. But as two people, they double the usage of the kitchen and living areas. A fair split balances room size ratios with headcount to keep things fair for single roommates.
-        </p>
-      </div>
-    </details>
-
-    <!-- Section 5 -->
-    <details
-      class="vercel-card p-4 sm:p-6 group cursor-pointer select-none transition-all"
-    >
-      <summary
-        class="flex items-center justify-between gap-3 text-sm sm:text-base font-bold text-[var(--text-ink)] list-none focus:outline-none"
-      >
-        <h3
-          class="text-sm sm:text-base font-bold text-[var(--text-ink)] tracking-tight flex-1"
-        >
-          Rent Split Calculator Based on Income vs. Property Value
-        </h3>
-        <span
-          class="text-[var(--text-mute)] group-hover:text-[var(--text-ink)] text-[10px] font-mono transition-transform duration-200 group-open:rotate-180 shrink-0"
-        >
-          ▼
-        </span>
-      </summary>
-      <div
-        class="mt-4 pt-4 border-t border-[var(--border-hairline)] text-xs sm:text-sm text-[var(--text-body)] leading-relaxed space-y-3"
-      >
-        <p>
-          Some households prefer a <strong>rent split calculator based on income</strong>, where roommate rent matches their gross monthly salaries.
-        </p>
-        <p>
-          For example, if one person makes more, they pay a larger share of the rent. While income-based splits work well for partners or close friends, room-based splits using our <strong>rent divider calculator</strong> focus strictly on the value of the physical space.
-        </p>
-      </div>
-    </details>
-
-    <!-- Section 6 -->
-    <details
-      class="vercel-card p-4 sm:p-6 group cursor-pointer select-none transition-all"
-    >
-      <summary
-        class="flex items-center justify-between gap-3 text-sm sm:text-base font-bold text-[var(--text-ink)] list-none focus:outline-none"
-      >
-        <h3
-          class="text-sm sm:text-base font-bold text-[var(--text-ink)] tracking-tight flex-1"
-        >
-          How to Split Rent Fairly & Export Your Split in Seconds
-        </h3>
-        <span
-          class="text-[var(--text-mute)] group-hover:text-[var(--text-ink)] text-[10px] font-mono transition-transform duration-200 group-open:rotate-180 shrink-0"
-        >
-          ▼
-        </span>
-      </summary>
-      <div
-        class="mt-4 pt-4 border-t border-[var(--border-hairline)] text-xs sm:text-sm text-[var(--text-body)] leading-relaxed space-y-3"
-      >
-        <p>
-          Ready to <strong>split rent with roommates</strong> without any hassle? RentDivider is a 100% free <strong>rent split calculator online</strong>.
-        </p>
-        <ol class="list-decimal pl-5 space-y-1.5 text-[var(--text-body)]">
-          <li>
-            Enter your monthly rent and currency in our <strong>split rent calculator by room</strong>.
-          </li>
-          <li>
-            Add roommates, room sizes, and private amenities.
-          </li>
-          <li>
-            Copy a WhatsApp/Slack summary or share a link with your roommates.
-          </li>
-        </ol>
-      </div>
-    </details>
+          {section.paragraphs?.map(p => (
+            <p>{p}</p>
+          ))}
+          {section.bullets && (
+            <ul class="list-disc pl-5 space-y-2 text-[var(--text-body)]">
+              {section.bullets.map(b => (
+                <li>
+                  <strong>{b.label}:</strong> {b.text}
+                </li>
+              ))}
+            </ul>
+          )}
+          {section.ordered && (
+            <ol class="list-decimal pl-5 space-y-1.5 text-[var(--text-body)]">
+              {section.ordered.map(item => (
+                <li>{item}</li>
+              ))}
+            </ol>
+          )}
+        </div>
+      </details>
+    ))}
   </div>
 </section>

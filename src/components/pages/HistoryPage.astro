@@ -1,0 +1,343 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Header from '../Header.astro';
+import Footer from '../Footer.astro';
+import { localizePath, type Language } from '../../lib/i18n';
+import { getAccountI18n } from '../../lib/account-i18n';
+
+interface Props {
+  lang?: Language;
+}
+
+const { lang = 'en' } = Astro.props;
+const currentLang = lang as Language;
+const t = getAccountI18n(currentLang).history;
+---
+
+<Layout title={t.metaTitle} description={t.metaDesc} lang={currentLang} robots="noindex, nofollow">
+  <Header lang={currentLang} />
+
+  <main id="main-content" class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 lg:px-8 py-6 sm:py-8">
+    <!-- Page Header -->
+    <div class="mb-6 sm:mb-8 border-b border-[var(--border-hairline)] pb-5 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+      <div>
+        <span class="mono-eyebrow mb-1.5 block">{t.eyebrow}</span>
+        <h1 class="text-2xl sm:text-3xl font-extrabold text-[var(--text-ink)] tracking-tighter leading-tight">
+          {t.h1}
+        </h1>
+        <p class="text-xs sm:text-sm text-[var(--text-body)] mt-1">
+          {t.subtitle}
+        </p>
+      </div>
+
+      <div class="flex gap-2">
+        <a href={localizePath(currentLang, '/dashboard/')} class="inline-flex items-center justify-center px-3 py-1.5 text-xs font-semibold text-[var(--text-ink)] bg-[var(--bg-card)] border border-[var(--border-hairline)] hover:bg-[var(--bg-subtle)] rounded-[6px] transition-all cursor-pointer">
+          {t.backToDashboard}
+        </a>
+      </div>
+    </div>
+
+    <!-- Loading State -->
+    <div id="loading-state" class="vercel-card p-12 bg-[var(--bg-card)] text-center space-y-2">
+      <div class="inline-block w-6 h-6 border-2 border-[var(--text-mute)] border-t-[var(--text-ink)] rounded-full animate-spin"></div>
+      <p class="text-xs text-[var(--text-mute)]">{t.loadingData}</p>
+    </div>
+
+    <!-- Analytics Dashboard Container (Initially Hidden) -->
+    <div id="analytics-content" class="hidden space-y-8">
+      <!-- Summary Cards Grid -->
+      <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="vercel-card p-4.5 bg-[var(--bg-card)] flex flex-col justify-between min-h-[90px]">
+          <span class="text-[10px] font-mono font-semibold uppercase tracking-wider text-[var(--text-mute)]">{t.thisMonth}</span>
+          <div class="mt-2">
+            <span id="this-month-total" class="text-xl sm:text-2xl font-extrabold text-[var(--text-ink)] font-mono-numbers">$0.00</span>
+            <p id="this-month-details" class="text-[10px] text-[var(--text-mute)] font-mono-numbers">0 {t.calcPlural}</p>
+          </div>
+        </div>
+
+        <div class="vercel-card p-4.5 bg-[var(--bg-card)] flex flex-col justify-between min-h-[90px]">
+          <span class="text-[10px] font-mono font-semibold uppercase tracking-wider text-[var(--text-mute)]">{t.lastMonth}</span>
+          <div class="mt-2">
+            <span id="last-month-total" class="text-xl sm:text-2xl font-extrabold text-[var(--text-ink)] font-mono-numbers">$0.00</span>
+            <p id="last-month-details" class="text-[10px] text-[var(--text-mute)] font-mono-numbers">0 {t.calcPlural}</p>
+          </div>
+        </div>
+
+        <div class="vercel-card p-4.5 bg-[var(--bg-card)] flex flex-col justify-between min-h-[90px]">
+          <span class="text-[10px] font-mono font-semibold uppercase tracking-wider text-[var(--text-mute)]">{t.totalMonthlyRent}</span>
+          <div class="mt-2">
+            <span id="cumulative-rent" class="text-xl sm:text-2xl font-extrabold text-[var(--text-ink)] font-mono-numbers">$0.00</span>
+            <p class="text-[10px] text-[var(--text-mute)]">{t.sumRent}</p>
+          </div>
+        </div>
+
+        <div class="vercel-card p-4.5 bg-[var(--bg-card)] flex flex-col justify-between min-h-[90px]">
+          <span class="text-[10px] font-mono font-semibold uppercase tracking-wider text-[var(--text-mute)]">{t.totalUtilities}</span>
+          <div class="mt-2">
+            <span id="cumulative-utilities" class="text-xl sm:text-2xl font-extrabold text-[var(--text-ink)] font-mono-numbers">$0.00</span>
+            <p class="text-[10px] text-[var(--text-mute)]">{t.sumUtil}</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Monthly Groupings -->
+      <section class="space-y-6">
+        <h2 class="text-base font-bold text-[var(--text-ink)] tracking-tight">{t.timelineTitle}</h2>
+        <div id="timeline-container" class="space-y-6"></div>
+      </section>
+    </div>
+
+    <!-- Empty State -->
+    <div id="empty-state" class="hidden vercel-card p-12 bg-[var(--bg-card)] text-center space-y-3">
+      <svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8 mx-auto text-[var(--text-mute)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+        <line x1="16" y1="2" x2="16" y2="6"></line>
+        <line x1="8" y1="2" x2="8" y2="6"></line>
+        <line x1="3" y1="10" x2="21" y2="10"></line>
+      </svg>
+      <h3 class="text-sm font-bold text-[var(--text-ink)]">{t.emptyTitle}</h3>
+      <p class="text-xs text-[var(--text-body)] max-w-xs mx-auto">
+        {t.emptyBody}
+      </p>
+      <a href={localizePath(currentLang, '/')} class="inline-flex items-center justify-center px-4 py-2 text-xs font-semibold text-[var(--btn-primary-text)] bg-[var(--btn-primary-bg)] hover:opacity-90 rounded-[8px] transition-all cursor-pointer">
+        {t.goToCalc}
+      </a>
+    </div>
+  </main>
+
+  <Footer lang={currentLang} />
+</Layout>
+
+<script>
+  import { supabase } from '../../lib/supabaseClient';
+  import { formatCurrency } from '../../lib/utils';
+  import { localizePath, type Language } from '../../lib/i18n';
+  import { getAccountI18n } from '../../lib/account-i18n';
+
+  const lang = (document.documentElement.lang || 'en') as Language;
+  const ht = getAccountI18n(lang).history;
+  const dt = getAccountI18n(lang).dashboard;
+  const dateLocale = lang === 'en' ? 'en-US' : lang;
+
+  let allCalculations: any[] = [];
+
+  const loadingState = document.getElementById('loading-state');
+  const analyticsContent = document.getElementById('analytics-content');
+  const emptyState = document.getElementById('empty-state');
+
+  const thisMonthTotalEl = document.getElementById('this-month-total');
+  const thisMonthDetailsEl = document.getElementById('this-month-details');
+  const lastMonthTotalEl = document.getElementById('last-month-total');
+  const lastMonthDetailsEl = document.getElementById('last-month-details');
+  const cumulativeRentEl = document.getElementById('cumulative-rent');
+  const cumulativeUtilitiesEl = document.getElementById('cumulative-utilities');
+  const timelineContainer = document.getElementById('timeline-container');
+
+  async function checkAuth() {
+    const { data: { session } } = await supabase.auth.getSession();
+    if (!session) {
+      window.location.href = localizePath(lang, '/') + '?auth=required';
+      return;
+    }
+    await fetchHistory();
+  }
+
+  async function fetchHistory() {
+    try {
+      loadingState?.classList.remove('hidden');
+      analyticsContent?.classList.add('hidden');
+      emptyState?.classList.add('hidden');
+
+      const { data, error } = await supabase
+        .from('calculations')
+        .select('*')
+        .order('created_at', { ascending: false });
+
+      if (error) throw error;
+
+      allCalculations = data || [];
+
+      if (allCalculations.length === 0) {
+        emptyState?.classList.remove('hidden');
+        loadingState?.classList.add('hidden');
+        return;
+      }
+
+      computeAnalytics();
+      renderTimeline();
+
+      analyticsContent?.classList.remove('hidden');
+    } catch (err) {
+      console.error('Failed to load history:', err);
+    } finally {
+      loadingState?.classList.add('hidden');
+    }
+  }
+
+  function computeAnalytics() {
+    const now = new Date();
+    const currentYear = now.getFullYear();
+    const currentMonth = now.getMonth();
+
+    const startOfThisMonth = new Date(currentYear, currentMonth, 1);
+    const startOfNextMonth = new Date(currentYear, currentMonth + 1, 1);
+    const startOfLastMonth = new Date(currentYear, currentMonth - 1, 1);
+
+    let thisMonthRentSum = 0;
+    let thisMonthUtilSum = 0;
+    let thisMonthCount = 0;
+
+    let lastMonthRentSum = 0;
+    let lastMonthUtilSum = 0;
+    let lastMonthCount = 0;
+
+    let totalRentSum = 0;
+    let totalUtilSum = 0;
+
+    const defaultCurrency = allCalculations[0]?.currency || '$';
+
+    allCalculations.forEach(c => {
+      const cDate = new Date(c.created_at);
+      const rent = Number(c.rent_amount) || 0;
+      const util = Number(c.utilities) || 0;
+
+      totalRentSum += rent;
+      totalUtilSum += util;
+
+      if (cDate >= startOfThisMonth && cDate < startOfNextMonth) {
+        thisMonthRentSum += rent;
+        thisMonthUtilSum += util;
+        thisMonthCount++;
+      } else if (cDate >= startOfLastMonth && cDate < startOfThisMonth) {
+        lastMonthRentSum += rent;
+        lastMonthUtilSum += util;
+        lastMonthCount++;
+      }
+    });
+
+    if (thisMonthTotalEl) thisMonthTotalEl.textContent = formatCurrency(thisMonthRentSum + thisMonthUtilSum, defaultCurrency);
+    if (thisMonthDetailsEl) thisMonthDetailsEl.textContent = `${thisMonthCount} ${thisMonthCount === 1 ? ht.calcSingular : ht.calcPlural} (${formatCurrency(thisMonthRentSum, defaultCurrency)} ${ht.rentWord} + ${formatCurrency(thisMonthUtilSum, defaultCurrency)} ${ht.utilWord})`;
+
+    if (lastMonthTotalEl) lastMonthTotalEl.textContent = formatCurrency(lastMonthRentSum + lastMonthUtilSum, defaultCurrency);
+    if (lastMonthDetailsEl) lastMonthDetailsEl.textContent = `${lastMonthCount} ${lastMonthCount === 1 ? ht.calcSingular : ht.calcPlural} (${formatCurrency(lastMonthRentSum, defaultCurrency)} ${ht.rentWord} + ${formatCurrency(lastMonthUtilSum, defaultCurrency)} ${ht.utilWord})`;
+
+    if (cumulativeRentEl) cumulativeRentEl.textContent = formatCurrency(totalRentSum, defaultCurrency);
+    if (cumulativeUtilitiesEl) cumulativeUtilitiesEl.textContent = formatCurrency(totalUtilSum, defaultCurrency);
+  }
+
+  function renderTimeline() {
+    if (!timelineContainer) return;
+    timelineContainer.innerHTML = '';
+
+    const groups: Record<string, { monthName: string; totalRent: number; totalUtil: number; calculations: any[] }> = {};
+
+    allCalculations.forEach(c => {
+      const date = new Date(c.created_at);
+      const groupKey = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}`;
+
+      if (!groups[groupKey]) {
+        const monthName = date.toLocaleDateString(dateLocale, { month: 'long', year: 'numeric' });
+        groups[groupKey] = {
+          monthName,
+          totalRent: 0,
+          totalUtil: 0,
+          calculations: []
+        };
+      }
+
+      groups[groupKey].totalRent += Number(c.rent_amount) || 0;
+      groups[groupKey].totalUtil += Number(c.utilities) || 0;
+      groups[groupKey].calculations.push(c);
+    });
+
+    Object.keys(groups).sort().reverse().forEach(key => {
+      const g = groups[key];
+      const currency = g.calculations[0]?.currency || '$';
+      const monthlyTotal = g.totalRent + g.totalUtil;
+
+      const groupDiv = document.createElement('div');
+      groupDiv.className = 'space-y-3';
+
+      groupDiv.innerHTML = `
+        <div class="flex items-center justify-between border-b border-[var(--border-hairline)] pb-2">
+          <h3 class="font-bold text-sm text-[var(--text-ink)]">${g.monthName}</h3>
+          <span class="text-xs font-semibold text-[var(--text-body)] font-mono-numbers">
+            ${dt.rentLabel}: ${formatCurrency(g.totalRent, currency)} • ${dt.utilLabel}: ${formatCurrency(g.totalUtil, currency)} • <span class="font-bold text-[var(--text-ink)]">${ht.totalWord}: ${formatCurrency(monthlyTotal, currency)}</span>
+          </span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5" id="group-list-${key}"></div>
+      `;
+
+      timelineContainer.appendChild(groupDiv);
+
+      const groupList = document.getElementById(`group-list-${key}`);
+      if (groupList) {
+        g.calculations.forEach(c => {
+          const item = document.createElement('div');
+          item.className = 'vercel-card bg-[var(--bg-card)] overflow-hidden transition-all';
+
+          const createdTime = new Date(c.created_at).toLocaleDateString(dateLocale, {
+            month: 'short',
+            day: 'numeric'
+          });
+
+          let roommatesHtml = '';
+          if (c.individual_shares && Array.isArray(c.individual_shares)) {
+            roommatesHtml = c.individual_shares.map((r: any) => `
+              <div class="flex items-center justify-between text-xs py-1.5 border-b border-[var(--border-hairline)] last:border-0 font-mono-numbers">
+                <span class="font-semibold text-[var(--text-ink)]">${r.name}</span>
+                <span class="text-[var(--text-body)]">
+                  ${dt.rentLabel}: ${formatCurrency(r.rentShare, c.currency)} + ${dt.utilLabel}: ${formatCurrency(r.utilityShare, c.currency)} = <span class="font-bold text-[var(--text-ink)]">${formatCurrency(r.totalShare, c.currency)}</span>
+                </span>
+              </div>
+            `).join('');
+          } else {
+            roommatesHtml = `<p class="text-xs text-[var(--text-mute)]">${ht.noRoommateDetails}</p>`;
+          }
+
+          const roommatesCount = (c.roommates && Array.isArray(c.roommates)) ? c.roommates.length : 0;
+          const methodLabel = c.calculation_method === 'equal' ? dt.methodEqual : c.calculation_method === 'size' ? dt.methodSize : dt.methodWeighted;
+
+          item.innerHTML = `
+            <div class="p-4 cursor-pointer hover:bg-[var(--bg-subtle)] transition-colors select-none" id="history-header-${c.id}">
+              <div class="flex justify-between items-start gap-2">
+                <div>
+                  <h4 class="font-bold text-xs text-[var(--text-ink)] truncate max-w-[150px]">${c.title}</h4>
+                  <p class="text-[10px] text-[var(--text-mute)]">${ht.savedLabel}: ${createdTime} • <span class="underline decoration-dotted text-[var(--text-body)]">${ht.detailsLabel}</span></p>
+                </div>
+                <span class="text-xs font-bold text-[var(--text-ink)] font-mono-numbers">
+                  ${formatCurrency(c.rent_amount + c.utilities, c.currency)}
+                </span>
+              </div>
+
+              <div class="pt-2 mt-2 border-t border-[var(--border-hairline)] flex items-center justify-between text-[10px] text-[var(--text-body)] font-mono">
+                <span>${roommatesCount} ${ht.roommatesSuffix}</span>
+                <span>${methodLabel} ${ht.splitSuffix}</span>
+              </div>
+            </div>
+
+            <div id="history-panel-${c.id}" class="hidden px-4 pb-4 pt-1 border-t border-[var(--border-hairline)] bg-[var(--bg-canvas)]">
+              <div class="space-y-1">
+                ${roommatesHtml}
+              </div>
+            </div>
+          `;
+          groupList.appendChild(item);
+
+          const header = item.querySelector(`#history-header-${c.id}`);
+          const panel = item.querySelector(`#history-panel-${c.id}`);
+          header?.addEventListener('click', () => {
+            const isHidden = panel?.classList.contains('hidden');
+            if (isHidden) {
+              panel?.classList.remove('hidden');
+            } else {
+              panel?.classList.add('hidden');
+            }
+          });
+        });
+      }
+    });
+  }
+
+  checkAuth();
+</script>

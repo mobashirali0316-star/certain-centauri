@@ -1,9 +1,21 @@
 ---
 import LogoIcon from './LogoIcon.astro';
+import { TRANSLATIONS, LANGUAGE_NAMES, SUPPORTED_LANGUAGES, localizePath, stripLangPrefix, type Language } from '../lib/i18n';
+
+interface Props {
+  lang?: string;
+}
+
+const { lang = 'en' } = Astro.props;
+const currentLang = (lang as Language) || 'en';
+const t = TRANSLATIONS[currentLang] || TRANSLATIONS.en;
+
+const rawBasePath = stripLangPrefix(Astro.url.pathname);
+const switchBasePath = rawBasePath.endsWith('.html') ? '/' : rawBasePath;
 ---
 <footer class="mt-16 border-t border-[var(--border-hairline)] bg-[var(--bg-canvas)] py-12">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+    <div class="grid grid-cols-1 md:grid-cols-5 gap-8 mb-8">
       <!-- Brand Info -->
       <div class="space-y-3 md:col-span-1">
         <div class="flex items-center gap-2.5">
@@ -13,44 +25,65 @@ import LogoIcon from './LogoIcon.astro';
           <span class="text-xs font-bold text-[var(--text-ink)] tracking-tight">RentDivider</span>
         </div>
         <p class="text-xs text-[var(--text-body)] leading-relaxed">
-          Fair, argument-free roommate rent split calculator based on room size, private amenities, and utilities.
+          {t.footerTagline}
         </p>
       </div>
 
       <!-- Navigation Columns -->
       <div>
-        <h3 class="mono-eyebrow mb-3">Calculator</h3>
+        <h3 class="mono-eyebrow mb-3">{t.footerColCalculator}</h3>
         <ul class="space-y-2 text-xs text-[var(--text-body)]">
-          <li><a href="/" class="hover:text-[var(--text-ink)] transition-colors">Rent Split Calculator</a></li>
-          <li><a href="/faq" class="hover:text-[var(--text-ink)] transition-colors">Fairness Guide & FAQ</a></li>
+          <li><a href={localizePath(currentLang, '/')} class="hover:text-[var(--text-ink)] transition-colors">{t.footerLinkCalculator}</a></li>
+          <li><a href={localizePath(currentLang, '/faq/')} class="hover:text-[var(--text-ink)] transition-colors">{t.footerLinkFaq}</a></li>
         </ul>
       </div>
 
       <div>
-        <h3 class="mono-eyebrow mb-3">Legal</h3>
+        <h3 class="mono-eyebrow mb-3">{t.footerColLegal}</h3>
         <ul class="space-y-2 text-xs text-[var(--text-body)]">
-          <li><a href="/privacy" class="hover:text-[var(--text-ink)] transition-colors">Privacy Policy</a></li>
-          <li><a href="/terms" class="hover:text-[var(--text-ink)] transition-colors">Terms of Service</a></li>
+          <li><a href={localizePath(currentLang, '/privacy/')} class="hover:text-[var(--text-ink)] transition-colors">{t.footerLinkPrivacy}</a></li>
+          <li><a href={localizePath(currentLang, '/terms/')} class="hover:text-[var(--text-ink)] transition-colors">{t.footerLinkTerms}</a></li>
         </ul>
       </div>
 
       <div>
-        <h3 class="mono-eyebrow mb-3">Company</h3>
+        <h3 class="mono-eyebrow mb-3">{t.footerColCompany}</h3>
         <ul class="space-y-2 text-xs text-[var(--text-body)]">
-          <li><a href="/about" class="hover:text-[var(--text-ink)] transition-colors">About RentDivider</a></li>
-          <li><a href="/contact" class="hover:text-[var(--text-ink)] transition-colors">Contact Support</a></li>
+          <li><a href={localizePath(currentLang, '/about/')} class="hover:text-[var(--text-ink)] transition-colors">{t.footerLinkAbout}</a></li>
+          <li><a href={localizePath(currentLang, '/contact/')} class="hover:text-[var(--text-ink)] transition-colors">{t.footerLinkContact}</a></li>
+        </ul>
+      </div>
+
+      <!-- Crawlable Language Links (Page-Aware) -->
+      <div>
+        <h3 class="mono-eyebrow mb-3">{t.footerColLanguages}</h3>
+        <ul class="space-y-2 text-xs text-[var(--text-body)]">
+          {SUPPORTED_LANGUAGES.map(l => (
+            <li>
+              <a
+                href={localizePath(l, switchBasePath)}
+                hreflang={l}
+                class:list={[
+                  'hover:text-[var(--text-ink)] transition-colors',
+                  { 'font-semibold text-[var(--text-ink)] underline': l === currentLang }
+                ]}
+              >
+                {LANGUAGE_NAMES[l]}
+              </a>
+            </li>
+          ))}
         </ul>
       </div>
     </div>
 
     <div class="pt-6 border-t border-[var(--border-hairline)] flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] text-[var(--text-mute)]">
-      <p>© {new Date().getFullYear()} RentDivider. Free Online Roommate Rent Calculator.</p>
+      <p>© {new Date().getFullYear()} {t.footerCopyright}</p>
       <div class="flex items-center gap-3">
-        <span>Zero Ads</span>
+        <span>{t.footerZeroAds}</span>
         <span>•</span>
-        <span>No Account Required</span>
+        <span>{t.footerNoAccount}</span>
         <span>•</span>
-        <span>100% Free</span>
+        <span>{t.footerFree}</span>
       </div>
     </div>
   </div>

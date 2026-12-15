@@ -1,0 +1,57 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Header from '../Header.astro';
+import Footer from '../Footer.astro';
+import { localizePath, type Language } from '../../lib/i18n';
+import { getPagesI18n } from '../../lib/pages-i18n';
+
+interface Props {
+  lang?: Language;
+}
+
+const { lang = 'en' } = Astro.props;
+const currentLang = lang as Language;
+const t = getPagesI18n(currentLang).err500;
+---
+
+<Layout
+  title={t.metaTitle}
+  description={t.metaDesc}
+  lang={currentLang}
+  robots="noindex, nofollow"
+>
+  <Header lang={currentLang} />
+
+  <main id="main-content" class="flex-1 max-w-4xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-16 text-center flex flex-col items-center justify-center">
+    <div class="vercel-card p-8 sm:p-12 max-w-xl w-full space-y-6">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[var(--bg-subtle)] border border-[var(--border-hairline)] font-mono text-xs text-[var(--text-mute)]">
+        <span class="w-2 h-2 rounded-full bg-red-500"></span> {t.badge}
+      </div>
+
+      <h1 class="text-4xl sm:text-5xl font-extrabold text-[var(--text-ink)] tracking-tighter">
+        {t.h1}
+      </h1>
+
+      <p class="text-xs sm:text-sm text-[var(--text-body)] leading-relaxed max-w-md mx-auto">
+        {t.body}
+      </p>
+
+      <div class="pt-4 flex flex-col sm:flex-row items-center justify-center gap-3">
+        <a
+          href={localizePath(currentLang, '/')}
+          class="w-full sm:w-auto px-5 py-2.5 text-xs font-semibold bg-[var(--btn-primary-bg)] text-[var(--btn-primary-text)] hover:opacity-90 rounded-[6px] transition-all text-center shadow-xs"
+        >
+          {t.ctaHome}
+        </a>
+        <a
+          href={localizePath(currentLang, '/contact/')}
+          class="w-full sm:w-auto px-4 py-2.5 text-xs font-medium bg-[var(--bg-card)] border border-[var(--border-hairline)] hover:bg-[var(--bg-subtle)] text-[var(--text-ink)] rounded-[6px] transition-all text-center"
+        >
+          {t.ctaContact}
+        </a>
+      </div>
+    </div>
+  </main>
+
+  <Footer lang={currentLang} />
+</Layout>

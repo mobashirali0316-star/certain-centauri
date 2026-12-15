@@ -1,12 +1,25 @@
 ---
 import LogoIcon from './LogoIcon.astro';
 import AuthModal from './AuthModal.astro';
+import { TRANSLATIONS, localizePath, type Language } from '../lib/i18n';
+
+interface Props {
+  lang?: string;
+}
+
+const { lang = 'en' } = Astro.props;
+const currentLang = (lang as Language) || 'en';
+const t = TRANSLATIONS[currentLang] || TRANSLATIONS.en;
+const homeHref = localizePath(currentLang, '/');
+const dashboardHref = localizePath(currentLang, '/dashboard/');
+const historyHref = localizePath(currentLang, '/history/');
+const profileHref = localizePath(currentLang, '/profile/');
 ---
 <header class="border-b border-[var(--border-hairline)] bg-[var(--bg-canvas)]/90 backdrop-blur-md sticky top-0 z-40">
   <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-14 flex items-center justify-between gap-2">
     <!-- Brand Logo & Main MPA Navigation Links -->
     <div class="flex items-center gap-3 sm:gap-6">
-      <a href="/" class="flex items-center gap-2 group focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[var(--text-ink)] rounded p-0.5 shrink-0">
+      <a href={homeHref} class="flex items-center gap-2 group focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[var(--text-ink)] rounded p-0.5 shrink-0">
         <div class="w-7 h-7 rounded-lg bg-[var(--text-ink)] text-[var(--bg-card)] flex items-center justify-center p-0.5 shadow-sm group-hover:scale-105 transition-transform">
           <LogoIcon class="w-full h-full text-[var(--text-ink)]" />
         </div>
@@ -15,25 +28,25 @@ import AuthModal from './AuthModal.astro';
 
       <!-- Visible Crawlable Header MPA Links -->
       <nav class="hidden md:flex items-center gap-4 text-xs font-semibold text-[var(--text-body)]">
-        <a href="/dashboard" class="hover:text-[var(--text-ink)] transition-colors">Dashboard</a>
-        <a href="/history" class="hover:text-[var(--text-ink)] transition-colors">History</a>
-        <a href="/profile" class="hover:text-[var(--text-ink)] transition-colors">Profile</a>
+        <a href={dashboardHref} class="hover:text-[var(--text-ink)] transition-colors">{t.navDashboard}</a>
+        <a href={historyHref} class="hover:text-[var(--text-ink)] transition-colors">{t.navHistory}</a>
+        <a href={profileHref} class="hover:text-[var(--text-ink)] transition-colors">{t.navProfile}</a>
       </nav>
     </div>
 
-    <!-- Nav Controls (Theme, Language, Presets, Share, Auth) -->
+    <!-- Nav Controls (Theme, Language, Auth) -->
     <div class="flex items-center gap-1.5 sm:gap-2 shrink-0 py-1">
       <!-- Language Dropdown (International SEO URL Routing) -->
       <select
         id="lang-select"
         class="px-2 py-1 text-xs font-semibold bg-[var(--bg-card)] border border-[var(--border-hairline)] rounded-[6px] text-[var(--text-ink)] focus:outline-none focus:border-[var(--text-ink)] cursor-pointer font-mono shrink-0"
-        aria-label="Select Language"
+        aria-label={t.selectLanguage}
       >
-        <option value="en">EN</option>
-        <option value="es">ES</option>
-        <option value="fr">FR</option>
-        <option value="de">DE</option>
-        <option value="hi">HI</option>
+        <option value="en" selected={currentLang === 'en'}>EN</option>
+        <option value="es" selected={currentLang === 'es'}>ES</option>
+        <option value="fr" selected={currentLang === 'fr'}>FR</option>
+        <option value="de" selected={currentLang === 'de'}>DE</option>
+        <option value="hi" selected={currentLang === 'hi'}>HI</option>
       </select>
 
       <!-- Dark Mode Sun/Moon Toggle -->
@@ -41,8 +54,8 @@ import AuthModal from './AuthModal.astro';
         id="theme-toggle-btn"
         type="button"
         class="p-1.5 text-xs font-medium bg-[var(--bg-card)] border border-[var(--border-hairline)] rounded-[6px] text-[var(--text-ink)] hover:bg-[var(--bg-subtle)] transition-all cursor-pointer shrink-0"
-        aria-label="Toggle light/dark theme"
-        title="Toggle Light / Dark Mode"
+        aria-label={t.toggleTheme}
+        title={t.toggleTheme}
       >
         <!-- Sun Icon -->
         <svg id="theme-sun-icon" xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -62,30 +75,25 @@ import AuthModal from './AuthModal.astro';
         </svg>
       </button>
 
-
-
-
-
-      <!-- Auth Controls -->
-      <!-- Logged Out -->
-      <div id="header-logged-out" class="hidden items-center gap-1.5 sm:gap-2">
+      <!-- Auth Controls: Visible by default in logged-out state to prevent CLS -->
+      <div id="header-logged-out" class="flex items-center gap-1.5 sm:gap-2">
         <button
           id="nav-login-btn"
           type="button"
           class="px-2.5 sm:px-3 py-1 text-xs font-semibold text-[var(--text-ink)] bg-[var(--bg-card)] border border-[var(--border-hairline)] hover:bg-[var(--bg-subtle)] rounded-[6px] transition-all cursor-pointer shrink-0"
         >
-          Login
+          {t.login}
         </button>
         <button
           id="nav-signup-btn"
           type="button"
           class="hidden sm:inline-flex px-2.5 sm:px-3 py-1 text-xs font-semibold text-[var(--btn-primary-text)] bg-[var(--btn-primary-bg)] hover:opacity-90 rounded-[6px] transition-all cursor-pointer shrink-0"
         >
-          Sign Up
+          {t.signUp}
         </button>
       </div>
 
-      <!-- Logged In (Avatar + Dropdown) -->
+      <!-- Logged In (Account Dropdown) -->
       <div id="header-logged-in" class="hidden relative">
         <button
           id="header-user-menu-btn"
@@ -94,7 +102,7 @@ import AuthModal from './AuthModal.astro';
           aria-expanded="false"
           aria-haspopup="true"
         >
-          Account
+          {t.account}
         </button>
 
         <!-- Dropdown Menu -->
@@ -106,15 +114,15 @@ import AuthModal from './AuthModal.astro';
             <p id="header-user-name" class="font-bold text-[var(--text-ink)] truncate"></p>
             <p id="header-user-email" class="text-[10px] text-[var(--text-mute)] truncate"></p>
           </div>
-          <a href="/dashboard" class="block px-3 py-1.5 text-[var(--text-body)] hover:text-[var(--text-ink)] hover:bg-[var(--bg-subtle)]">Dashboard</a>
-          <a href="/history" class="block px-3 py-1.5 text-[var(--text-body)] hover:text-[var(--text-ink)] hover:bg-[var(--bg-subtle)]">History</a>
-          <a href="/profile" class="block px-3 py-1.5 text-[var(--text-body)] hover:text-[var(--text-ink)] hover:bg-[var(--bg-subtle)]">Profile Settings</a>
+          <a href={dashboardHref} class="block px-3 py-1.5 text-[var(--text-body)] hover:text-[var(--text-ink)] hover:bg-[var(--bg-subtle)]">{t.navDashboard}</a>
+          <a href={historyHref} class="block px-3 py-1.5 text-[var(--text-body)] hover:text-[var(--text-ink)] hover:bg-[var(--bg-subtle)]">{t.navHistory}</a>
+          <a href={profileHref} class="block px-3 py-1.5 text-[var(--text-body)] hover:text-[var(--text-ink)] hover:bg-[var(--bg-subtle)]">{t.profileSettings}</a>
           <button
             id="header-signout-btn"
             type="button"
             class="w-full text-left px-3 py-1.5 text-[var(--text-body)] hover:text-[var(--text-ink)] hover:bg-[var(--bg-subtle)] border-t border-[var(--border-hairline)] mt-1 cursor-pointer"
           >
-            Sign Out
+            {t.signOut}
           </button>
         </div>
       </div>
@@ -122,16 +130,52 @@ import AuthModal from './AuthModal.astro';
   </div>
 </header>
 
-<AuthModal />
+<AuthModal lang={currentLang} />
 
 <script>
-  import { supabase } from '../lib/supabaseClient';
+  import { localizePath, stripLangPrefix, type Language } from '../lib/i18n';
+
+  const langSelectEl = document.getElementById('lang-select') as HTMLSelectElement | null;
+  if (langSelectEl) {
+    langSelectEl.addEventListener('change', () => {
+      const targetLang = langSelectEl.value as Language;
+      const basePath = stripLangPrefix(window.location.pathname);
+      const safePath = basePath.endsWith('.html') ? '/' : basePath;
+      window.location.href = localizePath(targetLang, safePath);
+    });
+  }
+
+  const themeToggleBtnEl = document.getElementById('theme-toggle-btn');
+  const themeSunIconEl = document.getElementById('theme-sun-icon');
+  const themeMoonIconEl = document.getElementById('theme-moon-icon');
+  function syncThemeIcons() {
+    const isDark = document.documentElement.classList.contains('dark');
+    if (isDark) {
+      themeSunIconEl?.classList.remove('hidden');
+      themeMoonIconEl?.classList.add('hidden');
+    } else {
+      themeSunIconEl?.classList.add('hidden');
+      themeMoonIconEl?.classList.remove('hidden');
+    }
+  }
+  syncThemeIcons();
+  themeToggleBtnEl?.addEventListener('click', () => {
+    const isDark = document.documentElement.classList.contains('dark');
+    if (isDark) {
+      document.documentElement.classList.remove('dark');
+      localStorage.setItem('theme', 'light');
+    } else {
+      document.documentElement.classList.add('dark');
+      localStorage.setItem('theme', 'dark');
+    }
+    syncThemeIcons();
+  });
 
   const loggedOutContainer = document.getElementById('header-logged-out');
   const loggedInContainer = document.getElementById('header-logged-in');
   const userMenuBtn = document.getElementById('header-user-menu-btn');
   const userDropdown = document.getElementById('header-user-dropdown');
-  const userAvatar = document.getElementById('header-user-avatar') as HTMLImageElement;
+  const userAvatar = document.getElementById('header-user-avatar') as HTMLImageElement | null;
   const userInitial = document.getElementById('header-user-initial');
   const userNameEl = document.getElementById('header-user-name');
   const userEmailEl = document.getElementById('header-user-email');
@@ -166,42 +210,59 @@ import AuthModal from './AuthModal.astro';
     userMenuBtn?.setAttribute('aria-expanded', 'false');
   });
 
-  // Handle Auth State Changes
-  supabase.auth.onAuthStateChange(async (event, session) => {
-    if (session && session.user) {
-      const user = session.user;
-      
-      // Update UI with user info
-      if (userNameEl) userNameEl.textContent = user.user_metadata?.full_name || user.email?.split('@')[0] || 'User';
-      if (userEmailEl) userEmailEl.textContent = user.email || '';
-
-      // Avatar
-      if (user.user_metadata?.avatar_url) {
-        if (userAvatar) {
-          userAvatar.src = user.user_metadata.avatar_url;
-          userAvatar.classList.remove('hidden');
-        }
-        if (userInitial) userInitial.classList.add('hidden');
-      } else {
-        if (userAvatar) userAvatar.classList.add('hidden');
-        if (userInitial) {
-          userInitial.textContent = (user.email?.[0] || 'U');
-          userInitial.classList.remove('hidden');
-        }
-      }
-
-      loggedOutContainer?.classList.add('hidden');
-      loggedOutContainer?.classList.remove('flex');
-      loggedInContainer?.classList.remove('hidden');
-    } else {
-      loggedOutContainer?.classList.remove('hidden');
-      loggedOutContainer?.classList.add('flex');
-      loggedInContainer?.classList.add('hidden');
+  function hasStoredSupabaseSession(): boolean {
+    try {
+      return Object.keys(localStorage).some(
+        (k) => k.startsWith('sb-') && k.endsWith('-auth-token')
+      );
+    } catch {
+      return false;
     }
-  });
+  }
 
-  signoutBtn?.addEventListener('click', async () => {
-    await supabase.auth.signOut();
-    window.location.href = '/';
-  });
+  async function initSupabaseHeader() {
+    const { supabase } = await import('../lib/supabaseClient');
+
+    supabase.auth.onAuthStateChange(async (_event: any, session: any) => {
+      if (session && session.user) {
+        const user = session.user;
+
+        if (userNameEl) userNameEl.textContent = user.user_metadata?.full_name || user.email?.split('@')[0] || 'User';
+        if (userEmailEl) userEmailEl.textContent = user.email || '';
+
+        if (user.user_metadata?.avatar_url) {
+          if (userAvatar) {
+            userAvatar.src = user.user_metadata.avatar_url;
+            userAvatar.classList.remove('hidden');
+          }
+          if (userInitial) userInitial.classList.add('hidden');
+        } else {
+          if (userAvatar) userAvatar.classList.add('hidden');
+          if (userInitial) {
+            userInitial.textContent = (user.email?.[0] || 'U');
+            userInitial.classList.remove('hidden');
+          }
+        }
+
+        loggedOutContainer?.classList.add('hidden');
+        loggedOutContainer?.classList.remove('flex');
+        loggedInContainer?.classList.remove('hidden');
+      } else {
+        loggedOutContainer?.classList.remove('hidden');
+        loggedOutContainer?.classList.add('flex');
+        loggedInContainer?.classList.add('hidden');
+      }
+    });
+
+    signoutBtn?.addEventListener('click', async () => {
+      await supabase.auth.signOut();
+      const currentLang = (document.documentElement.lang || 'en') as Language;
+      window.location.href = localizePath(currentLang, '/');
+    });
+  }
+
+  // Only load @supabase/supabase-js eagerly if a session token already exists (or OAuth hash is present)
+  if (hasStoredSupabaseSession() || window.location.hash.includes('access_token=')) {
+    initSupabaseHeader();
+  }
 </script>

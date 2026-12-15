@@ -1,13 +1,21 @@
 ---
+import { TRANSLATIONS, type Language } from '../lib/i18n';
+
+interface Props {
+  lang?: string;
+}
+
+const { lang = 'en' } = Astro.props;
+const t = TRANSLATIONS[(lang as Language)] || TRANSLATIONS.en;
 ---
 <div class="mb-6">
-  <h2 id="i18n-property-details" class="mono-eyebrow mb-2.5">Rent Details</h2>
+  <h2 id="i18n-property-details" class="mono-eyebrow mb-2.5">{t.propertyDetails}</h2>
 
   <div class="grid grid-cols-1 sm:grid-cols-12 gap-3.5">
     <!-- Currency Picker -->
     <div class="sm:col-span-4">
       <label id="i18n-currency-label" for="currency-select" class="block text-xs font-medium text-[var(--text-body)] mb-1">
-        Currency
+        {t.currency}
       </label>
       <select
         id="currency-select"
@@ -25,7 +33,7 @@
     <!-- Total Base Rent -->
     <div class="sm:col-span-8">
       <label id="i18n-total-rent-label" for="total-rent-input" class="block text-xs font-medium text-[var(--text-body)] mb-1">
-        Total Monthly Rent
+        {t.totalMonthlyRent}
       </label>
       <div class="relative rounded-[6px]">
         <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-[var(--text-mute)] font-mono text-xs" id="currency-prefix">

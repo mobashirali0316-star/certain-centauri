@@ -1,80 +1,87 @@
 ---
 import '../styles/global.css';
-import { faqs } from '../components/FAQSection.astro';
+import { getFaqs } from '../lib/faqs';
+import { TRANSLATIONS, stripLangPrefix, type Language } from '../lib/i18n';
 
 interface Props {
   title?: string;
   description?: string;
   lang?: string;
+  includeHreflang?: boolean;
+  includeFaqSchema?: boolean;
+  robots?: string;
 }
 
 const {
   title = "Rent Split Calculator — Free Roommate Rent Divider",
   description = "Free rent split calculator for roommates. Split rent by room size, square footage, amenities, income & couples. Calculate fair rent percentage.",
-  lang = "en"
+  lang = "en",
+  includeHreflang = false,
+  includeFaqSchema = false,
+  robots = "index, follow",
 } = Astro.props;
 
+const currentLang = (lang as Language) || 'en';
+const t = TRANSLATIONS[currentLang] || TRANSLATIONS.en;
 const canonicalURL = new URL(Astro.url.pathname, Astro.site || 'https://rentdivider.com');
+const basePath = stripLangPrefix(Astro.url.pathname);
+const localizedFaqs = getFaqs(currentLang);
 
-const keywords = [
-  "rent split calculator",
-  "rent split calculator by room size",
-  "split rent calculator",
-  "how to split rent",
-  "rent split calculator based on income",
-  "roommate rent split calculator",
-  "fair rent split calculator",
-  "split rent by square footage",
-  "rent split calculator online",
-  "free rent split calculator",
-  "split rent with roommates",
-  "rent divider calculator",
-  "split rent calculator by room",
-  "apartment rent split calculator",
-  "rent split calculator percentage",
-  "how to split rent fairly",
-  "room rent split calculator",
-  "monthly rent split calculator",
-  "couple rent split calculator"
-].join(", ");
+const ogLocaleMap: Record<string, string> = {
+  en: 'en_US',
+  es: 'es_ES',
+  fr: 'fr_FR',
+  de: 'de_DE',
+  hi: 'hi_IN',
+};
 
-// JSON-LD Structured Data Schema for Google Rich Snippets & FAQ Search Results
+const graphNodes: Record<string, any>[] = [
+  {
+    "@type": "WebApplication",
+    "@id": `${canonicalURL.origin}/#webapp`,
+    "url": canonicalURL.href,
+    "name": title,
+    "inLanguage": currentLang,
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "All",
+    "browserRequirements": "Requires JavaScript",
+    "description": description,
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+];
+
+if (includeFaqSchema) {
+  graphNodes.push({
+    "@type": "FAQPage",
+    "@id": `${canonicalURL.href}#faq`,
+    "inLanguage": currentLang,
+    "mainEntity": localizedFaqs.items.map(f => ({
+      "@type": "Question",
+      "name": f.question,
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": f.answer
+      }
+    }))
+  });
+}
+
 const jsonLdSchema = {
   "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "WebApplication",
-      "@id": "https://rentdivider.com/#webapp",
-      "url": "https://rentdivider.com",
-      "name": "RentDivider — Rent Split Calculator",
-      "applicationCategory": "FinanceApplication",
-      "operatingSystem": "All",
-      "browserRequirements": "Requires JavaScript",
-      "description": description,
-      "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "USD"
-      }
-    },
-    {
-      "@type": "FAQPage",
-      "@id": "https://rentdivider.com/#faq",
-      "mainEntity": faqs.map(f => ({
-        "@type": "Question",
-        "name": f.question,
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": f.answer
-        }
-      }))
-    }
-  ]
+  "@graph": graphNodes
 };
+
+const fontHref = currentLang === 'hi'
+  ? "https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap"
+  : "https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap";
 ---
 
 <!doctype html>
-<html lang={lang}>
+<html lang={currentLang}>
 	<head>
 		<!-- Google Analytics (gtag.js) -->
 		<script is:inline async src="https://www.googletagmanager.com/gtag/js?id=G-C744SZLEMB"></script>
@@ -90,39 +97,42 @@ const jsonLdSchema = {
 		<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<meta name="generator" content={Astro.generator} />
-		<link rel="canonical" href={canonicalURL} />
+		<link rel="canonical" href={canonicalURL.href} />
 
 		<!-- Bing Webmaster Tools Verification -->
 		<meta name="msvalidate.01" content="E02750139D64315431183325B2764EE2" />
 
-		<!-- Primary Meta Tags (Under 60 Title / Under 160 Description) -->
+		<!-- Primary Meta Tags -->
 		<title>{title}</title>
 		<meta name="title" content={title} />
 		<meta name="description" content={description} />
-		<meta name="keywords" content={keywords} />
 		<meta name="author" content="RentDivider" />
-		<meta name="robots" content="index, follow" />
+		<meta name="robots" content={robots} />
 
-		<!-- International SEO Hreflang Tags -->
-		<link rel="alternate" hreflang="en" href="https://rentdivider.com/" />
-		<link rel="alternate" hreflang="es" href="https://rentdivider.com/es/" />
-		<link rel="alternate" hreflang="fr" href="https://rentdivider.com/fr/" />
-		<link rel="alternate" hreflang="de" href="https://rentdivider.com/de/" />
-		<link rel="alternate" hreflang="hi" href="https://rentdivider.com/hi/" />
-		<link rel="alternate" hreflang="x-default" href="https://rentdivider.com/" />
+		{includeHreflang && (
+			<>
+				<!-- International SEO Hreflang Tags -->
+				<link rel="alternate" hreflang="en" href={`https://rentdivider.com${basePath}`} />
+				<link rel="alternate" hreflang="es" href={`https://rentdivider.com/es${basePath}`} />
+				<link rel="alternate" hreflang="fr" href={`https://rentdivider.com/fr${basePath}`} />
+				<link rel="alternate" hreflang="de" href={`https://rentdivider.com/de${basePath}`} />
+				<link rel="alternate" hreflang="hi" href={`https://rentdivider.com/hi${basePath}`} />
+				<link rel="alternate" hreflang="x-default" href={`https://rentdivider.com${basePath}`} />
+			</>
+		)}
 
 		<!-- Open Graph / Facebook Meta Tags -->
 		<meta property="og:type" content="website" />
 		<meta property="og:site_name" content="RentDivider" />
-		<meta property="og:url" content={canonicalURL} />
+		<meta property="og:url" content={canonicalURL.href} />
 		<meta property="og:title" content={title} />
 		<meta property="og:description" content={description} />
 		<meta property="og:image" content="https://rentdivider.com/og-image.png" />
-		<meta property="og:locale" content={lang === 'en' ? 'en_US' : lang} />
+		<meta property="og:locale" content={ogLocaleMap[currentLang] || 'en_US'} />
 
 		<!-- Twitter Meta Tags -->
 		<meta property="twitter:card" content="summary_large_image" />
-		<meta property="twitter:url" content={canonicalURL} />
+		<meta property="twitter:url" content={canonicalURL.href} />
 		<meta property="twitter:title" content={title} />
 		<meta property="twitter:description" content={description} />
 		<meta property="twitter:image" content="https://rentdivider.com/og-image.png" />
@@ -142,14 +152,15 @@ const jsonLdSchema = {
 			})();
 		</script>
 
-		<!-- Geist & JetBrains Mono Fonts -->
+		<!-- Geist & JetBrains Mono Fonts (Non-render-blocking) -->
 		<link rel="preconnect" href="https://fonts.googleapis.com" />
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-		<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+		<link rel="preload" as="style" href={fontHref} onload="this.onload=null;this.rel='stylesheet'" />
+		<noscript><link href={fontHref} rel="stylesheet" /></noscript>
 	</head>
 	<body class="min-h-screen flex flex-col font-sans antialiased selection:bg-[#0070f3]/20 selection:text-[#0070f3]">
 		<a href="#main-content" class="sr-only focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:z-50 focus:px-3 focus:py-1.5 focus:bg-[var(--text-ink)] focus:text-[var(--bg-card)] focus:text-xs focus:rounded shadow">
-			Skip to main content
+			{t.skipToMain}
 		</a>
 		
 		<slot />
