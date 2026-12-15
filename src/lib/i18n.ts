@@ -254,13 +254,13 @@ export interface Translations {
 
 export const TRANSLATIONS: Record<Language, Translations> = {
   en: {
-    pageTitle: 'Rent Split Calculator — Free Roommate Rent Divider',
+    pageTitle: 'Rent Split Calculator – Fair Roommate Rent | RentDivider',
     pageDescription:
-      'Free rent split calculator for roommates. Split rent by room size, square footage, amenities, income & couples. Calculate fair rent percentage.',
+      'Calculate a fair rent split for roommates based on room size, private bathrooms, amenities and shared utilities. Free calculator with PDF and CSV export.',
     heroEyebrow: 'Rent Split Calculator',
     title: 'Rent Split Calculator: Calculate Fair Roommate Rent',
     subtitle:
-      'Free online rent split calculator to divide rent by room size (square footage), private bathrooms, amenities, income & couples.',
+      'RentDivider is a free roommate rent split calculator that divides monthly rent equally, by bedroom square footage, or using a weighted score combining room size and private amenities (bath, closet, balcony, garage), while splitting shared utilities evenly. You get an instant per-roommate rent, utility, total, and percentage breakdown with shareable links, PDF, and CSV export.',
 
     navDashboard: 'Dashboard',
     navHistory: 'History',
@@ -458,13 +458,13 @@ export const TRANSLATIONS: Record<Language, Translations> = {
   },
 
   es: {
-    pageTitle: 'Calculadora de Alquiler — Dividir Alquiler entre Compañeros',
+    pageTitle: 'Calculadora de Alquiler – Alquiler Justo | RentDivider',
     pageDescription:
-      'Calculadora gratuita para dividir el alquiler entre compañeros según tamaño de habitación, metros cuadrados, servicios e ingresos.',
+      'Calcula un reparto justo del alquiler entre compañeros según el tamaño de la habitación, baño privado, comodidades y gastos compartidos. Gratis con exportación a PDF y CSV.',
     heroEyebrow: 'Calculadora de Alquiler',
     title: 'Calculadora de Alquiler: Divide el Alquiler de Forma Justa',
     subtitle:
-      'Calculadora gratuita para dividir el alquiler según el tamaño de la habitación, baño privado, servicios, ingresos y parejas.',
+      'RentDivider es una calculadora gratuita para compañeros de piso que divide el alquiler mensual a partes iguales, por superficie de habitación o mediante puntuación ponderada de tamaño y ventajas privadas (baño, vestidor, balcón, garaje), repartiendo los servicios por igual. Obtienes el desglose exacto por persona con enlace compartible, PDF y CSV.',
 
     navDashboard: 'Panel',
     navHistory: 'Historial',
@@ -662,13 +662,13 @@ export const TRANSLATIONS: Record<Language, Translations> = {
   },
 
   fr: {
-    pageTitle: 'Calculateur de Loyer — Calculateur Colocation Équitable',
+    pageTitle: 'Calculateur de Loyer – Colocation Équitable | RentDivider',
     pageDescription:
-      'Calculateur gratuit pour diviser le loyer entre colocataires selon la surface des chambres, les équipements et les revenus.',
+      'Calculez une répartition équitable du loyer en colocation selon la surface des chambres, la salle de bain privée, les équipements et les charges partagées. Gratuit avec export PDF et CSV.',
     heroEyebrow: 'Calculateur de Loyer',
     title: 'Calculateur de Loyer : Partagez le Loyer Équitablement',
     subtitle:
-      'Calculateur gratuit en ligne pour répartir le loyer selon la taille de la chambre, la salle de bain privée, les équipements, les revenus et les couples.',
+      'RentDivider est un calculateur gratuit pour colocataires qui répartit le loyer mensuel à parts égales, selon la surface des chambres ou via un score pondéré combinant taille et équipements privés (salle de bain, dressing, balcon, garage), tout en divisant les charges équitablement. Vous obtenez la part exacte de chacun avec lien partageable, export PDF et CSV.',
 
     navDashboard: 'Tableau de bord',
     navHistory: 'Historique',
@@ -866,13 +866,13 @@ export const TRANSLATIONS: Record<Language, Translations> = {
   },
 
   de: {
-    pageTitle: 'Mietrechner — Faire Mietaufteilung für Mitbewohner',
+    pageTitle: 'Mietrechner – Faire WG-Mietaufteilung | RentDivider',
     pageDescription:
-      'Kostenloser Mietrechner für Mitbewohner. Miete fair aufteilen nach Zimmergröße, Quadratmetern, Extras und Einkommen.',
+      'Berechne eine faire Mietaufteilung für Mitbewohner nach Zimmergröße, eigenem Bad, Ausstattung und gemeinsamen Nebenkosten. Kostenlos mit PDF- und CSV-Export.',
     heroEyebrow: 'Mietrechner',
     title: 'Mietrechner: Miete Fair für WG & Mitbewohner Teilen',
     subtitle:
-      'Kostenloser Online-Mietrechner zur fairen Aufteilung nach Zimmergröße, eigenem Bad, Ausstattung, Einkommen und Paaren.',
+      'RentDivider ist ein kostenloser WG-Mietrechner, der die Monatsmiete gleichmäßig, nach Zimmerfläche oder über einen gewichteten Score aus Zimmergröße und privaten Extras (Bad, Schrank, Balkon, Garage) aufteilt, während Nebenkosten gleichmäßig geteilt werden. Du erhältst eine klare Übersicht pro Person inklusive teilbarem Link, PDF- und CSV-Export.',
 
     navDashboard: 'Dashboard',
     navHistory: 'Verlauf',
@@ -1070,13 +1070,13 @@ export const TRANSLATIONS: Record<Language, Translations> = {
   },
 
   hi: {
-    pageTitle: 'किराया कैलकुलेटर — रूममेट किराया विभाजन',
+    pageTitle: 'किराया कैलकुलेटर – निष्पक्ष रूममेट किराया | RentDivider',
     pageDescription:
-      'कमरे के आकार, वर्ग फीट, सुविधाओं और आय के आधार पर रूममेट्स के लिए किराया बांटने का मुफ्त कैलकुलेटर।',
+      'कमरे के आकार, निजी बाथरूम, सुविधाओं और साझा खर्चों के आधार पर रूममेट्स के लिए सही किराया विभाजन निकालें। PDF और CSV एक्सपोर्ट के साथ मुफ्त कैलकुलेटर।',
     heroEyebrow: 'किराया विभाजन कैलकुलेटर',
     title: 'किराया कैलकुलेटर: रूममेट्स के बीच सही किराया बांटें',
     subtitle:
-      'कमरे के आकार (वर्ग फीट), निजी बाथरूम, सुविधाओं, आय और कपल्स के आधार पर किराया बांटने का मुफ्त ऑनलाइन कैलकुलेटर।',
+      'RentDivider एक मुफ्त रूममेट किराया कैलकुलेटर है जो मासिक किराए को बराबर, कमरे के क्षेत्रफल के अनुपात में, या कमरे के आकार और निजी सुविधाओं (बाथरूम, अलमारी, बाल्कनी, गैराज) के भारित स्कोर से बांटता है, जबकि साझा खर्चे बराबर बांटे जाते हैं। आपको शेयर लिंक, PDF और CSV एक्सपोर्ट के साथ पूरा विवरण मिलता है।',
 
     navDashboard: 'डैशबोर्ड',
     navHistory: 'इतिहास',

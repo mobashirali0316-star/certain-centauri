@@ -1,6 +1,7 @@
 ---
 import LogoIcon from './LogoIcon.astro';
 import { TRANSLATIONS, LANGUAGE_NAMES, SUPPORTED_LANGUAGES, localizePath, stripLangPrefix, type Language } from '../lib/i18n';
+import { GUIDE_SLUGS, getLandingGuide } from '../lib/landing-guides';
 
 interface Props {
   lang?: string;
@@ -12,10 +13,23 @@ const t = TRANSLATIONS[currentLang] || TRANSLATIONS.en;
 
 const rawBasePath = stripLangPrefix(Astro.url.pathname);
 const switchBasePath = rawBasePath.endsWith('.html') ? '/' : rawBasePath;
+
+const guidesColTitle: Record<Language, string> = {
+  en: 'Rent Split Guides',
+  es: 'Guías de Alquiler',
+  fr: 'Guides de Loyer',
+  de: 'Miet-Ratgeber',
+  hi: 'किराया गाइड',
+};
+
+const guideLinks = GUIDE_SLUGS.map(slug => {
+  const g = getLandingGuide(slug, currentLang);
+  return { href: localizePath(currentLang, `/${slug}/`), label: g.breadcrumb };
+});
 ---
 <footer class="mt-16 border-t border-[var(--border-hairline)] bg-[var(--bg-canvas)] py-12">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="grid grid-cols-1 md:grid-cols-5 gap-8 mb-8">
+    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-6 gap-8 mb-8">
       <!-- Brand Info -->
       <div class="space-y-3 md:col-span-1">
         <div class="flex items-center gap-2.5">
@@ -35,6 +49,16 @@ const switchBasePath = rawBasePath.endsWith('.html') ? '/' : rawBasePath;
         <ul class="space-y-2 text-xs text-[var(--text-body)]">
           <li><a href={localizePath(currentLang, '/')} class="hover:text-[var(--text-ink)] transition-colors">{t.footerLinkCalculator}</a></li>
           <li><a href={localizePath(currentLang, '/faq/')} class="hover:text-[var(--text-ink)] transition-colors">{t.footerLinkFaq}</a></li>
+        </ul>
+      </div>
+
+      <!-- Rent Split Guides Column -->
+      <div>
+        <h3 class="mono-eyebrow mb-3">{guidesColTitle[currentLang] || guidesColTitle.en}</h3>
+        <ul class="space-y-2 text-xs text-[var(--text-body)]">
+          {guideLinks.map(item => (
+            <li><a href={item.href} class="hover:text-[var(--text-ink)] transition-colors">{item.label}</a></li>
+          ))}
         </ul>
       </div>
 

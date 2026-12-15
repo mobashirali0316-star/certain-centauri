@@ -1,0 +1,11 @@
+---
+import GuideLandingPage from '../../components/pages/GuideLandingPage.astro';
+import { NON_DEFAULT_LANGUAGES, type Language } from '../../lib/i18n';
+
+export function getStaticPaths() {
+  return NON_DEFAULT_LANGUAGES.map(lang => ({ params: { lang } }));
+}
+
+const currentLang = (Astro.params.lang as Language) || 'en';
+---
+<GuideLandingPage slug="rent-split-by-room-size" lang={currentLang} />

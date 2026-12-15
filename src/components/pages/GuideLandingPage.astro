@@ -1,0 +1,192 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Header from '../Header.astro';
+import Footer from '../Footer.astro';
+import { localizePath, type Language } from '../../lib/i18n';
+import { GUIDE_SLUGS, GUIDE_LANDING_UI, getLandingGuide, type GuideSlug } from '../../lib/landing-guides';
+
+interface Props {
+  slug: GuideSlug;
+  lang?: Language;
+}
+
+const { slug, lang = 'en' } = Astro.props;
+const currentLang = (lang as Language) || 'en';
+const page = getLandingGuide(slug, currentLang);
+const ui = GUIDE_LANDING_UI[currentLang] || GUIDE_LANDING_UI.en;
+const otherGuides = GUIDE_SLUGS.filter(s => s !== slug).map(s => getLandingGuide(s, currentLang));
+---
+
+<Layout
+  title={page.metaTitle}
+  description={page.metaDesc}
+  lang={currentLang}
+  includeHreflang={true}
+  includeFaqSchema={true}
+  customFaqs={page.faqs}
+>
+  <Header lang={currentLang} />
+
+  <main id="main-content" class="flex-1 max-w-4xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
+    <!-- Breadcrumb & Hero -->
+    <div class="border-b border-[var(--border-hairline)] pb-6 space-y-3">
+      <div class="flex items-center gap-2 text-xs text-[var(--text-mute)] font-mono">
+        <a href={localizePath(currentLang, '/')} class="hover:text-[var(--text-ink)]">{ui.homeLabel}</a>
+        <span>/</span>
+        <span class="text-[var(--text-ink)]">{page.breadcrumb}</span>
+      </div>
+      <h1 class="text-2xl sm:text-4xl font-extrabold text-[var(--text-ink)] tracking-tighter leading-tight">
+        {page.h1}
+      </h1>
+      <p class="text-xs sm:text-sm text-[var(--text-body)] leading-relaxed max-w-3xl">
+        {page.directAnswer}
+      </p>
+
+      {page.unsupportedNotice && (
+        <div class="p-3.5 rounded-[6px] bg-amber-500/10 border border-amber-500/30 text-xs text-[var(--text-ink)] leading-relaxed">
+          {page.unsupportedNotice}
+        </div>
+      )}
+    </div>
+
+    <!-- Formula & Methodology -->
+    <section class="vercel-card p-5 sm:p-6 space-y-4">
+      <span class="mono-eyebrow block">{ui.formulaLabel}</span>
+      <h2 class="text-lg font-bold text-[var(--text-ink)] tracking-tight">{page.formulaTitle}</h2>
+      <div class="p-3.5 rounded-[6px] bg-[var(--bg-canvas)] border border-[var(--border-hairline)]">
+        <code class="text-xs sm:text-sm font-mono text-[var(--text-ink)] block break-words">{page.formulaCode}</code>
+      </div>
+      <ul class="list-disc pl-5 space-y-1.5 text-xs sm:text-sm text-[var(--text-body)]">
+        {page.formulaNotes.map(n => (
+          <li>{n}</li>
+        ))}
+      </ul>
+
+      {page.weightsRows && (
+        <div class="pt-2 space-y-2">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-[var(--text-mute)] font-mono">{ui.weightsTitle}</h3>
+          <div class="overflow-x-auto border border-[var(--border-hairline)] rounded-[6px]">
+            <table class="w-full text-left text-xs text-[var(--text-body)]">
+              <tbody class="divide-y divide-[var(--border-hairline)]">
+                {page.weightsRows.map(w => (
+                  <tr class="bg-[var(--bg-card)]">
+                    <td class="py-2.5 px-3.5 font-semibold text-[var(--text-ink)]">{w.factor}</td>
+                    <td class="py-2.5 px-3.5 font-mono font-bold text-[var(--text-ink)]">{w.weight}</td>
+                    <td class="py-2.5 px-3.5 font-mono text-[11px]">{w.scoring}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      )}
+    </section>
+
+    <!-- Worked Numerical Example -->
+    <section class="vercel-card p-5 sm:p-6 space-y-3">
+      <span class="mono-eyebrow block">{ui.exampleTitle}</span>
+      <h2 class="text-base sm:text-lg font-bold text-[var(--text-ink)]">{page.example.title}</h2>
+      <p class="text-xs sm:text-sm text-[var(--text-body)] leading-relaxed">{page.example.scenario}</p>
+      <div class="overflow-x-auto border border-[var(--border-hairline)] rounded-[6px]">
+        <table class="w-full text-left text-xs text-[var(--text-body)]">
+          <thead class="bg-[var(--bg-canvas)] text-[var(--text-mute)] uppercase tracking-wider text-[10px] border-b border-[var(--border-hairline)] font-semibold">
+            <tr>
+              <th scope="col" class="py-2.5 px-3">{ui.exampleHeaders[0]}</th>
+              <th scope="col" class="py-2.5 px-3">{ui.exampleHeaders[1]}</th>
+              <th scope="col" class="py-2.5 px-3 text-right">{ui.exampleHeaders[2]}</th>
+              <th scope="col" class="py-2.5 px-3 text-right">{ui.exampleHeaders[3]}</th>
+              <th scope="col" class="py-2.5 px-3 text-right font-bold text-[var(--text-ink)]">{ui.exampleHeaders[4]}</th>
+              <th scope="col" class="py-2.5 px-3 text-right">{ui.exampleHeaders[5]}</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[var(--border-hairline)] font-mono-numbers">
+            {page.example.rows.map(r => (
+              <tr class="bg-[var(--bg-card)]">
+                <td class="py-2.5 px-3 font-semibold text-[var(--text-ink)] whitespace-nowrap">{r.roommate}</td>
+                <td class="py-2.5 px-3">{r.details}</td>
+                <td class="py-2.5 px-3 text-right">{r.rent}</td>
+                <td class="py-2.5 px-3 text-right">{r.utilities}</td>
+                <td class="py-2.5 px-3 text-right font-bold text-[var(--text-ink)]">{r.total}</td>
+                <td class="py-2.5 px-3 text-right text-[var(--text-mute)]">{r.share}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- When to Use -->
+    <section class="vercel-card p-5 sm:p-6 space-y-3">
+      <h2 class="text-base sm:text-lg font-bold text-[var(--text-ink)]">{page.whenToUseTitle}</h2>
+      <ul class="list-disc pl-5 space-y-1.5 text-xs sm:text-sm text-[var(--text-body)]">
+        {page.whenToUsePoints.map(pt => (
+          <li>{pt}</li>
+        ))}
+      </ul>
+    </section>
+
+    <!-- Relevant Expandable FAQs -->
+    <section class="pt-4 space-y-4">
+      <div class="text-center max-w-2xl mx-auto">
+        <span class="mono-eyebrow">{ui.faqEyebrow}</span>
+        <h2 class="text-xl sm:text-2xl font-extrabold text-[var(--text-ink)] tracking-tight mt-1.5">
+          {ui.faqHeading}
+        </h2>
+        <p class="text-xs text-[var(--text-body)] mt-1">{ui.faqSubtitle}</p>
+      </div>
+
+      <div class="space-y-3">
+        {page.faqs.map(faq => (
+          <details class="vercel-card p-4 sm:p-5 group cursor-pointer select-none transition-all">
+            <summary class="flex items-center justify-between gap-3 text-xs sm:text-sm font-semibold text-[var(--text-ink)] list-none focus:outline-none">
+              <span class="flex-1">{faq.question}</span>
+              <span class="text-[var(--text-mute)] group-hover:text-[var(--text-ink)] text-[10px] font-mono transition-transform duration-200 group-open:rotate-180 shrink-0">
+                ▼
+              </span>
+            </summary>
+            <div class="mt-3 pt-3 border-t border-[var(--border-hairline)] text-xs text-[var(--text-body)] leading-relaxed">
+              {faq.answer}
+            </div>
+          </details>
+        ))}
+      </div>
+    </section>
+
+    <!-- CTA Back to Homepage Calculator -->
+    <section class="vercel-card p-6 sm:p-8 text-center space-y-3 bg-[var(--bg-card)]">
+      <h2 class="text-lg sm:text-xl font-bold text-[var(--text-ink)]">{ui.ctaTitle}</h2>
+      <p class="text-xs sm:text-sm text-[var(--text-body)] max-w-xl mx-auto">{ui.ctaSubtitle}</p>
+      <div class="pt-1">
+        <a
+          href={localizePath(currentLang, '/')}
+          class="inline-flex items-center justify-center px-5 py-2.5 text-xs font-semibold bg-[var(--btn-primary-bg)] text-[var(--btn-primary-text)] hover:opacity-90 rounded-[6px] transition-all shadow-xs"
+        >
+          {ui.ctaBtn}
+        </a>
+      </div>
+    </section>
+
+    <!-- Contextual Internal Links -->
+    <section class="vercel-card p-5 sm:p-6 space-y-4">
+      <h2 class="text-sm font-bold text-[var(--text-ink)]">{ui.relatedTitle}</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+        {otherGuides.map(og => (
+          <a
+            href={localizePath(currentLang, `/${og.slug}/`)}
+            class="p-3 rounded-[6px] bg-[var(--bg-canvas)] border border-[var(--border-hairline)] hover:border-[var(--text-ink)] transition-colors text-xs font-semibold text-[var(--text-ink)]"
+          >
+            {og.breadcrumb} →
+          </a>
+        ))}
+      </div>
+      <div class="pt-3 border-t border-[var(--border-hairline)] flex flex-wrap gap-4 text-xs text-[var(--text-body)]">
+        <span class="font-semibold text-[var(--text-ink)]">{ui.moreLinksTitle}:</span>
+        <a href={localizePath(currentLang, '/about/')} class="hover:text-[var(--text-ink)] underline">{ui.linkAbout}</a>
+        <a href={localizePath(currentLang, '/faq/')} class="hover:text-[var(--text-ink)] underline">{ui.linkFaq}</a>
+        <a href={localizePath(currentLang, '/contact/')} class="hover:text-[var(--text-ink)] underline">{ui.linkContact}</a>
+      </div>
+    </section>
+  </main>
+
+  <Footer lang={currentLang} />
+</Layout>
