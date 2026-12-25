@@ -1,0 +1,31 @@
+# RentDivider
+
+> Free, no-signup roommate rent split calculator supporting Equal Split, Room-Size Ratio Split, and Fixed-Weight Amenity Split, with equal shared utility splitting and instant shareable links, PDF, and CSV export.
+
+## Core Calculator Modes
+- **Equal Split:** `Rent Share = Total Rent ÷ Number of Roommates`
+- **Room-Size Split:** `Rent Share = Total Rent × (Room Sq Ft ÷ Total Bedroom Sq Ft)`
+- **Advanced Amenity-Based Split (Fixed Weights):** Combines Room Size (40%), Private Bath (25%), Walk-in Closet (15%), Private Balcony (10%), and Garage Spot (10%).
+- **Shared Utilities (All Modes):** Active utilities (electricity, gas, internet, water) are divided equally (`Active Utilities ÷ Number of Roommates`).
+- **Unsupported Methods:** Income-based splitting and couples/headcount multipliers are not currently built into the interactive calculator (covered as educational guides only).
+
+## Key Pages (English)
+- [Rent Split Calculator](https://rentdivider.com/): Main interactive calculator, method comparison, equal split example, and FAQs.
+- [Rent Split by Room Size](https://rentdivider.com/rent-split-by-room-size/): Square-footage formula, worked 3-roommate example, and FAQs.
+- [Rent Split by Amenities](https://rentdivider.com/rent-split-by-amenities/): Multi-factor formula, fixed 40/25/15/10/10 weights table, and worked example.
+- [Rent & Utilities Split](https://rentdivider.com/rent-and-utilities-split/): Combined base rent and shared utility bill splitting guide.
+- [Rent Split by Income](https://rentdivider.com/rent-split-by-income/): Educational guide on income-proportional rent splitting (manual formula).
+- [Rent Split for Couples](https://rentdivider.com/rent-split-for-couples/): Educational guide for couples sharing a bedroom with roommates (manual formula).
+- [Fairness Guide & FAQ](https://rentdivider.com/faq/): Comprehensive rent splitting math guide and FAQs.
+- [About RentDivider](https://rentdivider.com/about/): Overview and methodology.
+- [Contact](https://rentdivider.com/contact/): Support and feedback.
+
+## Supported Languages
+- English: https://rentdivider.com/
+- Spanish (Español): https://rentdivider.com/es/
+- French (Français): https://rentdivider.com/fr/
+- German (Deutsch): https://rentdivider.com/de/
+- Hindi (हिन्दी): https://rentdivider.com/hi/
+
+## Sitemap
+- https://rentdivider.com/sitemap.xml

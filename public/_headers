@@ -4,3 +4,49 @@ https://rentdivider.pages.dev/*
 
 https://*.pages.dev/*
   X-Robots-Tag: noindex, nofollow
+
+# Enforce noindex HTTP headers on auth-only account routes
+/dashboard/*
+  X-Robots-Tag: noindex, nofollow
+
+/history/*
+  X-Robots-Tag: noindex, nofollow
+
+/profile/*
+  X-Robots-Tag: noindex, nofollow
+
+/es/dashboard/*
+  X-Robots-Tag: noindex, nofollow
+
+/es/history/*
+  X-Robots-Tag: noindex, nofollow
+
+/es/profile/*
+  X-Robots-Tag: noindex, nofollow
+
+/fr/dashboard/*
+  X-Robots-Tag: noindex, nofollow
+
+/fr/history/*
+  X-Robots-Tag: noindex, nofollow
+
+/fr/profile/*
+  X-Robots-Tag: noindex, nofollow
+
+/de/dashboard/*
+  X-Robots-Tag: noindex, nofollow
+
+/de/history/*
+  X-Robots-Tag: noindex, nofollow
+
+/de/profile/*
+  X-Robots-Tag: noindex, nofollow
+
+/hi/dashboard/*
+  X-Robots-Tag: noindex, nofollow
+
+/hi/history/*
+  X-Robots-Tag: noindex, nofollow
+
+/hi/profile/*
+  X-Robots-Tag: noindex, nofollow
